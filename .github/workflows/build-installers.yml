@@ -74,6 +74,11 @@ jobs:
         if: steps.tag.outputs.tag != ''
         uses: pnpm/action-setup@v4
 
+      - name: Install dependencies
+        if: steps.tag.outputs.tag != ''
+        shell: bash
+        run: pnpm install --frozen-lockfile
+
       - name: Write production env
         if: steps.tag.outputs.tag != ''
         shell: bash
