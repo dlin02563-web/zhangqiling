@@ -80,9 +80,12 @@ export function registerDesktopAccount(
   })
   ipcMain.handle(DESKTOP_ACCOUNT_COMMAND, async (event, command: string): Promise<DesktopAccountSnapshot> => {
     const window = requireAccountPage(event)
-    // Rebrand: the upstream official account system is not operated by this
-    // distribution; commands stay unsupported unless explicitly enabled.
-    if (!process.env.NCURATOR_ENABLE_DESKTOP_ACCOUNT) return { status: 'unsupported' }
+    // The account system is enabled by default in every distribution. It was
+    // previously gated on the NCURATOR_ENABLE_DESKTOP_ACCOUNT runtime env
+    // var, which end users never have set, leaving shipped builds permanently
+    // 'unsupported' (no login gate, no account menu, no managed models). The
+    // env var remains only as a kill switch: '0' forces it off.
+    if (String(process.env.NCURATOR_ENABLE_DESKTOP_ACCOUNT || '').trim() === '0') return { status: 'unsupported' }
     if (!['restore', 'begin', 'cancel', 'logout', 'profile', 'wallet', 'refresh-wallet'].includes(command)) throw new Error('desktop_account_invalid_command')
     try {
       account ??= createDomesticDesktopAccount(snapshot => {
