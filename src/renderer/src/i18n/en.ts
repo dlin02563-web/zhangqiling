@@ -10,6 +10,8 @@ export const en = {
     signedIn: 'Signed in',
     login: 'Sign in',
     loginOffer: 'Unlock big DeepSeek discounts',
+    loginRequired: 'Sign in to continue',
+    loginHint: 'Sign in with your image-site account to use Zhangqiling.',
     wait: 'Waiting for browser confirmation',
     reopen: 'Reopen browser',
     cancel: 'Cancel sign-in',

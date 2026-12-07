@@ -10,6 +10,8 @@ export const zh = {
     signedIn: '已登录',
     login: '登录',
     loginOffer: '享受 DeepSeek 模型超低折扣',
+    loginRequired: '登录后使用',
+    loginHint: '使用生图站账号登录，登录后才能使用张起灵。',
     wait: '等待浏览器授权',
     reopen: '重新打开浏览器',
     cancel: '取消登录',

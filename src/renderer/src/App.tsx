@@ -16,6 +16,7 @@ import { AppUpdateProvider } from './contexts/AppUpdateProvider'
 import { AppearanceProvider } from './contexts/AppearanceProvider'
 import { useAppearance } from './contexts/AppearanceContext'
 import { DesktopAccountProvider } from './contexts/DesktopAccountProvider'
+import { DesktopLoginGate } from './components/account/DesktopLoginGate'
 import AppWindowFrame from './components/app/AppWindowFrame'
 import UpdateRequiredPage from './pages/UpdateRequiredPage'
 import type { AppStartupStatus } from '../../shared/types'
@@ -186,7 +187,9 @@ const AppProviders: React.FC<{ startupStatus: AppStartupStatus }> = ({ startupSt
               <WpsIntegrationNoticeBridge />
               <DesktopAccountProvider>
                 <AppWindowFrame>
-                  <MainLayout />
+                  <DesktopLoginGate>
+                    <MainLayout />
+                  </DesktopLoginGate>
                   <NotificationCenter />
                 </AppWindowFrame>
               </DesktopAccountProvider>
