@@ -123,22 +123,22 @@ jobs:
 
       - name: Collect installer
         if: steps.tag.outputs.tag != ''
-        id: collect
         shell: bash
         run: |
           BASE="$HOME/.ncurator/release-candidates/${{ steps.tag.outputs.tag }}"
           echo "Candidate tree under $BASE:"
           find "$BASE" -type f | head -50
-          FILES=$(find "$BASE" -type f \( -name '*.exe' -o -name '*.dmg' \) ! -name '*uninstaller*' | tr '\n' ' ')
-          test -n "$FILES"
-          echo "files=$FILES" >> "$GITHUB_OUTPUT"
+          mkdir -p installer-out
+          find "$BASE" -type f \( -name '*.exe' -o -name '*.dmg' \) ! -name '*uninstaller*' -exec cp {} installer-out/ \;
+          ls -la installer-out/
+          test -n "$(ls installer-out/)"
 
       - name: Upload workflow artifact
         if: steps.tag.outputs.tag != ''
         uses: actions/upload-artifact@v4
         with:
           name: installer-${{ steps.tag.outputs.tag }}
-          path: ${{ steps.collect.outputs.files }}
+          path: installer-out/
           if-no-files-found: error
 
       - name: Attach to draft release
@@ -151,4 +151,4 @@ jobs:
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --draft --title "张起灵 $TAG" --notes "Desktop installer build for $TAG."
           fi
-          gh release upload "$TAG" ${{ steps.collect.outputs.files }} --clobber
+          gh release upload "$TAG" installer-out/* --clobber
