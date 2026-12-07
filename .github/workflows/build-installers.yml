@@ -40,7 +40,7 @@ jobs:
             os: windows-latest
             tag_prefix: windows-v
           - platform: mac
-            os: macos-14
+            os: macos-15
             tag_prefix: mac-v
     steps:
       - name: Resolve tag
@@ -73,8 +73,6 @@ jobs:
       - name: Setup pnpm
         if: steps.tag.outputs.tag != ''
         uses: pnpm/action-setup@v4
-        with:
-          version: 9.12.2
 
       - name: Write production env
         if: steps.tag.outputs.tag != ''
