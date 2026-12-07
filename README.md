@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./assets/brand/ncurator-logo.svg" alt="馆长" width="96" />
+  <img src="./assets/brand/ncurator-logo-1024.png" alt="张起灵" width="96" />
 </p>
 
-<h1 align="center">馆长</h1>
+<h1 align="center">张起灵</h1>
 
 <p align="center"><strong>本地办公与视频创作剪辑的 AI 助手</strong></p>
 
@@ -17,16 +17,13 @@
 </p>
 
 <p align="center">
-  <a href="https://www.guanzhangai.cn/zh">官网与演示</a> ·
-  <a href="https://www.guanzhangai.cn/zh/manual">使用手册</a> ·
-  <a href="https://github.com/Yoan98/Ncurator/releases">GitHub Releases</a> ·
-  <a href="https://x.com/Yoan_Huang">作者 X</a> ·
-  <a href="#参与项目">QQ 群</a>
+  <a href="https://github.com/dlin02563-web/zhangqiling">GitHub 仓库</a> ·
+  <a href="https://github.com/dlin02563-web/zhangqiling/releases">下载发布</a>
 </p>
 
 <p align="center">
-  <a href="https://www.guanzhangai.cn/api/download/windows-x64"><strong>下载 Windows</strong></a> ·
-  <a href="https://www.guanzhangai.cn/api/download/mac-arm64"><strong>下载 macOS（Apple 芯片）</strong></a>
+  <a href="https://github.com/dlin02563-web/zhangqiling/releases"><strong>下载 Windows</strong></a> ·
+  <a href="https://github.com/dlin02563-web/zhangqiling/releases"><strong>下载 macOS（Apple 芯片）</strong></a>
 </p>
 
 ## 架构设计
@@ -49,9 +46,7 @@
 | 🔗 WPS 联动     | 点击 AI 改动处，在 WPS 中打开文档并定位；AI 修改或回退后自动刷新文档 |
 | ⏰ 定时任务     | 按计划执行任务，复用伙伴的资料与模型配置                             |
 
-WPS 联动需启用加载项，改动定位需将 WPS 设为默认打开方式，详见[使用说明](https://www.guanzhangai.cn/zh/manual#wps-integration)。
-
-功能演示和真实任务案例见[官网](https://www.guanzhangai.cn/zh)。
+WPS 联动需启用加载项，改动定位需将 WPS 设为默认打开方式。
 
 ## 快速开始
 
@@ -75,23 +70,18 @@ WPS 联动需启用加载项，改动定位需将 WPS 设为默认打开方式�
 
 ## 参与项目
 
-### 联系方式
-
-- QQ 群：**891209383**
-- X：[@Yoan_Huang](https://x.com/Yoan_Huang)
-
 ### 反馈与贡献
 
-- 问题、需求与提问：[Issues](https://github.com/Yoan98/Ncurator/issues)
+- 问题、需求与提问：[Issues](https://github.com/dlin02563-web/zhangqiling/issues)
 - 代码、测试与文档贡献：[贡献指南](./CONTRIBUTING.md)
+
+### 关于本仓库
+
+本项目基于 [Zhangqiling](https://github.com/Yoan98/Ncurator) 修改发布，内置服务已替换为自有服务；按 AGPL-3.0 许可证要求，修改后的源代码在本仓库公开。
 
 ### 开发环境
 
 建议使用 Node.js 22、pnpm 9.12.2、Python 3.12。
-
-## 浏览器插件
-
-独立维护的收藏夹查看与链接复制工具：[源码仓库](https://github.com/Yoan98/Ncurator-Extension) · [Chrome](https://chromewebstore.google.com/detail/ncurator-knowledge-base-a/jdlfflbeekclkgcckcfombmfojmcdeio?hl=zh-CN) · [Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/hkdfdbpkmkpooopbkdghecbaipeoijpj)。
 
 ## 许可证
 
@@ -105,10 +95,10 @@ WPS 联动需启用加载项，改动定位需将 WPS 设为默认打开方式�
 
 ### Mac 安装问题
 
-macOS 安装后提示“已损坏”或无法打开，请查看[Mac 安装问题解决指南](https://www.guanzhangai.cn/zh/manual#mac-download)。
+macOS 安装后提示“已损坏”或无法打开时，可右键点击应用选择「打开」，或在「系统设置 → 隐私与安全性」中允许打开。
 
 ## 贡献者
 
-感谢所有为馆长贡献代码、文档、测试和反馈的朋友！以下展示仓库的代码贡献者，点击可查看完整列表。
+感谢所有贡献代码、文档、测试和反馈的朋友！以下展示仓库的代码贡献者，点击可查看完整列表。
 
-[![贡献者](https://contrib.rocks/image?repo=yoan98/ncurator)](https://github.com/Yoan98/Ncurator/graphs/contributors)
+[![贡献者](https://contrib.rocks/image?repo=dlin02563-web/zhangqiling)](https://github.com/dlin02563-web/zhangqiling/graphs/contributors)

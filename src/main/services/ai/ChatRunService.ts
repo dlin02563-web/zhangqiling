@@ -161,7 +161,7 @@ function bindManagedModel(selection: NonNullable<ChatSubmitRequest['mainModel']>
   }
 }
 
-const stoppedManagedSubmission = { success: false, error: '请重新登录馆长后再发送' } as const
+const stoppedManagedSubmission = { success: false, error: '请重新登录张起灵后再发送' } as const
 
 const normalizeAiPreference = (value: unknown): AiPreference =>
   value === 'local_sources_relaxed' || value === 'local_sources_strict' ? value : 'default'

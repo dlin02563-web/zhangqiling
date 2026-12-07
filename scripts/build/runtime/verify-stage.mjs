@@ -181,11 +181,11 @@ export const verifyStagedRuntime = async ({ stageDirectory, reportPath, rootDire
 
   const ExcelJS = loadStageModule(stageRequire, stageNodeModules, 'exceljs')
   const workbook = new ExcelJS.Workbook()
-  workbook.addWorksheet('Smoke').getCell('A1').value = 'NCurator'
+  workbook.addWorksheet('Smoke').getCell('A1').value = 'Zhangqiling'
   const workbookBytes = await workbook.xlsx.writeBuffer()
   const loadedWorkbook = new ExcelJS.Workbook()
   await loadedWorkbook.xlsx.load(workbookBytes)
-  if (loadedWorkbook.getWorksheet('Smoke')?.getCell('A1').value !== 'NCurator') {
+  if (loadedWorkbook.getWorksheet('Smoke')?.getCell('A1').value !== 'Zhangqiling') {
     throw new Error('ExcelJS staged runtime round trip failed')
   }
 
@@ -214,7 +214,7 @@ export const verifyStagedRuntime = async ({ stageDirectory, reportPath, rootDire
   const font = fontkit.create(
     fs.readFileSync(path.join(path.dirname(previewManifest), 'fonts', 'Carlito-Regular.ttf'))
   )
-  const fontGlyphCount = font.layout('NCurator 2026').glyphs.length
+  const fontGlyphCount = font.layout('Zhangqiling 2026').glyphs.length
   if (!fontGlyphCount) throw new Error('staged font layout returned no glyphs')
 
   const { Tiktoken } = loadStageModule(stageRequire, stageNodeModules, 'js-tiktoken/lite')

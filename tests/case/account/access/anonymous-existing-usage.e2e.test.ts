@@ -116,7 +116,7 @@ async function formalBilling(page: Page) {
   return await page.evaluate(async () => {
     const output: { view: string; status: number; value: string }[] = []
     for (const view of ['usage', 'funds']) {
-      const response = await fetch('https://api.guanzhangai.cn/api/account/billing?view=' + view, {
+      const response = await fetch('https://desk.lindongai.cn/api/account/billing?view=' + view, {
         credentials: 'include'
       })
       const value = response.ok ? JSON.stringify(await response.json()) : ''
@@ -164,7 +164,7 @@ it('anonymous-existing-usage', async () => {
             let webA = await service.browserPage(),
               webB = await service.browserPage()
             const manager = await acceptance.manager()
-            await manager.goto('https://www.guanzhangai.cn/account')
+            await manager.goto('https://github.com/dlin02563-web/zhangqiling/account')
             await manager.getByRole('heading', { name: '账户', exact: true }).waitFor()
             await createModelConfigThroughSettingsUi(runtime.page, {
               name: '节点一个人连接',
@@ -274,7 +274,7 @@ it('anonymous-existing-usage', async () => {
                   const result = []
                   for (const view of ['calls', 'summary']) {
                     const response = await fetch(
-                      'https://api.guanzhangai.cn/api/ops/users/' + userNo + '?view=' + view,
+                      'https://desk.lindongai.cn/api/ops/users/' + userNo + '?view=' + view,
                       { credentials: 'include' }
                     )
                     result.push({
@@ -355,7 +355,7 @@ it('anonymous-existing-usage', async () => {
                 lastBLoginAt = Date.now()
               }
               if (stage === 7) {
-                await webB.goto('https://www.guanzhangai.cn/account')
+                await webB.goto('https://github.com/dlin02563-web/zhangqiling/account')
                 await webB.getByRole('button', { name: '退出全部设备', exact: true }).click()
                 await webB.getByRole('button', { name: '确认退出', exact: true }).click()
                 await webB.waitForURL((url) => url.pathname === '/login')
@@ -363,11 +363,11 @@ it('anonymous-existing-usage', async () => {
                 // Reopening only the web session permits formal billing queries while desktop stays expired.
                 const cooldown = 61_000 - (Date.now() - lastBLoginAt)
                 if (cooldown > 0) await new Promise((done) => setTimeout(done, cooldown))
-                await service.signIn(webB, emailB, 'https://www.guanzhangai.cn/account')
+                await service.signIn(webB, emailB, 'https://github.com/dlin02563-web/zhangqiling/account')
               }
               if (stage === 8) {
                 webB = await login(emailB, webB, true)
-                await manager.goto('https://www.guanzhangai.cn/ops/users')
+                await manager.goto('https://github.com/dlin02563-web/zhangqiling/ops/users')
                 await manager.getByRole('textbox', { name: '按邮箱或用户编号搜索' }).fill(emailB)
                 await manager.getByRole('button', { name: /^查\s*询$/u }).click()
                 await manager

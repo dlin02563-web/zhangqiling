@@ -60,7 +60,7 @@ const FAILURES: Record<ProviderFailureCode, FailureCopy> = {
   },
   upstream_auth_failed: {
     title: '上游模型鉴权失败',
-    detail: '上游模型鉴权失败，馆长服务暂时不可用。',
+    detail: '上游模型鉴权失败，张起灵服务暂时不可用。',
     retryable: false
   },
   upstream_rate_limited: {
@@ -70,7 +70,7 @@ const FAILURES: Record<ProviderFailureCode, FailureCopy> = {
   },
   incomplete: {
     title: '这次没完成，请重试',
-    detail: '与馆长服务的连接意外中断，回答未完整接收。',
+    detail: '与张起灵服务的连接意外中断，回答未完整接收。',
     retryable: true
   },
   timeout: {
@@ -90,7 +90,7 @@ const FAILURES: Record<ProviderFailureCode, FailureCopy> = {
   },
   model_concurrency_limited: {
     title: '模型请求排队中',
-    detail: '馆长模型正在处理较多请求，请稍后再试。',
+    detail: '张起灵模型正在处理较多请求，请稍后再试。',
     retryable: true
   },
   balance_insufficient: {
@@ -115,17 +115,17 @@ const FAILURES: Record<ProviderFailureCode, FailureCopy> = {
   },
   unauthorized: {
     title: '登录已失效',
-    detail: '馆长账户登录已失效，请重新登录。',
+    detail: '张起灵账户登录已失效，请重新登录。',
     retryable: false
   },
   access_token_expired: {
     title: '登录已失效',
-    detail: '馆长账户登录已失效，请重新登录。',
+    detail: '张起灵账户登录已失效，请重新登录。',
     retryable: false
   },
   model_not_found: {
     title: '模型不可用',
-    detail: '该馆长模型已不可用，请重新选择。',
+    detail: '该张起灵模型已不可用，请重新选择。',
     retryable: false
   },
   context_limit: {
@@ -160,12 +160,12 @@ const FAILURES: Record<ProviderFailureCode, FailureCopy> = {
   },
   failed: {
     title: '模型调用失败',
-    detail: '馆长模型调用失败，请稍后再试。',
+    detail: '张起灵模型调用失败，请稍后再试。',
     retryable: true
   },
   unavailable: {
     title: '服务暂不可用',
-    detail: '馆长模型服务暂不可用。',
+    detail: '张起灵模型服务暂不可用。',
     retryable: true
   },
   conflict: {

@@ -1,8 +1,8 @@
 import process from 'node:process'
 import { ACTIVE_RELEASE_DISTRIBUTIONS, distributionStorage } from '../shared/distribution.mjs'
 
-export const DOMESTIC_DOWNLOAD_BASE_URL = 'https://download.guanzhangai.cn'
-export const GLOBAL_DOWNLOAD_BASE_URL = 'https://download.ncurator.com'
+export const DOMESTIC_DOWNLOAD_BASE_URL = 'https://github.com/dlin02563-web/zhangqiling/releases'
+export const GLOBAL_DOWNLOAD_BASE_URL = 'https://github.com/dlin02563-web/zhangqiling/releases'
 export const LIVE_PUBLISH_CONFIRMATION = 'publish-to-production'
 
 const required = (environment, name) => {

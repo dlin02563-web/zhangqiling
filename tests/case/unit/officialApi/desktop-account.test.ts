@@ -67,10 +67,10 @@ function managedDesktopFixture(respond: (requestId: string, attempt: number) => 
     const url = new URL(input)
     const path = url.pathname
     if (direct && url.origin === direct.controlOrigin) return http(input, init)
-    expect(url.origin).toBe('https://api.guanzhangai.cn')
+    expect(url.origin).toBe('https://desk.lindongai.cn')
     if (path.endsWith('/start')) {
       state = JSON.parse(String(init.body)).state
-      return Response.json({ flowId: '10', expiresIn: 600, authorizationUrl: 'https://www.guanzhangai.cn/desktop/authorize#flow=10&state=' + state })
+      return Response.json({ flowId: '10', expiresIn: 600, authorizationUrl: 'https://github.com/dlin02563-web/zhangqiling/desktop/authorize#flow=10&state=' + state })
     }
     if (path.endsWith('/exchange') || path.endsWith('/refresh')) {
       const credentials = direct && [direct.primary, direct.secondary].find(item => item.userNo === owner)
@@ -120,7 +120,7 @@ it('reads managed pricing with the active account and drops a response delivered
   const response = (discountRate: string, priceTier?: 'low' | null) => Response.json({ protocolVersion: 1, models: [{
     id: '9007199254740995', kind: 'managed', label: 'Fixture DeepSeek', description: 'Public description',
     capabilities: ['text'], contextWindowTokens: discountRate === '0.750000' ? 131_072 : 96_000,
-    iconUrl: 'https://www.guanzhangai.cn/llm/guanzhang.png',
+    iconUrl: 'https://github.com/dlin02563-web/zhangqiling/llm/guanzhang.png',
     priceTier,
     modelName: 'private-fixture-id', providerId: 'private-fixture-provider',
     pricing: { discountRate, referenceSource: 'private-fixture-reference', allDay: {
@@ -130,7 +130,7 @@ it('reads managed pricing with the active account and drops a response delivered
   let requests = 0
   vi.stubGlobal('fetch', vi.fn(async (input: string, init: RequestInit) => {
     if (new URL(input).pathname !== '/api/v1/managed-models') return http(input, init)
-    expect(input).toBe('https://api.guanzhangai.cn/api/v1/managed-models')
+    expect(input).toBe('https://desk.lindongai.cn/api/v1/managed-models')
     const headers = new Headers(init.headers)
     expect(headers.get('authorization')).toMatch(/^Bearer access\.part\./)
     expect(headers.get('x-ncurator-signature')).toMatch(/^[0-9a-f]{64}$/)
@@ -610,7 +610,7 @@ function fixture(listenForCallback?: DesktopCallbackListener) {
     Promise<Record<string, unknown>>>(async (route, input) => {
     if (route === 'start') {
       state = String(input?.state)
-      return { flowId: '23', expiresIn: 600, authorizationUrl: 'https://www.guanzhangai.cn/desktop/authorize#flow=23&state=' + state }
+      return { flowId: '23', expiresIn: 600, authorizationUrl: 'https://github.com/dlin02563-web/zhangqiling/desktop/authorize#flow=23&state=' + state }
     }
     if (route === 'receipt' || route === 'abandon') return { ok: true }
     return value('first')
@@ -676,7 +676,7 @@ it('rejects a main frame that leaves the trusted entry and suppresses its accoun
   vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit) => {
     if (url.endsWith('/start')) {
       state = JSON.parse(String(init.body)).state
-      return Response.json({ flowId: '10', expiresIn: 600, authorizationUrl: 'https://www.guanzhangai.cn/desktop/authorize#flow=10&state=' + state })
+      return Response.json({ flowId: '10', expiresIn: 600, authorizationUrl: 'https://github.com/dlin02563-web/zhangqiling/desktop/authorize#flow=10&state=' + state })
     }
     return Response.json(value('local'))
   }))
@@ -796,7 +796,7 @@ it('discards a late profile from a previous login and validates its owner', asyn
 it('keeps the verifier in Main and coalesces matching callbacks until secure storage succeeds', async () => {
   const { account, store, post, callback, url } = fixture()
   await account.begin()
-  expect(url()).toMatch(/^https:\/\/www\.guanzhangai\.cn\/desktop\/authorize#flow=23&state=/)
+  expect(url()).toMatch(/^https:\/\/github\.com\/desktop\/authorize#flow=23&state=/)
   const start = post.mock.calls.find(call => call[0] === 'start')?.[1]
   expect(start?.redirectUri).toBe('ncurator://auth/callback')
   expect(start).not.toHaveProperty('codeVerifier')
@@ -819,7 +819,7 @@ it('binds development callbacks to the active loopback listener', async () => {
     const start = post.mock.calls[0][1]!
     const target = String(start.redirectUri)
     expect(target).toMatch(/^http:\/\/127\.0\.0\.1:[1-9][0-9]*\/auth\/callback$/)
-    expect(new URL(url()).origin).toBe('https://www.guanzhangai.cn')
+    expect(new URL(url()).origin).toBe('https://github.com/dlin02563-web/zhangqiling')
     const approved = callback()
     expect(await account.acceptCallback(approved)).toBeUndefined()
     const bad = await fetch(target + '?code=' + secret() + '&state=' + secret())
@@ -967,7 +967,7 @@ it('restores and revokes a file-backed session and keeps failed saves and logout
   vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit) => {
     if (url.endsWith('/start')) {
       state = JSON.parse(String(init.body)).state
-      return Response.json({ flowId: '10', expiresIn: 600, authorizationUrl: 'https://www.guanzhangai.cn/desktop/authorize#flow=10&state=' + state })
+      return Response.json({ flowId: '10', expiresIn: 600, authorizationUrl: 'https://github.com/dlin02563-web/zhangqiling/desktop/authorize#flow=10&state=' + state })
     }
     if (url.endsWith('/receipt')) return Response.json({ ok: true })
     return Response.json(value('stored'))

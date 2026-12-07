@@ -100,7 +100,7 @@ Conversation 行（`user` / `assistant` / `tool`）进 `cache.messages` 只经 `
 - 交接只会在前序工具结果已写入 transcript 且 dispatch 队列清空后发生，因此下一次 brain 不会越过尚未记录的工具结果。Brain 已开始后才到达的追加请求由下一处 `context_budget` 边界处理。
 - 若最终回答已经开始，human graph 正常完成原交付；Main 在 `run_completed` 事件后创建一次续接 run。批次内的 user 按 FIFO 进入 transcript，各自保留正文、引用和附件快照；最后一条消息决定续接模型、偏好与执行权限。
 - 安全交接时较早的追加消息以 `context_only` run 和 user log 落库，最后一条由续接 run 写入。运行正常结束时自动启动续接；停止、失败和应用重启恢复时只把待处理消息转成普通 user log，不自动调用模型。
-- 桌面会话结束或应用重启恢复时，尚未执行的馆长追加消息只保留在本地时间轴，不进入模型上下文。会话绑定只存在于 Main 内存。
+- 桌面会话结束或应用重启恢复时，尚未执行的张起灵追加消息只保留在本地时间轴，不进入模型上下文。会话绑定只存在于 Main 内存。
 - 停止若发生在工具调用中途，已落库结果保持原样。`repairInterruptedToolCalls` 只在模型上下文投影中为没有结果的悬空调用补充合成 ToolMessage（“The run was interrupted before this tool call could be executed.”）；不会写成真实工具失败记录。
 
 ### 1.7 子会话与派发
@@ -623,7 +623,7 @@ Compaction 会重建消息前缀；Skill 首次加载、绑定或正文变化会
 `context_budget` 节点判定。有效窗口：
 
 ```text
-modelContext = 馆长/免费/推荐目录 contextWindowTokens | 缺失/自定义 → 475_000
+modelContext = 张起灵/免费/推荐目录 contextWindowTokens | 缺失/自定义 → 475_000
 effectiveWindow = min(475_000, floor(modelContext × 0.8))
 ```
 
@@ -924,11 +924,11 @@ brain 在进入本路径前**不得**再 `appendMessageLog(assistant)`，否则�
 
 `run_failed` 后：**run 层零自动重试**；LLM 调用层的 5 次自动重试是唯一例外，耗尽后才落 `run_failed`。Resume（第 6 节）：新建 run；log append `user`；不自动重试 failed run。
 
-馆长模型的上游失败由服务端终止事件提供 `error` 与 `retryable`，桌面端转换成统一的 `LlmProviderError.providerCode`。`llm_request_failed` 的短标题按 providerCode 具体化，例如「上游模型超时」「上游连接中断」「上游模型服务出错」「上游模型额度不足」「上游模型鉴权失败」「上游模型限流」「模型返回内容不完整」「内容安全拦截」；`rawMessage` 使用统一文案并带上本次计费状态（已免收／已计费／待确认）及紧凑的机制事实（结束原因、是否有正文、工具调用数量），不展示上游原始金额、请求文本或 requestId。
+张起灵模型的上游失败由服务端终止事件提供 `error` 与 `retryable`，桌面端转换成统一的 `LlmProviderError.providerCode`。`llm_request_failed` 的短标题按 providerCode 具体化，例如「上游模型超时」「上游连接中断」「上游模型服务出错」「上游模型额度不足」「上游模型鉴权失败」「上游模型限流」「模型返回内容不完整」「内容安全拦截」；`rawMessage` 使用统一文案并带上本次计费状态（已免收／已计费／待确认）及紧凑的机制事实（结束原因、是否有正文、工具调用数量），不展示上游原始金额、请求文本或 requestId。
 
 服务端只做中转并按 `finish_reason` 结算；**客户端判断这次响应是否可用，并决定是否重试**。`billing` 只用于展示和成本提示，不作为重试门禁。
 
-`classifyManagedLlmRetry` 驱动馆长模型的自动重试，沿用 `AI_LLM_CALL_MAX_RETRY_ATTEMPTS=5`：
+`classifyManagedLlmRetry` 驱动张起灵模型的自动重试，沿用 `AI_LLM_CALL_MAX_RETRY_ATTEMPTS=5`：
 
 - 与自定义 API 共用客户端的同一套重试决策、上限、退避和重试行 UI；分类信号按服务商事实输入，计费不参与判定；
 - 只对 `upstream_timeout`、`upstream_interrupted`、`upstream_error`、`upstream_rate_limited`、`incomplete`、`invalid_output`、`failed`、`unavailable` 且 `retryable=true` 的失败重试；瞬时传输失败（连接中断、后端短时不可用、恢复查询不可用）用**同一 requestId** 重试并采用固定 5 秒连接退避，仍为 5 次（约 25 秒），服务端按 requestId 去重，不会重复执行；已 settled 的失败才用新 requestId 作为新调用重试；已计费同样可重试，可能再次计费；
@@ -942,13 +942,13 @@ brain 在进入本路径前**不得**再 `appendMessageLog(assistant)`，否则�
 
 #### LLM 调用层重试
 
-`classifyLlmRetry`（自定义 API）与 `classifyManagedLlmRetry`（馆长）都由 `runLlmCallWithActivity` 驱动，沿用同一套 5 次上限、退避和重试行；前者按 HTTP/provider code/异常类型分类，后者信任服务端稳定 `retryable` 作为准入/终态信号，并额外把 `settlement_pending`、`settlement_in_progress`、`client_disconnected` 视为不可重放。`billing` 不参与重试判定。
+`classifyLlmRetry`（自定义 API）与 `classifyManagedLlmRetry`（张起灵）都由 `runLlmCallWithActivity` 驱动，沿用同一套 5 次上限、退避和重试行；前者按 HTTP/provider code/异常类型分类，后者信任服务端稳定 `retryable` 作为准入/终态信号，并额外把 `settlement_pending`、`settlement_in_progress`、`client_disconnected` 视为不可重放。`billing` 不参与重试判定。
 
 | 优先级 | 信号                | 判定                                                                                                                                                                                                                                                                                     |
 | ------ | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1      | HTTP status         | 401/402/403 → 不重试；408/429/500/502/503/504 → 可重试（有上限）；**429 使用指数退避**（2s 起、上限 15s）                                                                                                                                                                                |
 | 2      | providerCode / type | `insufficient_balance`、`quota_exceeded`、`invalid_api_key`、`authentication_error`… → 不重试；`rate_limit_exceeded`、`timeout`、`request_timeout`、`server_error`、`service_unavailable`、`resource_exhausted`… → 可重试；`rate_limit_exceeded` / `resource_exhausted` 使用同上指数退避 |
-| 3      | 类型信号            | `constructor.name` 为 `APIConnectionError` / `APIConnectionTimeoutError`，或 `error.name === 'TimeoutError'`（含一层 `cause`）→ 可重试、短退避；馆长瞬时传输失败使用固定 5 秒的连接退避，并用同一 requestId 去重                                                                         |
+| 3      | 类型信号            | `constructor.name` 为 `APIConnectionError` / `APIConnectionTimeoutError`，或 `error.name === 'TimeoutError'`（含一层 `cause`）→ 可重试、短退避；张起灵瞬时传输失败使用固定 5 秒的连接退避，并用同一 requestId 去重                                                                         |
 | 4      | unknown             | **不重试**；不匹配文案                                                                                                                                                                                                                                                                   |
 
 #### 告警（不停跑）

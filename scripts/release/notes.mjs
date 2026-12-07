@@ -63,7 +63,7 @@ export const renderGitHubReleaseNotes = ({ tag, notes, repositoryUrl }) => {
     DOMESTIC_GITHUB_NOTICE_ZH,
     'SHA256SUMS 提供安装包的 SHA-256 校验值。',
     '',
-    `[对应源码](${sourceUrl}) · [官网更新日志](https://www.guanzhangai.cn/zh/changelog)`,
+    `[对应源码](${sourceUrl}) · [官网更新日志](https://github.com/dlin02563-web/zhangqiling/zh/changelog)`,
     '',
     '## English',
     '',
@@ -75,7 +75,7 @@ export const renderGitHubReleaseNotes = ({ tag, notes, repositoryUrl }) => {
     DOMESTIC_GITHUB_NOTICE_EN,
     'SHA256SUMS contains the SHA-256 checksum of the installer.',
     '',
-    `[Source code](${sourceUrl}) · [Website changelog](https://www.ncurator.com/en/changelog)`,
+    `[Source code](${sourceUrl}) · [Website changelog](https://github.com/dlin02563-web/zhangqiling/en/changelog)`,
     ''
   ].join('\n')
 }

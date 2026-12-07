@@ -101,7 +101,7 @@ describe('application language and service preferences', () => {
       locale: 'en',
       serviceRoute: 'domestic'
     } as const
-    expect(manualUrl(runtime)).toBe('https://www.ncurator.com/en/manual')
-    expect(downloadPageUrl(runtime)).toBe('https://www.ncurator.com/en')
+    expect(manualUrl(runtime)).toBe('https://github.com/dlin02563-web/zhangqiling/en/manual')
+    expect(downloadPageUrl(runtime)).toBe('https://github.com/dlin02563-web/zhangqiling/en')
   })
 })

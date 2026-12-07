@@ -435,7 +435,7 @@ describe('ai tool docx backend', () => {
             nodeId: paragraph.nodeId,
             text: 'Beta',
             comment: 'Check this paragraph',
-            author: 'NCurator'
+            author: 'Zhangqiling'
           })
           const revisions = await harness.invoke<MutationResult>('docx_comments_revisions', {
             sourcePath,

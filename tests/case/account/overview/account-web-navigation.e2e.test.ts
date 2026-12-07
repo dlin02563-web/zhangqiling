@@ -15,7 +15,7 @@ import {
 } from '../../../harness/e2e/account'
 import { runE2ECase } from '../../../harness/e2e/run-e2e-case'
 
-const site = 'https://www.guanzhangai.cn'
+const site = 'https://github.com/dlin02563-web/zhangqiling'
 const overviewUrl = site + '/account'
 const rechargeUrl = site + '/account/recharge'
 const billingUrl = site + '/account/billing'

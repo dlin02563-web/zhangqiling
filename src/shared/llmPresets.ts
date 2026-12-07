@@ -135,7 +135,7 @@ export const mergePresetCatalogProviders = (
        * effort 必须一起带过来。
        *
        * 这里原先是逐个字段重建对象，漏掉了 effort —— 后端下发了档位、
-       * 解析层也读到了，但在这里被丢掉。表现就是「馆长模型有强度、
+       * 解析层也读到了，但在这里被丢掉。表现就是「张起灵模型有强度、
        * 自定义模型全都没有」，而且缓存里查不到任何 effort 痕迹。
        */
       const effort = parseEffort((model as { effort?: unknown }).effort)

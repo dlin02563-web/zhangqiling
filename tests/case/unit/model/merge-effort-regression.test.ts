@@ -5,7 +5,7 @@ import { mergePresetCatalogProviders, getPresetModel } from '../../../../src/sha
 /**
  * mergePresetCatalogProviders 曾经逐字段重建模型对象，漏掉了 effort。
  * 表现：后端下发了档位、解析层也读到了，但合并后消失，
- * 于是「馆长模型有强度、自定义模型全都没有」，缓存里也查不到 effort。
+ * 于是「张起灵模型有强度、自定义模型全都没有」，缓存里也查不到 effort。
  */
 describe('merge keeps effort', () => {
   const P = ['low', 'mid', 'high'] as const
@@ -42,7 +42,7 @@ describe('merge keeps effort', () => {
           modelName: 'deepseek-flash',
           providerKey: 'deepseek',
           label: 'DeepSeek V4.1 Flash',
-          iconUrl: 'https://www.guanzhangai.cn/llm/deepseek.png',
+          iconUrl: 'https://github.com/dlin02563-web/zhangqiling/llm/deepseek.png',
           priceTier: 'low',
           capabilities: ['text', 'vision'],
           effort: {
@@ -59,7 +59,7 @@ describe('merge keeps effort', () => {
           modelName: 'qwen3.8-max',
           providerKey: 'dashscope',
           label: 'Qwen3.8 Max',
-          iconUrl: 'https://www.guanzhangai.cn/llm/qwen.png',
+          iconUrl: 'https://github.com/dlin02563-web/zhangqiling/llm/qwen.png',
           priceTier: 'high',
           capabilities: ['text', 'vision'],
           effort: {

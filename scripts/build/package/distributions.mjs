@@ -45,8 +45,8 @@ for (const distribution of ACTIVE_RELEASE_DISTRIBUTIONS) {
   const marker = { distribution, appKey: distributionKeys[distribution] }
   const origin =
     distribution === 'international'
-      ? 'https://download.ncurator.com'
-      : 'https://download.guanzhangai.cn'
+      ? 'https://github.com/dlin02563-web/zhangqiling/releases'
+      : 'https://github.com/dlin02563-web/zhangqiling/releases'
   const configurationDirectory = path.join(root, 'release-stage', 'distribution', distribution)
   const output = path.join(root, 'dist', distribution)
   rmSync(output, { recursive: true, force: true })

@@ -1,4 +1,4 @@
-# NCurator-Desktop Workbench 测试计划
+# Zhangqiling-Desktop Workbench 测试计划
 
 ## 1. 总体目标
 
@@ -15,10 +15,10 @@
 - Workbench UI E2E 测试通过脚本在 case 运行时把 `tests/fixtures/workspace` 复制到临时目录；需要文件资料时通过 Settings UI 添加文件地址、检查更新和更新索引。前置是创建伙伴；文件地址按场景添加，不作为通用发送门禁。
 - Workbench 正式 e2e 不允许直接调用 `workspacePrepare`、直接写模型配置、fake model、fake search、fake docx、fake AI event、fake attachment pick 或固定 document id。现有用例的执行缺口见第 6 节。
 - Workbench e2e 按 `knowledge: none / cached / cold` 声明索引需求，默认 none。需要真实索引时复用生产 split/vector 计算缓存并隔离本用例统计；不自动追加 UI 预热用例，不复用存储和 UI 状态。缓存身份、按需预热与清理规则遵循 [测试规范](../test.md)。
-- Workbench 模型选择 helper 在 `custom` live 配置下直接进入「自定义模型」按名称搜索，等待异步返回的匹配选项可见后再判定是否存在，避免同名预设或免费模型改变测试入口；内置目标在同一自定义服务分组按公开内置型号的精确调用名选择；不因同名馆长或免费条目改变调用方式。
+- Workbench 模型选择 helper 在 `custom` live 配置下直接进入「自定义模型」按名称搜索，等待异步返回的匹配选项可见后再判定是否存在，避免同名预设或免费模型改变测试入口；内置目标在同一自定义服务分组按公开内置型号的精确调用名选择；不因同名张起灵或免费条目改变调用方式。
 - Workbench UI E2E 测试需要真实索引完成信号和 UI 可见状态作为等待条件；IPC observer 和 job 查询只能作为辅助证据，不能用来造业务状态。
 - 文件浏览用例通过真实点击展开工作地址根和所需子目录，已展开节点保持展开。
-- `file-preview-actions` 当前按生产真实索引能力覆盖 `pdf/docx/md/txt/xlsx/xlsm/xltx/xltm`：连续打开的文件要分别保留为资源 Tab，并能切回旧 Tab；Excel 普通预览覆盖可写 XLSX 编辑保存与撤销、宏/模板只读、切 Sheet 和拖列宽后仍可用。`workspace-file-explorer-open-refresh` 覆盖列表打开/焦点刷新、右键行内新建和确认移到回收站，以及删除后禁止自动保存重建。`file-preview-external-change-auto-refresh` 另行覆盖所有实时预览的统一磁盘监听：以普通文本、DOCX、PPTX、XLSX 为代表验证，文件地址内的文件和 `userData/partners/{id}/runtime/assets` 中的真实附件复用同一预览刷新链路；审核 Diff 快照不监听；仅文件内容变化才提示“已自动刷新”，打开外部应用或仅元数据变化不提示。WPS 刷新分两条：`wps-sync-dispatch-on-write-and-revert` 覆盖馆长对 docx / xlsx / pptx 的 `/status` dispatch，不打开 WPS；真窗口刷新 `wps-office-reload-on-write-and-revert`（路径 `result/wps-office/`，`pnpm test:workbench:wps-office`）覆盖已授权 WPS 窗口，因本机授权弹窗可能卡住自动化。加载项与 `publish.xml` / `authaddin` 合并由 unit 覆盖；用户行为见 `WB-WPS-001`。
+- `file-preview-actions` 当前按生产真实索引能力覆盖 `pdf/docx/md/txt/xlsx/xlsm/xltx/xltm`：连续打开的文件要分别保留为资源 Tab，并能切回旧 Tab；Excel 普通预览覆盖可写 XLSX 编辑保存与撤销、宏/模板只读、切 Sheet 和拖列宽后仍可用。`workspace-file-explorer-open-refresh` 覆盖列表打开/焦点刷新、右键行内新建和确认移到回收站，以及删除后禁止自动保存重建。`file-preview-external-change-auto-refresh` 另行覆盖所有实时预览的统一磁盘监听：以普通文本、DOCX、PPTX、XLSX 为代表验证，文件地址内的文件和 `userData/partners/{id}/runtime/assets` 中的真实附件复用同一预览刷新链路；审核 Diff 快照不监听；仅文件内容变化才提示“已自动刷新”，打开外部应用或仅元数据变化不提示。WPS 刷新分两条：`wps-sync-dispatch-on-write-and-revert` 覆盖张起灵对 docx / xlsx / pptx 的 `/status` dispatch，不打开 WPS；真窗口刷新 `wps-office-reload-on-write-and-revert`（路径 `result/wps-office/`，`pnpm test:workbench:wps-office`）覆盖已授权 WPS 窗口，因本机授权弹窗可能卡住自动化。加载项与 `publish.xml` / `authaddin` 合并由 unit 覆盖；用户行为见 `WB-WPS-001`。
 - docx apply case 需要真实 docx 输入、真实 AI 编辑、真实写回记录、真实预览和真实回退。
 - text-file apply case 需要真实 Markdown 或代码文件、真实 `file_edit`、真实结构化 diff、独立 `TextFileDiffViewer` 和按原始 bytes 回退。
 - image generation apply case 需要真实模型先加载外置 `image-generation` 工具包、真实调用 `image_generate`、生成可解码图片、展示修改入口和图片预览，并完成新建图片回退。
@@ -47,7 +47,7 @@ Workbench 顶层 suite 按用户任务闭环划分，不逐一复制 PRD 小节�
 
 - `conversation` 验证伙伴、composer、时间轴与清空、模型偏好和 `@` 参考资料 token。发送门禁是已有伙伴 + 输入非空。
 - `run` 验证智能模式运行中的过程流、追加消息安全交接、持久化恢复、停止、审批、压缩提示和 AI 内置浏览器任务。
-- `result` 验证普通文件预览、修改文件工作区、真实 docx 预览、文本 diff、回退、多文件修改入口，以及馆长 WPS 通道对 docx / xlsx / pptx 的 dispatch 与本机已授权 WPS 中的 Word / Excel / PPT窗口刷新。
+- `result` 验证普通文件预览、修改文件工作区、真实 docx 预览、文本 diff、回退、多文件修改入口，以及张起灵 WPS 通道对 docx / xlsx / pptx 的 dispatch 与本机已授权 WPS 中的 Word / Excel / PPT窗口刷新。
 - `scheduled-task` 验证创建、编辑、资料引用、伙伴绑定、启用、定时与立即执行，以及删除和失效边界。
 - Workbench 测试全部是 `e2e`，覆盖 Electron、renderer、IPC、真实 AI、右侧面板和文件系统联动。
 - AI 提问统一归入 `run/blocker`：真实 UI 展示数字徽标单选、方框多选和无选项输入，无独立其他选项，推荐使用标题旁标签，覆盖手动下一步、多问题切换与刷新恢复；等待回答时侧栏伙伴行显示「需要你的协助」，刷新或切换伙伴后仍保留，提交、取消或结束后清除，审批等待不显示；提交后在对应 Activity 工具行下按顺序显示问题与用户答案。审批结果也在对应工具行下显示，不再使用旧图标前缀或 hover 替换文案。
@@ -72,7 +72,7 @@ tests/case/workbench/
     message/
     scope/
     prefix-cache/      # 跨 run 前缀缓存
-    provider-matrix/   # 馆长目录、图文发版回归及独立连通性冒烟
+    provider-matrix/   # 张起灵目录、图文发版回归及独立连通性冒烟
   run/
     process/
     blocker/
@@ -230,7 +230,7 @@ pnpm test:update:e2e
 - 测试类型：`e2e / live`
 - What：三类模型入口、自定义精确型号选择、手填及错误反馈。
 - Why：目录更新或自动回退可能改变用户选择及计费方式。
-- How：未登录检查馆长引导、免费及自定义入口；通过 Settings 创建模板及手动连接，使用新版目录中不同的条目 ID 和 `modelName`，选择精确型号完成真实调用，核对出站使用实际型号且重启保留原选择。用转发代理的无效路径形成真实服务错误，核对分组、展开、收起、复制及刷新，覆盖部分成功和搜索无匹配。核对普通模型列表不显示常驻右上刷新按钮，自定义视图的刷新入口仍可用；检查手填的空白、取消、保存、去重及跨伙伴选择；刷新、编辑、重启和目录停用后核对原选择，再删除连接检查失效。成功、取消及失败后的上下文用量与本地日志投影核对。
+- How：未登录检查张起灵引导、免费及自定义入口；通过 Settings 创建模板及手动连接，使用新版目录中不同的条目 ID 和 `modelName`，选择精确型号完成真实调用，核对出站使用实际型号且重启保留原选择。用转发代理的无效路径形成真实服务错误，核对分组、展开、收起、复制及刷新，覆盖部分成功和搜索无匹配。核对普通模型列表不显示常驻右上刷新按钮，自定义视图的刷新入口仍可用；检查手填的空白、取消、保存、去重及跨伙伴选择；刷新、编辑、重启和目录停用后核对原选择，再删除连接检查失效。成功、取消及失败后的上下文用量与本地日志投影核对。
 - 失败反馈：同一回答的失败短标题只出现一次，失败气泡仍可展开查看详情（`WB-SESSION-007-AC8`）。
 - Oracle：入口、模型行、侧栏及精确选择覆盖 `WB-COMPOSER-007-AC1/AC2/AC3/AC4`；失效提示且不自动回退覆盖 `WB-COMPOSER-007-AC6`；个人自定义调用补证 `WB-COMPOSER-007-AC15`，免费目录错误／空态仅为负向反馈，不能计为 `AC14` 免费可用性通过。正向免费调用见 `published-free-model-smoke`；账号变化下的免费／自定义资料保持及正式平台零消费见 [Account 矩阵](account-test.md#anonymous-existing-usage)，受控上游与 live 证据分开。错误归组、原文复制、Key 脱敏、刷新及手填生命周期覆盖 `WB-COMPOSER-007-AC16/AC17/AC18`。入口图标及主模型选择覆盖 `WB-COMPOSER-007-AC7`、`WB-COMPOSER-013-AC1`；终态上下文补证 `WB-COMPOSER-013-AC5`，异常 cause 和持久化失败由 Unit 补充。
 
@@ -249,27 +249,27 @@ pnpm test:update:e2e
 #### `managed-model-catalog`
 
 - 测试类型：`e2e`
-- What：馆长目录登录边界、选择保持、动态折扣及公开信息展示。
+- What：张起灵目录登录边界、选择保持、动态折扣及公开信息展示。
 - Why：登录或充值后自动改模型、旧账号缓存及采购信息泄漏会造成误收费或隐私问题。
-- How：使用独立 Account 测试服务的馆长目录联调配置，按需执行 `pnpm test:e2e:source --case managed-model-catalog`。在真实桌面核对未登录引导，网页登录授权后以零余额打开馆长详情。经管理网页修改馆长条目的简介、价格档位和售价，重新打开桌面模型列表，由自动目录读取核对变化（不依赖普通列表已移除的常驻刷新按钮）；显式选中条目时比较列表与 Composer 名称的实际文字颜色，并核对圆圈最大值，目录更新后保持已选状态。再通过测试渠道充值、停用条目，重新打开列表核对停用结果，再退出并以另一账号授权。选中免费与个人连接时的登录状态变化由 Account 的 `anonymous-existing-usage` 回归，复杂时段和数据输出由官网目录接口及管理 E2E 验证。
-- Oracle：登录前显示单行优惠入口，零余额可读馆长目录，登录、充值、刷新及失效不换型号或计费方式，旧账号受保护目录不再展示，覆盖 `WB-COMPOSER-007-AC20`。列表与侧栏的折扣随目录同步更新，侧栏显示馆长余额、目录返回的整段简介及已配置的价格档位。简介中配置的折扣说明随刷新出现，省略单价、分时明细及采购信息，覆盖 `WB-COMPOSER-007-AC21`，并补充 `WB-COMPOSER-007-AC2/AC3` 的馆长区域。选中名称的实际文字颜色与暖棕色列表行一致，补证 `WB-COMPOSER-007-AC4`。圆圈最大值为测试馆长条目 131,072 Token 容量对应的 104,857 Token，覆盖 `WB-COMPOSER-008-AC3` 的 UI 部分。
+- How：使用独立 Account 测试服务的张起灵目录联调配置，按需执行 `pnpm test:e2e:source --case managed-model-catalog`。在真实桌面核对未登录引导，网页登录授权后以零余额打开张起灵详情。经管理网页修改张起灵条目的简介、价格档位和售价，重新打开桌面模型列表，由自动目录读取核对变化（不依赖普通列表已移除的常驻刷新按钮）；显式选中条目时比较列表与 Composer 名称的实际文字颜色，并核对圆圈最大值，目录更新后保持已选状态。再通过测试渠道充值、停用条目，重新打开列表核对停用结果，再退出并以另一账号授权。选中免费与个人连接时的登录状态变化由 Account 的 `anonymous-existing-usage` 回归，复杂时段和数据输出由官网目录接口及管理 E2E 验证。
+- Oracle：登录前显示单行优惠入口，零余额可读张起灵目录，登录、充值、刷新及失效不换型号或计费方式，旧账号受保护目录不再展示，覆盖 `WB-COMPOSER-007-AC20`。列表与侧栏的折扣随目录同步更新，侧栏显示张起灵余额、目录返回的整段简介及已配置的价格档位。简介中配置的折扣说明随刷新出现，省略单价、分时明细及采购信息，覆盖 `WB-COMPOSER-007-AC21`，并补充 `WB-COMPOSER-007-AC2/AC3` 的张起灵区域。选中名称的实际文字颜色与暖棕色列表行一致，补证 `WB-COMPOSER-007-AC4`。圆圈最大值为测试张起灵条目 131,072 Token 容量对应的 104,857 Token，覆盖 `WB-COMPOSER-008-AC3` 的 UI 部分。
 - `desktop-account.test.ts` 中的 `reads managed pricing with the active account and drops a response delivered after account change` 补证目录签名、折扣更新、按条目 ID 解析上下文窗口、运行和圆圈共用的窗口取值及旧账号响应隔离。
 
 #### `managed-image-conversation`
 
 - 测试类型：`e2e / live`，使用 `pnpm test:e2e:source --case managed-image-conversation` 按需执行。
-- What：馆长视觉模型通过真实桌面识别附件，并在同一会话处理历史图片和本轮图片。
+- What：张起灵视觉模型通过真实桌面识别附件，并在同一会话处理历史图片和本轮图片。
 - Why：消息投影、转发和工具流任一环节丢图或中止，都会让带图续聊失败。
-- How：使用独立 Account 测试服务准备邮箱和充值，目录走实际 API，推理与用量来自真实 DeepSeek V4.1 Flash。通过桌面授权和模型菜单选中馆长模型，分别检查列表行和 Composer 已选项，图标由 Electron 直接从官网加载。在同一伙伴用附件按钮依次附上两张合成图，复用 runner 的系统文件路径输入，应用通过正式附件入口导入。用图片读取工具检查每张图，并从网页本人账号查看账单。
+- How：使用独立 Account 测试服务准备邮箱和充值，目录走实际 API，推理与用量来自真实 DeepSeek V4.1 Flash。通过桌面授权和模型菜单选中张起灵模型，分别检查列表行和 Composer 已选项，图标由 Electron 直接从官网加载。在同一伙伴用附件按钮依次附上两张合成图，复用 runner 的系统文件路径输入，应用通过正式附件入口导入。用图片读取工具检查每张图，并从网页本人账号查看账单。
 - Oracle：列表和 Composer 按公开目录显示 DeepSeek V4.1 Flash，运行中的图标使用实际官网地址且可解码。两轮均从真实 UI 完成，第二轮包含按顺序排列的历史图和新图。聊天记录保留路径和图片元数据，执行器只在线路上编码图片，覆盖 `WB-COMPOSER-013-AC2/AC3/AC4`。工具回合完成后继续请求，实际用量、桌面余额与本人网页账单逐笔一致，补证 `WB-COMPOSER-015-AC5`。
 
 #### `live-preset-provider-smoke`
 
 - 测试类型：`e2e / live`（路径 `conversation/provider-matrix/`，独立连通性检查；仅专用命令或显式 `--case live-preset-provider-smoke` 执行）
 - What：对已填写 live Key 的内置服务商，通过 Settings 的已知服务商模板创建自定义连接，在对应分组选择精确型号并各发一句“你好”；免费目录可用时再完成一次免费调用。
-- Why：日常 live 只跑单一目标，仍须按需验证各客户端内置服务商及免费网关连通，不能把个人连接冒烟当成馆长收费链路验证。
-- How：独立执行现有冒烟入口，不加入日常或全量回归；读取实际配置的 live 目标，通过 UI 创建连接、伙伴并精确选择目标型号，逐一等待真实终态。客户端内置服务商或对应内置型号缺失时如实记录接入缺口，不改选同名馆长或其他计费类型，不直接写配置。免费调用使用实际目录和免费凭证，不要求业务登录。
-- Oracle：各目标确实调用所选自定义连接和型号，Key 不泄漏且不产生馆长钱包消费；免费调用独立有效。所选型号最终回答非空，缺少配置的目标如实记录；模型行选择补证 `WB-COMPOSER-007-AC4/AC14/AC15`。
+- Why：日常 live 只跑单一目标，仍须按需验证各客户端内置服务商及免费网关连通，不能把个人连接冒烟当成张起灵收费链路验证。
+- How：独立执行现有冒烟入口，不加入日常或全量回归；读取实际配置的 live 目标，通过 UI 创建连接、伙伴并精确选择目标型号，逐一等待真实终态。客户端内置服务商或对应内置型号缺失时如实记录接入缺口，不改选同名张起灵或其他计费类型，不直接写配置。免费调用使用实际目录和免费凭证，不要求业务登录。
+- Oracle：各目标确实调用所选自定义连接和型号，Key 不泄漏且不产生张起灵钱包消费；免费调用独立有效。所选型号最终回答非空，缺少配置的目标如实记录；模型行选择补证 `WB-COMPOSER-007-AC4/AC14/AC15`。
 
 #### `published-free-model-smoke`
 
@@ -477,7 +477,7 @@ pnpm test:update:e2e
 
 - 测试类型：`e2e`，纳入国内正式包回归。
 - 桌面执行层另通过 `desktop-account.test.ts` 接入隔离测试 API，验证工具完成确认后才继续同一 run、换号丢弃迟到分片，以及完成确认丢失时按原请求查回。
-- What：馆长请求零余额拒绝、用户停止及完成确认丢失后的原请求恢复。
+- What：张起灵请求零余额拒绝、用户停止及完成确认丢失后的原请求恢复。
 - Why：直接套用通用 429、断流及超时重试可能重复执行、重复收费，或把用户身份和资金门禁误当作临时并发问题。
 - How：使用实际桌面和隔离计费 API，通过受控流精确停在已受理、未完成的状态。桌面提交零余额请求，经测试渠道充值后发送并停止调用，再发送一轮，由网络边界丢弃已结算的完成确认。主进程按原请求查回，核对 UI、请求编号和钱包。并发配额由接口回归覆盖，重试交互见 `llm-retry-process-row`。
 - Oracle：零余额拒绝不执行模型或产生费用。停止后桌面结束运行，服务端未取得可信终态时免收。完成确认丢失后正文和运行仍可正常结案，桌面只对该请求查回，不重发、换号或重复收费，补证 `WB-COMPOSER-015-AC5`。瞬时后端不可用/连接中断用同一 requestId 和连接退避重试；202 已受理且未结束时同 ID 查回，不重复执行；已 settled 后才用新 requestId 新调用。已计费不阻断客户端自动重试、只有空响应/无可用内容才重试、完整或不完整 tool call 不整次重试，由 unit `desktop-account.test.ts` 与 `llm-error-classification.test.ts` 覆盖，补证 `WB-COMPOSER-015-AC6`。
@@ -568,18 +568,18 @@ pnpm test:update:e2e
 #### `browser-navigate-error-page`
 
 - 测试类型：`e2e`
-- What：地址栏输入什么协议就打开什么；裸主机只补 https 且失败不改 http；写明 http 能打开真实页；写明 https 失败停在馆长统一错误页并展示 Chromium 错误码、保留 tabId；加载中地址栏底边可见进度线，错误页出现后进度线淡出；AI `navigate` 等到真实内容再成功，失败把 `Error` 与 `tabId` 一并返回。
-- Why：用户倾向访问啥就是啥，不自动 https→http。WebContentsView 不会画出 Chrome 外壳那张 `chrome-error://` 页；主框架 `did-fail-load` 必须落到同一张馆长错误页，底部是 Chromium 给出的真实 `ERR_` 码，不能停在白屏。
+- What：地址栏输入什么协议就打开什么；裸主机只补 https 且失败不改 http；写明 http 能打开真实页；写明 https 失败停在张起灵统一错误页并展示 Chromium 错误码、保留 tabId；加载中地址栏底边可见进度线，错误页出现后进度线淡出；AI `navigate` 等到真实内容再成功，失败把 `Error` 与 `tabId` 一并返回。
+- Why：用户倾向访问啥就是啥，不自动 https→http。WebContentsView 不会画出 Chrome 外壳那张 `chrome-error://` 页；主框架 `did-fail-load` 必须落到同一张张起灵错误页，底部是 Chromium 给出的真实 `ERR_` 码，不能停在白屏。
 - How：启动只提供 HTTP 的本地页面。Workbench 打开浏览器 Tab：地址栏只填 `127.0.0.1:端口/path`，确认停在 https 错误页且没有改成 http；再填明确 `http://…` ，加载中可见浅蓝色底线，等到页面口令出现；再对同一 http 地址走 AI `navigate` 与 `screenshot`（Stagehand 连本机 CDP 桥）；另一次写明无法解析的 https 主机，确认错误页标题为「无法访问此站点」、含「无法加载」与 Chromium `ERR_` 错误码、地址栏仍是 https、工具失败含 `tabId`。页面第一屏故意空白、约 1.5s 后再出标题和输入框，覆盖验证页等待。
-- Oracle：裸主机保持 https 并出现错误页，对齐 `WB-PANEL-004-AC15`；明确 http 打开含口令的页并对齐 `WB-PANEL-004-AC9`；加载中可见地址栏底边浅蓝色进度线，错误页出现后进度线必须淡出，对齐 `WB-PANEL-004-AC19`；对该 Tab 截图成功即证明 Stagehand 走按需 CDP 桥，对齐 `WB-PANEL-004-AC10`；明确 https 失败无 `chrome-error://`，错误页为馆长统一 Chrome 式「无法访问此站点」页并含 Chromium `ERR_` 错误码，对齐 `WB-PANEL-004-AC16`；AI `navigate` 成功含 `tabId` 与最终 http URL，失败含 `error` 与同一 `tabId`，对齐 `WB-PANEL-004-AC17`、`WB-PANEL-004-AC18`。Playwright 驱动窗口会自带 `--remote-debugging-port`，不作为本 case 失败条件。
+- Oracle：裸主机保持 https 并出现错误页，对齐 `WB-PANEL-004-AC15`；明确 http 打开含口令的页并对齐 `WB-PANEL-004-AC9`；加载中可见地址栏底边浅蓝色进度线，错误页出现后进度线必须淡出，对齐 `WB-PANEL-004-AC19`；对该 Tab 截图成功即证明 Stagehand 走按需 CDP 桥，对齐 `WB-PANEL-004-AC10`；明确 https 失败无 `chrome-error://`，错误页为张起灵统一 Chrome 式「无法访问此站点」页并含 Chromium `ERR_` 错误码，对齐 `WB-PANEL-004-AC16`；AI `navigate` 成功含 `tabId` 与最终 http URL，失败含 `error` 与同一 `tabId`，对齐 `WB-PANEL-004-AC17`、`WB-PANEL-004-AC18`。Playwright 驱动窗口会自带 `--remote-debugging-port`，不作为本 case 失败条件。
 
 #### `browser-navigate-cnipa-https`
 
 - 测试类型：`e2e`
-- What：地址栏打开 `https://epub.cnipa.gov.cn/` 时保持 https，失败或超时时画出馆长错误页，不自动改 http。
+- What：地址栏打开 `https://epub.cnipa.gov.cn/` 时保持 https，失败或超时时画出张起灵错误页，不自动改 http。
 - Why：这是会掐 https 或长时间转圈的真实站点；去掉协议降级后，用户必须看到错误页而不是白屏进度条。
 - How：Workbench 打开浏览器 Tab，输入明确 https 地址，加载中可见浅蓝色进度线，等到错误页或真实首页，且地址栏仍是 https。明确 http 的产品链路由 `browser-navigate-error-page` 的真实本地页面验证；专利站公网 http 首页没有应用链路自动化证据。
-- Oracle：最终 URL 仍是 https，不是 `chrome-error://`，不是自动改成的 http；若打不开则出现馆长「无法访问此站点」页（底部为 Chromium `ERR_`）且进度线淡出，对齐 `WB-PANEL-004-AC15`、`WB-PANEL-004-AC16`、`WB-PANEL-004-AC19`。
+- Oracle：最终 URL 仍是 https，不是 `chrome-error://`，不是自动改成的 http；若打不开则出现张起灵「无法访问此站点」页（底部为 Chromium `ERR_`）且进度线淡出，对齐 `WB-PANEL-004-AC15`、`WB-PANEL-004-AC16`、`WB-PANEL-004-AC19`。
 
 #### `web-read-from-search-result`
 
@@ -631,7 +631,7 @@ pnpm test:update:e2e
 - How：创建伙伴并添加文件地址后，从文件列表连续打开真实 pdf、docx、md、txt 文件；检查预览内容和工具条；展开打开方式菜单，确认触发系统关联应用查询、存在默认应用标记和至少一个系统返回的 Handler；docx / xlsx 在打开方式含 WPS 时工具栏问号可见，pdf / md / txt / xlsm 不可见；确认产生四个文件 Tab，再切回 Markdown Tab；从文件列表打开 `xlsx/xlsm/xltx/xltm`，关闭保持展开的悬浮文件列表后，先核对 `xlsx` 打开及复制后源字节未变，再通过真实网格输入新值，读取磁盘确认自动保存，撤销后复验磁盘值恢复；`xlsm/xltx/xltm` 尝试编辑后用原生复制核对仍为原值，并确认源字节未变；另验证切 Sheet 和拖列宽。在隔离工作簿加入无缓存及过期缓存公式，使用真实网格选中与复制读取显示结果，包含零值和跨 Sheet 引用。工作簿同时包含足够的行，通过真实鼠标拖选 C17:C20，检查 AI 引用浮层可见且位于预览内，输入想法后添加到 Composer，核对工作表、范围和四行快照；滚动后从 Composer 回跳编辑并删除引用，再切 Sheet，通过真实鼠标点击 B1 验证单格引用入口。只读读取 DOM 区分表格主画布与内嵌文字编辑器画布，不用任意第一个 canvas 作为网格。
 - Oracle：加号文件标签、目录懒加载、PDF 命中定位、Markdown / UTF-8 文本预览、可写 XLSX 可编辑并自动保存、宏和模板只读且均可浏览、选中态、面包屑、系统打开方式与工具栏行为整体对齐 `WB-PANEL-003`、`WB-EXCEL-002-AC1`；WPS 问号说明及点击直达专项手册对齐 `WB-PANEL-003-AC22`；各文件分别保留且旧 Tab 可恢复；从“打开文件”选择器选中文件后选择器 Tab 被文件 Tab 原位替换、不残留，对齐 `WB-PANEL-001-AC1`。目录打开刷新由 `workspace-file-explorer-open-refresh` 覆盖。普通预览 FORCED 计算无缓存与过期缓存公式，结果显示准确，未手动编辑时，打开和复制预览不写回源文件；手动编辑自动保存与撤销恢复对齐 `WB-PANEL-003-AC36`。多行区域和跨 Sheet 单格都能显示 AI 引用入口，确认后范围与快照准确，滚动后 Composer 回跳、编辑和删除可用；对齐 `WB-DOCUMENT-REFERENCE-002-AC1`。
 
-- 默认应用补充验收：应用行名称实际绘制在行内且不被裁掉，应用较多时列表滚动且底部设置与文件夹入口仍在浮层可见范围内，应用行仅本次打开，生效应用仅显示“默认”，无逐行设置按钮；经“默认打开应用…”进入同一浮层选择页，标题可返回，选择只保存偏好并返回列表，不触发外部打开，选择“使用系统设置”清除偏好；不常驻显示扩展名及生效范围说明。通过真实菜单设置默认、一次性打开、恢复系统设置，跨 Tab／伙伴及重启恢复，覆盖 WB-PANEL-003 的馆长偏好规则；应用失效与查询失败按真实环境人工补验，不注入系统关联。
+- 默认应用补充验收：应用行名称实际绘制在行内且不被裁掉，应用较多时列表滚动且底部设置与文件夹入口仍在浮层可见范围内，应用行仅本次打开，生效应用仅显示“默认”，无逐行设置按钮；经“默认打开应用…”进入同一浮层选择页，标题可返回，选择只保存偏好并返回列表，不触发外部打开，选择“使用系统设置”清除偏好；不常驻显示扩展名及生效范围说明。通过真实菜单设置默认、一次性打开、恢复系统设置，跨 Tab／伙伴及重启恢复，覆盖 WB-PANEL-003 的张起灵偏好规则；应用失效与查询失败按真实环境人工补验，不注入系统关联。
 
 - Oracle：使用真实 HTML 及其相对路径 JS/JSON，通过文件列表打开，等待子页面加载完成并将应用置前后点击页面按钮，验证脚本运行与隔离，覆盖 `WB-PANEL-005-AC1/AC2`；使用真实 H.264 MP4 与 H.265 MKV，从文件列表验证直接播放、自动转换、进度、缓存重开及类型图标，覆盖 `WB-PANEL-006-AC1/AC3/AC4/AC8`，关闭最后一个文件标签后自动折叠覆盖 `WB-PANEL-001-AC3`。隔离工作区只保留本用例引用的共享真实文档，视频由 FFmpeg 在测试工作区创建。正式包双平台的声音、倍速、全屏、HTTPS 直链、网络失败与退出中断按人工检查补证。
 
@@ -748,8 +748,8 @@ pnpm test:update:e2e
 
 - 引用前置：连续处理三种格式时，Excel 预览异步刷新后点击下一个 PPT 引用仍须插入真实 token 并恢复 Composer 输入焦点；候选使用其生成时的有效查询位置，不依赖仍停留在编辑器中的浏览器原生选区。
 - 测试类型：`e2e / exclusive`
-- What：真实 AI 写回并回退已有 docx、xlsx、pptx 后，馆长回环 `GET /status` 对每条路径各记录至少一次 open dispatch。
-- Why：WPS 窗口刷新依赖加载项；若馆长写盘后没有 dispatch，窗口不可能更新。这条不打开 WPS，用来单独定位三种格式的挂钩。只测 docx 不能证明表格 / 演示写盘也会通知。回环优先端口 `18723`，并行包测会抢端口，因此独占执行。
+- What：真实 AI 写回并回退已有 docx、xlsx、pptx 后，张起灵回环 `GET /status` 对每条路径各记录至少一次 open dispatch。
+- Why：WPS 窗口刷新依赖加载项；若张起灵写盘后没有 dispatch，窗口不可能更新。这条不打开 WPS，用来单独定位三种格式的挂钩。只测 docx 不能证明表格 / 演示写盘也会通知。回环优先端口 `18723`，并行包测会抢端口，因此独占执行。
 - How：从现有共享 fixture 创建隔离临时副本，在注册工作区前仅保留 `WPS_OFFICE_COVERAGE_TARGETS` 指定的 `sample-edit.docx`、`经营周报.xlsx`、`品牌策略提案.pptx`；不改公共样本、不生成替代数据。保留真实 UI 扫描与索引准备，不让无关大文档的冷向量化占用本专项前置预算。通过真实 Workbench UI 依次选择三份文件，编辑指令明确包含当前目标文件名和本轮标记。不连接 `/events`、不打开 WPS。每种格式写回后轮询 `127.0.0.1` 的 `/status`，确认 `lastDispatches` 含该路径；再确认回退后再增加一次。
 - Oracle：磁盘写回含标记、回退恢复原文；每种格式写回后该路径至少 1 次 dispatch，回退后次数继续增加，对齐 `WB-WPS-001-AC2`、`WB-WPS-001-AC3`。无客户端时仍记录 dispatch；未连接时不发 close，对齐 `WB-WPS-001-AC4`。
 
@@ -759,7 +759,7 @@ pnpm test:update:e2e
 - 前置：通过真实通用设置界面开启「点击差异时使用 WPS」，读取持久化设置确认后返回伙伴；Word、Excel 的默认应用内定位不算 WPS 导航。
 - What：Office 审核点击打开 WPS 并定位当前文件，覆盖未打开与已打开两次点击。
 - Why：仅验证启动或写回刷新不能证明差异区域定位成功。
-- How：隔离伙伴通过真实 UI 选择完全访问，在工作区注册与索引前给三类临时输入添加本轮唯一文件名，避免表格恢复窗口的同名冲突；WPS 关闭时由真实 AI 修改三类文件；通过“默认打开应用…”选择页设置馆长默认 WPS，通过审核区域点击启动并读取真实加载项选择回报，再次点击验证已打开路径。每个组件分别记录授权与失败原因，未授权明确跳过；不会通过内部 IPC 触发被测导航，读取索引和状态仅收集证据。Excel 按真实审核工作簿的行高列宽计算点击位置，并通过拖动分隔条保证目标可见；PPT 点击审核 SVG 中与索引对应的实际元素身份。macOS 演示通过实际 SlideID 校验，表格打开时重算造成的未保存状态不得阻止可唯一确认的单元格定位。
+- How：隔离伙伴通过真实 UI 选择完全访问，在工作区注册与索引前给三类临时输入添加本轮唯一文件名，避免表格恢复窗口的同名冲突；WPS 关闭时由真实 AI 修改三类文件；通过“默认打开应用…”选择页设置张起灵默认 WPS，通过审核区域点击启动并读取真实加载项选择回报，再次点击验证已打开路径。每个组件分别记录授权与失败原因，未授权明确跳过；不会通过内部 IPC 触发被测导航，读取索引和状态仅收集证据。Excel 按真实审核工作簿的行高列宽计算点击位置，并通过拖动分隔条保证目标可见；PPT 点击审核 SVG 中与索引对应的实际元素身份。macOS 演示通过实际 SlideID 校验，表格打开时重算造成的未保存状态不得阻止可唯一确认的单元格定位。
 - Oracle：`WB-WPS-001-AC6/AC7`：已授权组件必须给出当前文件与实际选区的 located/container 回报，两次导航不得写入文件，也不得触发 close/reload；未授权组件不伪造覆盖。未保存编辑、多实例及位置失效由协议 Unit 补证与真机人工验收；Word 追加文字及邻段变化、PPT 原元素改字、Excel 无关保存与可唯一确认的行列位移仍可定位，重复／目标删除有 toast，原文件与未保存状态不变。
 
 #### `wps-office-reload-on-write-and-revert`
@@ -767,8 +767,8 @@ pnpm test:update:e2e
 - 前置：通过真实通用设置界面开启「点击差异时使用 WPS」，再执行审核定位；窗口刷新本身不依赖该偏好。
 - 测试类型：`e2e / exclusive`（路径 `result/wps-office/`；可单独执行，发版按影响范围选择或随全量测试）
 - What：本机已授权的 WPS 打开目标 docx、xlsx、pptx 后，真实 AI 写回/回退让对应组件加载项先 close 放锁再写盘再 open，窗口摘录分别含标记和恢复原文。
-- Why：只证明馆长 dispatch 不能证明用户看到的 WPS 窗口已换新稿。Windows 上 WPS 独占锁必须先 close 才能写盘。文字、表格、演示是独立客户端，只测 docx 不能证明 Excel / PPT 窗口会刷新。授权弹窗可能卡住无人值守自动化，因此提供单独命令；发版时按影响范围选择，发版全量测试包含该 case。
-- How：在隔离伙伴内通过真实 UI 选择完全访问并确认，再执行 WPS 刷新和导航闭环。执行 `pnpm test:workbench:wps-office` 或 `--case wps-office-reload-on-write-and-revert`；可用测试专属 `WPS_E2E_HOSTS=et`（逗号分隔 `wps/et/wpp`）单独诊断组件，未选组件明确记为本轮未执行，子集通过不代表三格式通过。不覆盖拷加载项、不点授权、不用辅助功能点 UI。进用例前先做 WPS 环境归零（Windows 不带 `/F` 请求关闭 wps / et / wpp；macOS 先只向主进程发送 TERM，保留加载项子进程完成退出，超时再清理全部残留进程；临时工作区仅由各 case 的资源作用域回收，不按前缀批量删除其他轮次的目录，超时残留由 runner 按通用过期规则清理），否则上一轮残留实例会冒充本轮客户端。馆长回环先起来；`publish.xml` 与授权 path 保持 `http://127.0.0.1:18723/addon/`。若回环不在优先端口 `18723`（说明本机另有馆长占用），跳过整案，因为已打开的 WPS 仍从优先端口拉加载项。独占 `18723` 时，先在注册工作区与索引前为 `sample-edit.docx`、`经营周报.xlsx`、`品牌策略提案.pptx` 的临时副本添加本轮唯一文件名；真实引用、AI 指令、修改入口和 WPS 校验均使用该名称，避免表格恢复窗口中的旧同名文件阻塞。再分别用本机 WPS 打开临时工作区文件：macOS 走 `open -a`，归零后仅对 Launch Services 尚未注销旧进程导致的 `-600` 在 5 秒内重试准备打开，其他错误直接失败；Windows 按注册表 `InstallRoot` 与默认安装目录解析启动器 / 对应组件 exe（`wps.exe` / `et.exe` / `wpp.exe`），进程拉起后立即返回、不等待 WPS 退出。等待 `/status` 出现对应组件客户端（`wps` / `et` / `wpp`）且该文档已登记。再通过真实 Workbench UI 发送编辑；写盘前加载项 close 并上报 `remaining`，馆长等到文件锁释放再写盘；写回后读该路径 `reload-result` 摘录含标记，回退后摘录不含标记。标记落点必须在加载项摘录采样范围内（xlsx 指定写 `H1`，pptx 指定第一页包含“2026 秋季品牌升级方案”的文本框；不能让模型自选任意空白单元格或含糊选择正文，否则会产生采样遗漏或阻塞提问），摘录采样为表格 200 行 × 50 列、演示前 10 页、单次上限 20000 字符。macOS 原子写回后通过 Launch Services 指定 WPS 重开目标，以重新交付新文件的访问权限，并从实际持有文档的客户端取摘录；Windows 的 `remaining` 为 0 时由占位文档撑住组件进程后继续走加载项 open，占位建不起来才用对应组件 exe 拉起（不得 `cmd start` 把表格/演示塞进已打开的文字窗口），再经 list 轮询取摘录、不再二次 Open；被指派实例报 open 失败或超时则降级一次系统打开。格式之间保留已打开的 WPS 组件和窗口，按实际文档 clientId 投递，验证多组件连续使用；仅整案开始与结束时归零，避免逐格式强退造成加载项初始化竞态。单种格式失败记录原因并归零 WPS 后继续跑后面的格式，不得让 docx 或 xlsx 的问题把 pptx 挡在门外。本机未装 WPS、或该组件 `authaddin` 未授权则跳过该格式；该组件已授权但约 90 秒内加载项未连接则该格式失败。三种格式都未授权才跳过整案。
+- Why：只证明张起灵 dispatch 不能证明用户看到的 WPS 窗口已换新稿。Windows 上 WPS 独占锁必须先 close 才能写盘。文字、表格、演示是独立客户端，只测 docx 不能证明 Excel / PPT 窗口会刷新。授权弹窗可能卡住无人值守自动化，因此提供单独命令；发版时按影响范围选择，发版全量测试包含该 case。
+- How：在隔离伙伴内通过真实 UI 选择完全访问并确认，再执行 WPS 刷新和导航闭环。执行 `pnpm test:workbench:wps-office` 或 `--case wps-office-reload-on-write-and-revert`；可用测试专属 `WPS_E2E_HOSTS=et`（逗号分隔 `wps/et/wpp`）单独诊断组件，未选组件明确记为本轮未执行，子集通过不代表三格式通过。不覆盖拷加载项、不点授权、不用辅助功能点 UI。进用例前先做 WPS 环境归零（Windows 不带 `/F` 请求关闭 wps / et / wpp；macOS 先只向主进程发送 TERM，保留加载项子进程完成退出，超时再清理全部残留进程；临时工作区仅由各 case 的资源作用域回收，不按前缀批量删除其他轮次的目录，超时残留由 runner 按通用过期规则清理），否则上一轮残留实例会冒充本轮客户端。张起灵回环先起来；`publish.xml` 与授权 path 保持 `http://127.0.0.1:18723/addon/`。若回环不在优先端口 `18723`（说明本机另有张起灵占用），跳过整案，因为已打开的 WPS 仍从优先端口拉加载项。独占 `18723` 时，先在注册工作区与索引前为 `sample-edit.docx`、`经营周报.xlsx`、`品牌策略提案.pptx` 的临时副本添加本轮唯一文件名；真实引用、AI 指令、修改入口和 WPS 校验均使用该名称，避免表格恢复窗口中的旧同名文件阻塞。再分别用本机 WPS 打开临时工作区文件：macOS 走 `open -a`，归零后仅对 Launch Services 尚未注销旧进程导致的 `-600` 在 5 秒内重试准备打开，其他错误直接失败；Windows 按注册表 `InstallRoot` 与默认安装目录解析启动器 / 对应组件 exe（`wps.exe` / `et.exe` / `wpp.exe`），进程拉起后立即返回、不等待 WPS 退出。等待 `/status` 出现对应组件客户端（`wps` / `et` / `wpp`）且该文档已登记。再通过真实 Workbench UI 发送编辑；写盘前加载项 close 并上报 `remaining`，张起灵等到文件锁释放再写盘；写回后读该路径 `reload-result` 摘录含标记，回退后摘录不含标记。标记落点必须在加载项摘录采样范围内（xlsx 指定写 `H1`，pptx 指定第一页包含“2026 秋季品牌升级方案”的文本框；不能让模型自选任意空白单元格或含糊选择正文，否则会产生采样遗漏或阻塞提问），摘录采样为表格 200 行 × 50 列、演示前 10 页、单次上限 20000 字符。macOS 原子写回后通过 Launch Services 指定 WPS 重开目标，以重新交付新文件的访问权限，并从实际持有文档的客户端取摘录；Windows 的 `remaining` 为 0 时由占位文档撑住组件进程后继续走加载项 open，占位建不起来才用对应组件 exe 拉起（不得 `cmd start` 把表格/演示塞进已打开的文字窗口），再经 list 轮询取摘录、不再二次 Open；被指派实例报 open 失败或超时则降级一次系统打开。格式之间保留已打开的 WPS 组件和窗口，按实际文档 clientId 投递，验证多组件连续使用；仅整案开始与结束时归零，避免逐格式强退造成加载项初始化竞态。单种格式失败记录原因并归零 WPS 后继续跑后面的格式，不得让 docx 或 xlsx 的问题把 pptx 挡在门外。本机未装 WPS、或该组件 `authaddin` 未授权则跳过该格式；该组件已授权但约 90 秒内加载项未连接则该格式失败。三种格式都未授权才跳过整案。
 - 初始文档准备：macOS 连续切换格式时，第一次系统打开可能只创建后台标签，尚未启动该组件加载项。若 2 秒内目标仍未登记，仅再发送一次相同文件的系统打开请求以激活标签；不发送内部导航、不改授权、不把发出打开请求当作已就绪。最终仍须实际组件与目标路径登记后才执行被测编辑流程。
 - macOS 真机前置：上轮被强退后，先从 WPS 正常退出并处理临时文档的保存提示，再执行独立 case。进程归零不等于清除了 WPS 自身的恢复状态；恢复标签导致已授权加载项未启动时，保留该轮失败及未连接证据，正常退出后另行复验，不能将其记为定位成功。首次启动及异常恢复后的加载项生命周期列入人工检查边界。
 - Oracle：磁盘写回含标记、回退恢复原文；已授权的每种格式都必须给出结论，同一路径的回退只产生一次重开 dispatch，加载项 `reload-result` 写回后摘录含标记、回退后摘录不含标记，对齐 `WB-WPS-001-AC1`、`WB-WPS-001-AC2`、`WB-WPS-001-AC3`。断言数据按格式列出 covered / failed 及失败原因，本轮选中的任一已授权格式未 covered 即失败。未连接时不发 close；刷新失败不回滚已成功写盘，对齐 `WB-WPS-001-AC4`。超时报错必须带上 `clientId`、已登记文档和被拒的 close / open 回报原因，便于区分「投错实例」和「组件真的打不开」。用例结束后在删除临时工作区前先归零 WPS，清理目录遇到占用不作为失败。
@@ -933,7 +933,7 @@ pnpm test:update:e2e
 
 产品埋点的完整规则见 `WB-TELEMETRY-001`。`WB-TELEMETRY-001-AC1/AC2/AC3/AC5/AC6` 的受理触发、终态、开始时的公开型号快照及去重由 `chat-run-service-contract` 验证。`telemetry-service` 验证字段、旧队列丢弃、私有型号隔离和重试复用事件 ID。E2E 验证真实用户行为和禁发，隔离回归验证上报。
 
-馆长目录、零余额门禁及请求恢复、两轮图文纳入国内正式包回归，源码可按用例执行。退出与换号时的在途费用归属见 [Account 计划](account-test.md#account-change-during-runs)。运行中型号切换与三类模型的组合边界由对应场景补证。
+张起灵目录、零余额门禁及请求恢复、两轮图文纳入国内正式包回归，源码可按用例执行。退出与换号时的在途费用归属见 [Account 计划](account-test.md#account-change-during-runs)。运行中型号切换与三类模型的组合边界由对应场景补证。
 
 - `WB-SKILL-002-AC3`：服务与工具层由 `skill-config-and-current-partner-binding`、`user-skills` Unit 验证最终预算和回滚；`user-skill-partner-budget` 提供界面超限拒绝证据，AI 触发失败后的全部界面组合需人工验收。
 
@@ -983,7 +983,7 @@ pnpm test:update:e2e
 | `WB-SESSION-009-AC1/AC3/AC4`                                                | 部分覆盖：`partner-pin-toggle` 验证取消后图钉不常驻；图标样式、取消后区域排序及重启持久化待补。                                                                                                                                                                                                                                           |
 | `WB-SESSION-012-AC1/AC2`                                                    | 部分覆盖：`partner-edit` 验证名称回填、伙伴数量、新形象和侧栏；形象初始回填、顶栏及消息保留缺少独立断言。                                                                                                                                                                                                                                 |
 | `WB-COMPOSER-001-AC2/AC3/AC4`                                               | 部分覆盖：`send-guard-and-preferences` 检查无伙伴空态与无模型提示，`queue-message-during-run` 验证运行中追加；空白发送和占位见 `multi-format-selection-reference`、`reference-mention-keyboard`，`partner-edit` 检查创建及改名后的伙伴名称占位。提交去重、全部禁用原因及改名后 AI 自称待补。                                              |
-| `WB-COMPOSER-007-AC6/AC7/AC11/AC15`                                         | 部分覆盖：`model-selector-and-provider-error` 走自定义与免费目录；失效选择不自动回退、馆长目录、客户端固定服务商及内置型号标识匹配的新验收见上述待落地场景，不能沿用旧推荐目录的结果；偏好实际影响资料边界待补。                                                                                                                          |
+| `WB-COMPOSER-007-AC6/AC7/AC11/AC15`                                         | 部分覆盖：`model-selector-and-provider-error` 走自定义与免费目录；失效选择不自动回退、张起灵目录、客户端固定服务商及内置型号标识匹配的新验收见上述待落地场景，不能沿用旧推荐目录的结果；偏好实际影响资料边界待补。                                                                                                                          |
 | `WB-COMPOSER-017-AC1/AC2/AC3/AC5/AC6/AC7`                                   | 部分覆盖：`queue-message-during-run` 检查单一按钮、两条浅灰追加消息、续接输入和固定用时；最终回答期追加、异常保留、悬空工具修复与校验竞态未完整验证。                                                                                                                                                                                     |
 | `WB-COMPOSER-010-AC1/AC3/AC4/AC5/AC6`                                       | 部分覆盖：`composer-attachments-context` 核对多格式附件、路径与无预解析、图标、预览及横滑证据；无伙伴添加、任意数量/大小边界和系统目录原生拖放未全部自动化，原生目录拖放需人工验收。                                                                                                                                                      |
 | `WB-COMPOSER-011-AC1/AC2`                                                   | 部分覆盖：`workbench-help-entry` 检查可访问名称、官方 URL 和路由；说明文案及草稿保留未逐项断言。                                                                                                                                                                                                                                          |

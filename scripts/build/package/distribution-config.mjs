@@ -6,8 +6,8 @@ export const createDistributionConfig = (base, { distribution, output, resources
   const name = distributionName(distribution)
   const origin =
     distribution === 'international'
-      ? 'https://download.ncurator.com'
-      : 'https://download.guanzhangai.cn'
+      ? 'https://github.com/dlin02563-web/zhangqiling/releases'
+      : 'https://github.com/dlin02563-web/zhangqiling/releases'
   return {
     ...base,
     productName: name,

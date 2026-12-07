@@ -80,7 +80,9 @@ export function registerDesktopAccount(
   })
   ipcMain.handle(DESKTOP_ACCOUNT_COMMAND, async (event, command: string): Promise<DesktopAccountSnapshot> => {
     const window = requireAccountPage(event)
-    if (getAppRuntime().distribution !== 'domestic') return { status: 'unsupported' }
+    // Rebrand: the upstream official account system is not operated by this
+    // distribution; commands stay unsupported unless explicitly enabled.
+    if (!process.env.NCURATOR_ENABLE_DESKTOP_ACCOUNT) return { status: 'unsupported' }
     if (!['restore', 'begin', 'cancel', 'logout', 'profile', 'wallet', 'refresh-wallet'].includes(command)) throw new Error('desktop_account_invalid_command')
     try {
       account ??= createDomesticDesktopAccount(snapshot => {

@@ -27,7 +27,7 @@ it('balance-refresh-and-ordering', async () => {
       caseId: 'balance-refresh-and-ordering',
       domain: 'account',
       suite: 'overview',
-      description: '真实馆长结算、旧余额乱序与原请求查回不会重复消费或串号。',
+      description: '真实张起灵结算、旧余额乱序与原请求查回不会重复消费或串号。',
       fixtures: [],
       serviceMode: 'real',
       execution: 'exclusive',

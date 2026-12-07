@@ -33,7 +33,7 @@ describe('workbench result e2e', () => {
         suite: 'result',
         groups: ['apply'],
         description:
-          '真实 AI 写回并回退 docx / xlsx / pptx 后，馆长回环 /status 对各路径记录 open dispatch。',
+          '真实 AI 写回并回退 docx / xlsx / pptx 后，张起灵回环 /status 对各路径记录 open dispatch。',
         fixtures: ['tests/fixtures/workspace'],
         knowledge: 'cached',
         serviceMode: 'real',
@@ -166,7 +166,7 @@ describe('workbench result e2e', () => {
             {
               name: 'workbench-wps-sync-dispatch-on-write-and-revert',
               message:
-                'AI 写回真实 docx / xlsx / pptx 后馆长 /status 应记录各路径 dispatch，回退成功后再记一次，对齐 WB-WPS-001-AC2、WB-WPS-001-AC3。',
+                'AI 写回真实 docx / xlsx / pptx 后张起灵 /status 应记录各路径 dispatch，回退成功后再记一次，对齐 WB-WPS-001-AC2、WB-WPS-001-AC3。',
               data: result.files.map((file) => ({
                 kind: file.kind,
                 fileName: file.fileName,

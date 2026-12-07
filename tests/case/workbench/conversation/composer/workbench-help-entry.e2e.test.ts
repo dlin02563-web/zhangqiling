@@ -27,7 +27,7 @@ describe('workbench conversation e2e', () => {
           const { serviceRoute } = await page.evaluate(() => window.api.appSettingsGet())
           const locale = await page.locator('html').getAttribute('lang')
           const origin =
-            serviceRoute === 'domestic' ? 'https://www.guanzhangai.cn' : 'https://www.ncurator.com'
+            serviceRoute === 'domestic' ? 'https://github.com/dlin02563-web/zhangqiling' : 'https://github.com/dlin02563-web/zhangqiling'
           const contactUrl = origin + (locale === 'zh-CN' ? '/zh/contact' : '/en/contact')
           await navigateToWorkbench(page, { waitForSessionListText: false })
           if (serviceRoute === 'domestic') await page.getByTestId('desktop-account-menu').click()

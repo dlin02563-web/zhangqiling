@@ -34,7 +34,7 @@ it('account-change-during-runs', async () => {
       caseId: 'account-change-during-runs',
       domain: 'account',
       suite: 'authorization',
-      description: '真实桌面退出确认和换号不会迁移已受理的馆长调用及其费用。',
+      description: '真实桌面退出确认和换号不会迁移已受理的张起灵调用及其费用。',
       fixtures: [],
       serviceMode: 'real',
       execution: 'exclusive',
@@ -48,7 +48,7 @@ it('account-change-during-runs', async () => {
         browser = await service.continueInBrowser(browser)
         const originalUser = await service.userNumber(browser)
         await service.recharge(browser)
-        await createPartnerThroughWorkbenchUi(page, '换号后馆长费用归属')
+        await createPartnerThroughWorkbenchUi(page, '换号后张起灵费用归属')
         await dismissWorkbenchLlmConfigMissingNotification(page)
         await getWorkbenchLocator(page, workbenchSelectors.modelSelect).getByRole('button').click()
         await page
@@ -133,7 +133,7 @@ it('account-change-during-runs', async () => {
       assert: async (result, runtime) =>
         runtime.assertThat(result.originalCharges === 1 && result.nextCharges === 0, {
           name: 'managed-account-change-preserves-owner-and-charge',
-          message: '已受理馆长调用只归原账号，迟到结果不会串号',
+          message: '已受理张起灵调用只归原账号，迟到结果不会串号',
           data: result
         })
     })

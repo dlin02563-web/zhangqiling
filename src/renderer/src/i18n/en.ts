@@ -785,7 +785,7 @@ export const en = {
     managedDiscount: '{{value}} off',
     currentDiscount: 'Current discount',
     modelBillingMethod: 'Billing method',
-    modelBillingBalance: 'NCurator balance',
+    modelBillingBalance: 'Zhangqiling balance',
     modelBillingCustomApi: 'Custom API',
     vision: 'Vision',
     supported: 'Supported',
@@ -885,17 +885,17 @@ export const en = {
     h: '{{value1}}h',
     d: '{{value1}}d',
     theNcuratorWpsAddInIsDisabledNavigationIs:
-      'The NCurator WPS add-in is disabled. Navigation is unavailable.',
+      'The Zhangqiling WPS add-in is disabled. Navigation is unavailable.',
     theNcuratorWpsAddInIsDisconnectedNavigationIs:
-      'The NCurator WPS add-in is disconnected. Navigation is unavailable.',
+      'The Zhangqiling WPS add-in is disconnected. Navigation is unavailable.',
     couldNotConfirmTheNcuratorWpsAddInStatus:
-      'Could not confirm the NCurator WPS add-in status. Navigation is unavailable.',
+      'Could not confirm the Zhangqiling WPS add-in status. Navigation is unavailable.',
     theNcuratorAddInForIsDisabledEnableIt:
-      'The NCurator add-in for {{value1}} is disabled. Enable it in WPS add-in management and approve WPS permission requests.',
+      'The Zhangqiling add-in for {{value1}} is disabled. Enable it in WPS add-in management and approve WPS permission requests.',
     theNcuratorAddInForIsEnabledButNot:
-      'The NCurator add-in for {{value1}} is enabled but not connected. Check WPS notifications. If you just enabled or updated it, save your documents, quit WPS, and reopen it.',
+      'The Zhangqiling add-in for {{value1}} is enabled but not connected. Check WPS notifications. If you just enabled or updated it, save your documents, quit WPS, and reopen it.',
     couldNotConfirmTheAddInStatusForCheck:
-      'Could not confirm the add-in status for {{value1}}. Check that NCurator is enabled in WPS add-in management and respond to WPS notifications.',
+      'Could not confirm the add-in status for {{value1}}. Check that Zhangqiling is enabled in WPS add-in management and respond to WPS notifications.',
     wpsIntegrationUnavailable: 'WPS integration unavailable',
     viewUserManual: 'View user manual',
     couldNotOpenTheUserManual: 'Could not open the user manual',

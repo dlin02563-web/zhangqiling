@@ -779,7 +779,7 @@ describe('docx recursive edit executor', () => {
             nodeId: imageIndex.rootNodeIds[0]!,
             text: '批注',
             comment: '原生 Word 批注',
-            author: 'NCurator'
+            author: 'Zhangqiling'
           }
         ]
       })

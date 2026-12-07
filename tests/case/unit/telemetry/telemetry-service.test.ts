@@ -152,7 +152,7 @@ describe('TelemetryService', () => {
       schemaVersion: number
       installationId: string
     }
-    expect(fetchMock.mock.calls[0]?.[0]).toBe('https://api.guanzhangai.cn/api/telemetry/events')
+    expect(fetchMock.mock.calls[0]?.[0]).toBe('https://desk.lindongai.cn/api/telemetry/events')
     expect(payload.installationId).toBe(legacyClientId)
     expect(state).toMatchObject({ schemaVersion: 1, distribution: 'domestic', installationId: legacyClientId })
     const identity = JSON.parse(await readFile(path.join(directory, 'telemetry-installation.json'), 'utf8'))

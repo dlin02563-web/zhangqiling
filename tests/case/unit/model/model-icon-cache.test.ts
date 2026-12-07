@@ -26,15 +26,15 @@ describe('model icon cache', () => {
   })
 
   it('accepts official llm icon file names and rejects traversal', () => {
-    expect(modelIconFileNameFromUrl('https://www.guanzhangai.cn/llm/deepseek.png')).toBe(
+    expect(modelIconFileNameFromUrl('https://github.com/dlin02563-web/zhangqiling/llm/deepseek.png')).toBe(
       'deepseek.png'
     )
-    expect(modelIconFileNameFromUrl('https://www.guanzhangai.cn/llm/note.txt')).toBeNull()
-    expect(modelIconFileNameFromUrl('https://www.guanzhangai.cn/llm/')).toBeNull()
+    expect(modelIconFileNameFromUrl('https://github.com/dlin02563-web/zhangqiling/llm/note.txt')).toBeNull()
+    expect(modelIconFileNameFromUrl('https://github.com/dlin02563-web/zhangqiling/llm/')).toBeNull()
   })
 
   it('rewrites cached icons to data urls without changing the catalog json', async () => {
-    const remoteUrl = 'https://www.guanzhangai.cn/llm/deepseek.png'
+    const remoteUrl = 'https://github.com/dlin02563-web/zhangqiling/llm/deepseek.png'
     const png = Buffer.from(
       'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
       'base64'

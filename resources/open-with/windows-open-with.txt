@@ -18,7 +18,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 
-namespace NCurator.OpenWith {
+namespace Zhangqiling.OpenWith {
   [ComImport]
   [Guid("973810AE-9599-4B88-9E4D-6EE98C9552DA")]
   [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
@@ -181,7 +181,7 @@ try {
   }
 
   if ($Mode -eq 'list') {
-    $applications = [NCurator.OpenWith.AssociationBridge]::List($resolvedPath)
+    $applications = [Zhangqiling.OpenWith.AssociationBridge]::List($resolvedPath)
     $default = $applications | Where-Object { $_.isDefault } | Select-Object -First 1
     @{
       applications = @($applications)
@@ -191,7 +191,7 @@ try {
     if ([string]::IsNullOrWhiteSpace($ApplicationId)) {
       throw 'ApplicationId is required.'
     }
-    [NCurator.OpenWith.AssociationBridge]::Open($resolvedPath, $ApplicationId)
+    [Zhangqiling.OpenWith.AssociationBridge]::Open($resolvedPath, $ApplicationId)
     @{ success = $true } | ConvertTo-Json -Compress
   }
 } catch {

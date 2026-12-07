@@ -6,7 +6,7 @@ export const DISTRIBUTIONS = ['domestic', 'international']
 // Normal releases pause international packaging/publication; keep its support intact.
 export const ACTIVE_RELEASE_DISTRIBUTIONS = Object.freeze(['domestic'])
 export const distributionName = (distribution) =>
-  distribution === 'international' ? 'NCurator' : '馆长'
+  distribution === 'international' ? 'Zhangqiling' : '张起灵'
 export const distributionStorage = (distribution) =>
   distribution === 'international' ? 'r2' : 'cos'
 export const assertDistribution = (value) => {

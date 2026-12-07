@@ -62,15 +62,10 @@ const TELEMETRY_FAILURE_CODES = new Set<TelemetryFailureCode>([
 const isUuid = (value: unknown): value is string =>
   typeof value === 'string' && UUID_PATTERN.test(value)
 
-const isE2ERuntime = (): boolean =>
-  Boolean(
-    process.env.NCURATOR_E2E_MODE ||
-    process.env.NCURATOR_E2E_OBSERVER ||
-    process.env.NCURATOR_E2E_APP_TARGET
-  )
-
 const shouldEnableTelemetry = (isPackaged: boolean): boolean => {
-  return isPackaged && !isE2ERuntime()
+  // Rebrand: upstream telemetry is removed; never send usage data anywhere.
+  void isPackaged
+  return false
 }
 
 const normalizePlatform = (): TelemetryEventPayload['platform'] => {

@@ -98,7 +98,7 @@ git diff <previous-platform-tag>..<current-platform-tag>
 - 评估结论必须记录版本、影响范围、实际执行和沿用的用例、结果及剩余风险；沿用结果保留原始 commit、安装包 SHA-256 和日志来源。
 - 同一次发布中，已通过且后续修复未波及的用例沿用原结果，包括缓存用例。复测只选择受影响或缺少有效通过证据的用例。禁止老是复测全部，必须评估影响范围！！！
 
-国内正式包的固定用例只有两个真实模型缓存门槛：`prefix-cache-retain-live` 和 `subagent-prefix-cache-retain-live`。均必须在安装态候选包上实际通过并绑定同一 Tag、commit、平台及安装包 SHA-256；定向回归过滤也不能跳过。其余账号、资金、换号、馆长目录、调用准入和图文联调用例按影响范围选择，不是桌面发版固定必过项；可用 `--test-only --case <caseId>` 选择。WPS 同样按影响范围选择。夹具准备见[账号回归](../test-plan/account-test.md#执行)。
+国内正式包的固定用例只有两个真实模型缓存门槛：`prefix-cache-retain-live` 和 `subagent-prefix-cache-retain-live`。均必须在安装态候选包上实际通过并绑定同一 Tag、commit、平台及安装包 SHA-256；定向回归过滤也不能跳过。其余账号、资金、换号、张起灵目录、调用准入和图文联调用例按影响范围选择，不是桌面发版固定必过项；可用 `--test-only --case <caseId>` 选择。WPS 同样按影响范围选择。夹具准备见[账号回归](../test-plan/account-test.md#执行)。
 
 正式包 E2E 只消费国内发行包已构建的 `release-bundle-*.json`：执行前复验 Tag、commit、fragment 和哈希，安装 EXE/DMG 后测试安装态程序，不重新构建。未指定过滤参数时，发版命令执行全部发版回归用例；指定 `--domain`、`--suite`、`--group` 或 `--case` 时执行定向范围。过滤参数只允许用于 `--test-only`。
 
@@ -110,8 +110,8 @@ git diff <previous-platform-tag>..<current-platform-tag>
 
 正式包 E2E 不改变候选包品牌，测试安装只落到本机隔离目录：
 
-- Windows 静默安装到 `%LOCALAPPDATA%\NCurator-E2E`。同一 `appId` 下 NSIS 可能覆盖本机已安装的正式包；测试结束后关闭 E2E 进程，删除指向测试目录的快捷方式、卸载项和安装目录。
-- macOS 使用 `ditto` 复制到 `~/Applications/NCurator-E2E/<platform>/`，并将副本改名为「馆长 E2E.app」。不触碰正式的「馆长.app」；测试结束后删除 `~/Applications/NCurator-E2E`。
+- Windows 静默安装到 `%LOCALAPPDATA%\Zhangqiling-E2E`。同一 `appId` 下 NSIS 可能覆盖本机已安装的正式包；测试结束后关闭 E2E 进程，删除指向测试目录的快捷方式、卸载项和安装目录。
+- macOS 使用 `ditto` 复制到 `~/Applications/Zhangqiling-E2E/<platform>/`，并将副本改名为「张起灵 E2E.app」。不触碰正式的「张起灵.app」；测试结束后删除 `~/Applications/Zhangqiling-E2E`。
 
 正式包 E2E 和真实 AI / 服务用例按选定范围执行。源码 E2E、backend、Unit 和独立 AI 测试不能替代正式包 E2E。
 
@@ -159,7 +159,7 @@ node --env-file=.env -e "require('node:child_process').execFileSync('gh', ['api'
 `--publish-only` 按以下规则执行：
 
 1. 复验已通过回归的国内候选 bundle，并核对公开仓库的 annotated Tag 指向同一构建 commit。Tag 不存在、源码不一致、登录或权限不足时，在写入 COS 前失败；脚本不会代建或推送 Tag。
-2. 创建 GitHub 草稿，或继续使用同 Tag 的已有草稿。只上传对应平台的 EXE / DMG 和 `SHA256SUMS`；双语版本说明取 Tag 注释，标题含“国内包”，每个语言章节注明只提供国内包，并附下载说明、源码和官网更新日志入口。恢复草稿时同步正文并读取复验，再补附件；公开前后均核对正文未变化。只复用标题、双语说明、附件与校验值符合本流程的公开版本；旧国际包 Release 不由正常流程自动覆盖或删除。GitHub 国内附件用 `NCurator-…-CN.exe` / `NCurator-…-CN.dmg` 的 ASCII 名称（见[品牌命名](../brand.md#下载与缓存命名)），与 COS 发布的对应安装包字节完全一致；不上传更新文件、bundle、日志或签名材料。
+2. 创建 GitHub 草稿，或继续使用同 Tag 的已有草稿。只上传对应平台的 EXE / DMG 和 `SHA256SUMS`；双语版本说明取 Tag 注释，标题含“国内包”，每个语言章节注明只提供国内包，并附下载说明、源码和官网更新日志入口。恢复草稿时同步正文并读取复验，再补附件；公开前后均核对正文未变化。只复用标题、双语说明、附件与校验值符合本流程的公开版本；旧国际包 Release 不由正常流程自动覆盖或删除。GitHub 国内附件用 `Zhangqiling-…-CN.exe` / `Zhangqiling-…-CN.dmg` 的 ASCII 名称（见[品牌命名](../brand.md#下载与缓存命名)），与 COS 发布的对应安装包字节完全一致；不上传更新文件、bundle、日志或签名材料。
 3. 校验已有附件的大小和 SHA-256；缺少服务端 digest 的旧附件下载复验。中断后只补齐缺失附件，可清除草稿内上传失败留下的 `starter` 附件；内容不同则失败，不覆盖已有安装包。
 4. 将国内包发布到 COS。COS 已指向同一候选包时只复验；否则继续上传 / finalize。支持对已标记 `published` 的国内候选包补齐缺失渠道，拒绝覆盖内容不同的文件或降级公开通道。
 5. 将草稿公开，再通过匿名下载复验附件大小与 SHA-256；已公开且内容相同的 Release 只验证。两个渠道全部成功后候选包才标记 `published`。
@@ -193,7 +193,7 @@ gh release edit <tag> --repo Yoan98/Ncurator --notes-file <release-body.md>
 ### 开跑与发布前检查
 
 - **Windows 实时模型用例**：先复用固定缓存门槛证据；确需重跑门槛且使用本机自定义代理时，只预检该门槛的配置。两项门槛通过后，再根据未验证的可选用例决定是否检查本机代理；同轮同配置成功只探测一次。校验真实 `POST /chat/completions` 文本返回，20 秒超时；模型清单或 HTTP 200 空结果都不算通过。登录失败先查端口实际监听进程、配置和授权目录，不假定固定安装路径。不要在聊天或日志中贴密钥或原始响应。
-- **Mac WPS 用例**：只有纳入影响范围且缺少有效证据时，先通过两个固定缓存门槛，再以正式候选执行 `--test-only --case wps-sync-dispatch-on-write-and-revert`（自动复用门槛证据），然后跑其余长用例；保留通过证据。终端访问 WPS 文件、能打开 WPS 或查到进程都不能代表候选获准。出现「馆长 E2E 想访问其他 App 的数据」弹窗时停在该步骤，等用户授权或亲点，不扩大系统权限。这是先跑既有真实用例，不是新增或模拟 OS 权限探针。
+- **Mac WPS 用例**：只有纳入影响范围且缺少有效证据时，先通过两个固定缓存门槛，再以正式候选执行 `--test-only --case wps-sync-dispatch-on-write-and-revert`（自动复用门槛证据），然后跑其余长用例；保留通过证据。终端访问 WPS 文件、能打开 WPS 或查到进程都不能代表候选获准。出现「张起灵 E2E 想访问其他 App 的数据」弹窗时停在该步骤，等用户授权或亲点，不扩大系统权限。这是先跑既有真实用例，不是新增或模拟 OS 权限探针。
 - **发布前只读盘点**：`pnpm release:inventory --tag <tag>` 检查本地国内候选与标签、公开 GitHub 标签与权限、COS 当前版本，并输出 COS 按 finalize 同一选择器将被清理的对象。只做读取，不需要打开生产发布锁，不创建草稿、不上传、不删除；盘点不代表候选回归已通过或已经获得发布许可，正式前复核变化。Windows 的旧包清理规则保持不变。
 - **正式必过条件**：国内候选标签、提交、安装包和资源匹配；国内正式包证据必须对应同一标签、提交、平台、安装包 SHA-256，所纳入回归项目均通过且必须包含两项真实模型缓存门槛；WPS 与账号、模型用例按影响范围选择。图文真实联调独立，不属于桌面发包必过项。上线后分别验 COS、GitHub 两渠道的版本和实际下载。
 

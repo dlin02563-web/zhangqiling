@@ -171,7 +171,7 @@ describe('application language and service region', () => {
               result.language === 'en' &&
               result.englishVisible &&
               result.routeControlAbsent &&
-              result.englishBrand?.includes('NCurator'),
+              result.englishBrand?.includes('Zhangqiling'),
             {
               name: 'independent-persistent-preferences',
               message:

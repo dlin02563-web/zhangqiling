@@ -49,16 +49,16 @@ export const resolveAppLocale = (
 }
 
 export const OFFICIAL_ORIGINS: Record<ServiceRoute, string> = {
-  domestic: 'https://www.guanzhangai.cn',
-  international: 'https://www.ncurator.com'
+  domestic: 'https://github.com/dlin02563-web/zhangqiling',
+  international: 'https://github.com/dlin02563-web/zhangqiling'
 }
 export const OFFICIAL_API_ORIGINS: Record<ServiceRoute, string> = {
-  domestic: 'https://api.guanzhangai.cn',
+  domestic: 'https://desk.lindongai.cn',
   international: OFFICIAL_ORIGINS.international
 }
 export const DOWNLOAD_ORIGINS: Record<AppDistribution, string> = {
-  domestic: 'https://download.guanzhangai.cn',
-  international: 'https://download.ncurator.com'
+  domestic: 'https://github.com/dlin02563-web/zhangqiling/releases',
+  international: 'https://github.com/dlin02563-web/zhangqiling/releases'
 }
 export const productName = (locale: AppLocale): string =>
   locale === 'zh-CN' ? PRODUCT_NAME_ZH : PRODUCT_NAME_EN

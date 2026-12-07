@@ -1,4 +1,4 @@
-# Contributing to NCurator
+# Contributing to Zhangqiling
 
 [简体中文](./CONTRIBUTING.md) · **English**
 

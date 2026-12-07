@@ -29,13 +29,13 @@ describe('app update publish config', () => {
       output: '/international',
       resourcesDirectory: '/resources/international'
     })
-    expect(domestic.productName).toBe('馆长')
-    expect(international.productName).toBe('NCurator')
-    expect(domestic.publish.url).toBe('https://download.guanzhangai.cn/updates/latest')
-    expect(international.publish.url).toBe('https://download.ncurator.com/updates/latest')
-    expect(international.win.executableName).toBe('NCurator')
-    expect(international.nsis.uninstallDisplayName).toBe('NCurator')
-    expect(domestic.protocols).toEqual([{ name: '馆长', schemes: ['ncurator'] }])
+    expect(domestic.productName).toBe('张起灵')
+    expect(international.productName).toBe('Zhangqiling')
+    expect(domestic.publish.url).toBe('https://github.com/dlin02563-web/zhangqiling/releases/updates/latest')
+    expect(international.publish.url).toBe('https://github.com/dlin02563-web/zhangqiling/releases/updates/latest')
+    expect(international.win.executableName).toBe('Zhangqiling')
+    expect(international.nsis.uninstallDisplayName).toBe('Zhangqiling')
+    expect(domestic.protocols).toEqual([{ name: '张起灵', schemes: ['ncurator'] }])
     expect(international.protocols).toBeUndefined()
     expect(international.appId).toBe(domestic.appId)
   })
@@ -48,7 +48,7 @@ describe('app update publish config', () => {
 
     expect(config.publish).toEqual({
       provider: 'generic',
-      url: 'https://download.guanzhangai.cn/updates/latest'
+      url: 'https://github.com/dlin02563-web/zhangqiling/releases/updates/latest'
     })
     expect(config.nsis?.include).toBe('build/nsis-updated-silent.nsh')
     expect(config.nsis?.oneClick).toBe(false)
@@ -65,9 +65,9 @@ describe('app update publish config', () => {
   it('uses the product brand for Windows user-visible files and stable macOS artifact names', async () => {
     const config = await readBuilderConfig()
 
-    expect(config.productName).toBe('馆长')
-    expect(config.win?.executableName).toBe('馆长')
-    expect(config.nsis?.artifactName).toBe('馆长-${version}-Windows-${arch}.${ext}')
+    expect(config.productName).toBe('张起灵')
+    expect(config.win?.executableName).toBe('张起灵')
+    expect(config.nsis?.artifactName).toBe('张起灵-${version}-Windows-${arch}.${ext}')
     expect(config.mac?.artifactName).toBe('Ncurator-mac-${arch}.${ext}')
     expect(config.linux).toBeUndefined()
   })
@@ -191,7 +191,7 @@ describe('app update publish config', () => {
     expect(windowsRelease).toContain('assertLivePublishAllowed')
     expect(macRelease).toContain('assertLivePublishAllowed')
     expect(storageConfig).toContain("RELEASE_STORAGE_TARGET || 'cos'")
-    expect(storageConfig).toContain('download.guanzhangai.cn')
+    expect(storageConfig).toContain('download.github.com')
   })
 
   it('shares computation caches without adding unrelated E2E cases', async () => {

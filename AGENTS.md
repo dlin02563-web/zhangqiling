@@ -1,4 +1,4 @@
-# NCurator-Desktop（AI 项目规则）
+# Zhangqiling-Desktop（AI 项目规则）
 
 ## 1. 文档引用
 

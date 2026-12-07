@@ -26,7 +26,7 @@ import {
 const caseId = 'managed-image-conversation'
 const openingFunds = 500_000_000n
 const modelLabel = 'DeepSeek V4.1 Flash'
-const modelIcon = 'https://www.guanzhangai.cn/llm/deepseek.png'
+const modelIcon = 'https://github.com/dlin02563-web/zhangqiling/llm/deepseek.png'
 
 const expectModelPresentation = async (location: Locator) => {
   await location.getByText(modelLabel, { exact: true }).waitFor()
@@ -54,7 +54,7 @@ it(
           domain: 'workbench',
           suite: 'conversation',
           groups: ['provider-matrix'],
-          description: '使用真实馆长模型连续读两张图片，核对图片顺序和实际费用。',
+          description: '使用真实张起灵模型连续读两张图片，核对图片顺序和实际费用。',
           fixtures: [],
           serviceMode: 'real',
           execution: 'live',
@@ -83,7 +83,7 @@ it(
             await service.authorize(runtime, web, email)
             web = await service.continueInBrowser(web)
             await service.recharge(web)
-            await createPartnerThroughWorkbenchUi(page, '馆长图文续聊回归')
+            await createPartnerThroughWorkbenchUi(page, '张起灵图文续聊回归')
             await dismissWorkbenchLlmConfigMissingNotification(page)
             const picker = getWorkbenchLocator(page, workbenchSelectors.modelSelect).getByRole(
               'button'
@@ -199,7 +199,7 @@ it(
               .poll(() => available(page).getAttribute('title'))
               .toBe(`${desktopBalance} CNY`)
 
-            await web.goto('https://www.guanzhangai.cn/account')
+            await web.goto('https://github.com/dlin02563-web/zhangqiling/account')
             await web.getByRole('heading', { name: '账户', exact: true }).waitFor()
             await web.getByRole('link', { name: '模型使用', exact: true }).click()
             await web.getByRole('heading', { name: '模型使用', exact: true }).waitFor()

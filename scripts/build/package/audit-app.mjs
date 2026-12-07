@@ -162,8 +162,8 @@ for (const archivePath of archives) {
     )
     const origin =
       distribution === 'international'
-        ? 'https://download.ncurator.com'
-        : 'https://download.guanzhangai.cn'
+        ? 'https://github.com/dlin02563-web/zhangqiling/releases'
+        : 'https://github.com/dlin02563-web/zhangqiling/releases'
     if (
       marker.distribution !== distribution ||
       update.url !== `${origin}/updates/latest` ||

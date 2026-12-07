@@ -1,6 +1,6 @@
-# NCurator Logo 资源包
+# Zhangqiling Logo 资源包
 
-这个目录是 NCurator 的 logo 成品包，可以直接复制到其他项目或设计资料里使用。
+这个目录是 Zhangqiling 的 logo 成品包，可以直接复制到其他项目或设计资料里使用。
 
 ## 主要文件
 

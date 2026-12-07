@@ -4,12 +4,12 @@ import os from 'node:os'
 import path from 'node:path'
 
 /** 与 electron-builder productName 一致；候选包本身不改名。 */
-export const PACKAGE_PRODUCT_NAME = '馆长'
-/** macOS 测试安装副本显示名；测完随 NCurator-E2E 目录删除。 */
-export const PACKAGE_E2E_DISPLAY_NAME = '馆长 E2E'
-const PACKAGE_E2E_ROOT_NAME = 'NCurator-E2E'
+export const PACKAGE_PRODUCT_NAME = '张起灵'
+/** macOS 测试安装副本显示名；测完随 Zhangqiling-E2E 目录删除。 */
+export const PACKAGE_E2E_DISPLAY_NAME = '张起灵 E2E'
+const PACKAGE_E2E_ROOT_NAME = 'Zhangqiling-E2E'
 
-const e2ePathSegmentPattern = /(^|[\\/])NCurator-E2E(?=[\\/]|$)/iu
+const e2ePathSegmentPattern = /(^|[\\/])Zhangqiling-E2E(?=[\\/]|$)/iu
 
 export const isPackageE2EInstallPath = (targetPath) => {
   const raw = String(targetPath || '').trim()
@@ -70,7 +70,7 @@ export const resolveMacPackageE2EAppPath = (installedAppPath) => {
 }
 
 /**
- * 把安装副本改名为「馆长 E2E.app」，避免与正式 Applications 下的「馆长.app」同名混淆。
+ * 把安装副本改名为「张起灵 E2E.app」，避免与正式 Applications 下的「张起灵.app」同名混淆。
  * 只改本机 E2E 安装副本，不修改 DMG 内原始产物。
  */
 export const renameMacPackageE2EApp = (installedAppPath, { log = () => {} } = {}) => {
@@ -228,7 +228,7 @@ export const removePackageE2EInstallDirectory = (installRoot, { log = () => {} }
   throw new Error(`无法删除 E2E 安装目录：${cleanupRoot}`)
 }
 
-/** 测完删除 NCurator-E2E 安装目录；Windows 同时去掉指向它的快捷方式和卸载项。 */
+/** 测完删除 Zhangqiling-E2E 安装目录；Windows 同时去掉指向它的快捷方式和卸载项。 */
 export const cleanupPackagedE2EInstall = ({ installRoot, log = () => {} } = {}) => {
   const cleanupRoot = resolvePackageE2ECleanupRoot(installRoot)
   if (process.platform === 'win32') {
