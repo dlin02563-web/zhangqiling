@@ -46,7 +46,7 @@ import { resolveEffort } from '../../../../shared/llmEffort'
 import WorkbenchEffortCard from './WorkbenchEffortCard'
 import { resolveFloatingPlacement } from './floatingPlacement'
 import { WORKBENCH_TITLEBAR_HEIGHT } from './constants'
-import { getProviderLogo } from '../settings/constants'
+import { getModelNameLogo, getProviderLogo } from '../settings/constants'
 import { workbenchSelectors } from '../../testing/selectors'
 import { useDesktopAccount } from '../../contexts/DesktopAccountProvider'
 
@@ -1343,7 +1343,8 @@ const WorkbenchModelSelector: React.FC<WorkbenchModelSelectorProps> = ({
                         }
                       >
                         <span className="flex min-w-0 items-center gap-2">
-                          {getProviderLogo(resolveLlmProvider(group.config.base_url).providerId)}
+                          {getModelNameLogo(model.id) ??
+                            getProviderLogo(resolveLlmProvider(group.config.base_url).providerId)}
                           <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[var(--notion-text)]">
                             {model.label || model.id}
                           </span>
@@ -1566,7 +1567,11 @@ const WorkbenchModelSelector: React.FC<WorkbenchModelSelectorProps> = ({
             </>
           ) : (
             <>
-              {!hideTriggerIcon ? <HiCpuChip className="h-3.5 w-3.5 shrink-0" /> : null}
+              {!hideTriggerIcon
+                ? (getModelNameLogo(value.mainModel?.modelName || '') ?? (
+                    <HiCpuChip className="h-3.5 w-3.5 shrink-0" />
+                  ))
+                : null}
               <span className="truncate">{mainLabel}</span>
               {isManagedModelConfigId(value.mainModel?.configId || '') && (
                 <span className="shrink-0 text-[11px] text-[var(--notion-text-soft)]">

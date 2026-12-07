@@ -83,7 +83,7 @@ export class EmbeddingRuntimeClient implements EmbeddingExecutor {
       this.entryPath,
       [`--${embeddingRuntimeProcessTitle(this.threadBudget.intraOpNumThreads)}`],
       {
-        serviceName: 'Ncurator Embedding Runtime',
+        serviceName: 'Zhangqiling Embedding Runtime',
         stdio: 'pipe',
         env: {
           ...process.env,

@@ -91,6 +91,7 @@ jobs:
         run: |
           test -n "$APP_SECRET"
           printf 'NCURATOR_APP_SECRET_DOMESTIC=%s\n' "$APP_SECRET" > .env.production
+          printf 'NCURATOR_ENABLE_DESKTOP_ACCOUNT=1\n' >> .env.production
 
       - name: Setup macOS signing
         if: steps.tag.outputs.tag != '' && matrix.platform == 'mac'

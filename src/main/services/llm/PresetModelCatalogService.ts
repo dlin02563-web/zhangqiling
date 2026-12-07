@@ -1,7 +1,6 @@
 import { getAppRuntime, serviceApiUrl } from '../app/AppRuntime'
 import {
   officialApiUrl,
-  officialUrl,
   routeForOfficialUrl,
   type AppRuntimeSnapshot
 } from '../../../shared/appPreferences'

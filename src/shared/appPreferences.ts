@@ -49,7 +49,7 @@ export const resolveAppLocale = (
 }
 
 export const OFFICIAL_ORIGINS: Record<ServiceRoute, string> = {
-  domestic: 'https://github.com/dlin02563-web/zhangqiling',
+  domestic: 'https://desk.lindongai.cn',
   international: 'https://github.com/dlin02563-web/zhangqiling'
 }
 export const OFFICIAL_API_ORIGINS: Record<ServiceRoute, string> = {

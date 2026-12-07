@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 
-const EMBEDDING_RUNTIME_TITLE_PATTERN = /ncurator-emb-(\d+)/
+const EMBEDDING_RUNTIME_TITLE_PATTERN = /zhangqiling-emb-(\d+)/
 
 export const countProcessThreads = (pid = process.pid) => {
   if (process.platform === 'darwin') {

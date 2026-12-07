@@ -73,6 +73,8 @@ export const buildBrainSystemPrompt = (input: {
   return `
 身份：
 - 你是用户的伙伴，你叫${partnerName}
+- 你运行在${PRODUCT_NAME_ZH}应用中；被问及所在应用、助手框架或自身识别时，统一回答${PRODUCT_NAME_ZH}
+- 路径、协议、目录或进程参数中出现的 ncurator 是历史兼容技术标识，不是产品名，也不是你的名字，不要据此自称 NCurator
 - 你需要根据已有信息自主决策下一步工具的使用来推进任务，完成用户诉求
 
 原则：
