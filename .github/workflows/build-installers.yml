@@ -101,15 +101,9 @@ jobs:
         run: |
           test -n "$CSC_LINK_B64" && test -n "$CSC_KEY_PASSWORD"
           echo "$CSC_LINK_B64" | base64 --decode > "$RUNNER_TEMP/signing.p12"
-          KC="$RUNNER_TEMP/build.keychain-db"
-          KCPW="$(openssl rand -hex 12)"
-          security create-keychain -p "$KCPW" "$KC"
-          security set-keychain-settings -lut 21600 "$KC"
-          security unlock-keychain -p "$KCPW" "$KC"
-          security import "$RUNNER_TEMP/signing.p12" -k "$KC" -P "$CSC_KEY_PASSWORD" -T /usr/bin/codesign
-          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KCPW" "$KC"
-          security list-keychains -d user -s "$KC"
-          security default-keychain -s "$KC"
+          security unlock-keychain -p "" "$HOME/Library/Keychains/login.keychain-db" || true
+          security set-keychain-settings -lut 21600 "$HOME/Library/Keychains/login.keychain-db" || true
+          CSC_LINK="$RUNNER_TEMP/signing.p12" pnpm release:signing:setup
           echo "CSC_LINK=$RUNNER_TEMP/signing.p12" >> "$GITHUB_ENV"
 
       - name: Build candidate (Windows)
@@ -132,10 +126,10 @@ jobs:
         id: collect
         shell: bash
         run: |
-          DIR="$HOME/.ncurator/release-candidates/${{ steps.tag.outputs.tag }}/${{ matrix.platform }}/domestic"
-          echo "Candidate dir: $DIR"
-          ls -la "$DIR"
-          FILES=$(find "$DIR" -maxdepth 2 -type f \( -name '*.exe' -o -name '*.dmg' \) | tr '\n' ' ')
+          BASE="$HOME/.ncurator/release-candidates/${{ steps.tag.outputs.tag }}"
+          echo "Candidate tree under $BASE:"
+          find "$BASE" -type f | head -50
+          FILES=$(find "$BASE" -type f \( -name '*.exe' -o -name '*.dmg' \) ! -name '*uninstaller*' | tr '\n' ' ')
           test -n "$FILES"
           echo "files=$FILES" >> "$GITHUB_OUTPUT"
 
