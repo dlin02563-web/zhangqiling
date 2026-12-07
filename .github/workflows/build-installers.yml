@@ -94,6 +94,7 @@ jobs:
 
       - name: Setup macOS signing
         if: steps.tag.outputs.tag != '' && matrix.platform == 'mac'
+        timeout-minutes: 10
         shell: bash
         env:
           CSC_LINK_B64: ${{ secrets.CSC_LINK_B64 }}
@@ -101,9 +102,20 @@ jobs:
         run: |
           test -n "$CSC_LINK_B64" && test -n "$CSC_KEY_PASSWORD"
           echo "$CSC_LINK_B64" | base64 --decode > "$RUNNER_TEMP/signing.p12"
-          security unlock-keychain -p "" "$HOME/Library/Keychains/login.keychain-db" || true
-          security set-keychain-settings -lut 21600 "$HOME/Library/Keychains/login.keychain-db" || true
-          CSC_LINK="$RUNNER_TEMP/signing.p12" pnpm release:signing:setup
+          # Import into a dedicated temporary keychain: importing into the
+          # login keychain blocks forever on an interactive authorization
+          # prompt on the headless runner (the last run hung here for the
+          # full 180-minute job timeout). The keychain is created unlocked
+          # with a random password and codesign is pre-authorized, so no
+          # step can wait on a GUI prompt.
+          KC="$RUNNER_TEMP/build.keychain-db"
+          KCPW="$(openssl rand -hex 12)"
+          security create-keychain -p "$KCPW" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$KCPW" "$KC"
+          security list-keychains -d user -s "$KC" "$HOME/Library/Keychains/login.keychain-db"
+          security default-keychain -s "$KC"
+          MAC_SIGNING_KEYCHAIN="$KC" MAC_SIGNING_KEYCHAIN_PASSWORD="$KCPW" CSC_LINK="$RUNNER_TEMP/signing.p12" pnpm release:signing:setup
           echo "CSC_LINK=$RUNNER_TEMP/signing.p12" >> "$GITHUB_ENV"
 
       - name: Build candidate (Windows)
