@@ -27,6 +27,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build ${{ matrix.platform }}
@@ -97,17 +101,30 @@ jobs:
         run: |
           test -n "$CSC_LINK_B64" && test -n "$CSC_KEY_PASSWORD"
           echo "$CSC_LINK_B64" | base64 --decode > "$RUNNER_TEMP/signing.p12"
-          printf 'CSC_LINK=%s\nCSC_KEY_PASSWORD=%s\n' "$RUNNER_TEMP/signing.p12" "$CSC_KEY_PASSWORD" > .env
-          pnpm release:signing:setup
+          KC="$RUNNER_TEMP/build.keychain-db"
+          KCPW="$(openssl rand -hex 12)"
+          security create-keychain -p "$KCPW" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$KCPW" "$KC"
+          security import "$RUNNER_TEMP/signing.p12" -k "$KC" -P "$CSC_KEY_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KCPW" "$KC"
+          security list-keychains -d user -s "$KC"
+          security default-keychain -s "$KC"
+          echo "CSC_LINK=$RUNNER_TEMP/signing.p12" >> "$GITHUB_ENV"
 
       - name: Build candidate (Windows)
         if: steps.tag.outputs.tag != '' && matrix.platform == 'windows'
         shell: bash
+        env:
+          NCURATOR_APP_SECRET_DOMESTIC: ${{ secrets.NCURATOR_APP_SECRET_DOMESTIC }}
         run: pnpm release:win --tag "${{ steps.tag.outputs.tag }}" --prepare-only
 
       - name: Build candidate (macOS)
         if: steps.tag.outputs.tag != '' && matrix.platform == 'mac'
         shell: bash
+        env:
+          NCURATOR_APP_SECRET_DOMESTIC: ${{ secrets.NCURATOR_APP_SECRET_DOMESTIC }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
         run: pnpm release:mac --tag "${{ steps.tag.outputs.tag }}" --prepare-only
 
       - name: Collect installer
