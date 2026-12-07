@@ -30,6 +30,15 @@ import { prepareReleaseStoragePublication, publishReleaseStorage } from './stora
 const execFileAsync = promisify(execFile)
 const ROOT = process.cwd()
 const MACOS_PLATFORM = 'macos-arm64'
+// The renderer bundle (notably the 18 MB superdoc docx engine) drives the
+// electron-vite client build past Node's default ~2 GB heap on the cloud
+// runner; the macOS runner has 14 GB, so give the build room to finish.
+const BUILD_NODE_OLD_SPACE_MB = 8192
+const appendNodeOption = (existing, option) => {
+  const current = String(existing || '').trim()
+  if (!current) return option
+  return current.includes(option) ? current : `${current} ${option}`.trim()
+}
 const stageDeadline = createReleaseStageDeadline('macOS release stage')
 await loadReleaseEnvironment(ROOT)
 const args = process.argv.slice(2)
@@ -285,6 +294,10 @@ if (mode === 'prepare') {
     await extractTag(archivePath, sourceDirectory)
     const buildEnvironment = {
       ...process.env,
+      NODE_OPTIONS: appendNodeOption(
+        process.env.NODE_OPTIONS,
+        `--max-old-space-size=${BUILD_NODE_OLD_SPACE_MB}`
+      ),
       NCURATOR_SIDECAR_VENV_ROOT: tools.sidecarVenvRoot,
       NCURATOR_SIDECAR_PIP_CACHE: path.join(tools.sidecarPipCacheRoot, 'darwin-arm64')
     }
