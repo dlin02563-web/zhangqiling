@@ -1,4 +1,4 @@
-export const APP_ID = 'com.yoan.ncurator'
+export const APP_ID = 'com.zhangqiling.app'
 /** 界面品牌随有效语言选择；系统安装名称由发行包固定。 */
 export const PRODUCT_NAME_ZH = '张起灵'
 export const PRODUCT_NAME_EN = 'Zhangqiling'
