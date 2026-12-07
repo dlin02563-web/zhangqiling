@@ -1,5 +1,5 @@
 {
-  "name": "zhangqiling",
+  "name": "ncurator",
   "version": "1.0.6",
   "description": "Local-first AI workspace for documents, research, and task execution",
   "main": "./out/main/index.js",

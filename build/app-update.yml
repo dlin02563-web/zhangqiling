@@ -1,4 +1,4 @@
 provider: github
 owner: dlin02563-web
 repo: zhangqiling
-updaterCacheDirName: zhangqiling-updater
+updaterCacheDirName: ncurator-updater
