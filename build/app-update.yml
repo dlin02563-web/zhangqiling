@@ -1,3 +1,4 @@
-provider: generic
-url: https://download.guanzhangai.cn/updates/latest
-updaterCacheDirName: ncurator-updater
+provider: github
+owner: dlin02563-web
+repo: zhangqiling
+updaterCacheDirName: zhangqiling-updater
