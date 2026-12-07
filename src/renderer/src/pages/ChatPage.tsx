@@ -17,6 +17,7 @@ import {
   HiOutlineClock,
   HiOutlineBookOpen,
   HiOutlinePencilSquare,
+  HiOutlinePresentationChartBar,
   HiOutlineQuestionMarkCircle,
   HiTrash
 } from 'react-icons/hi2'
@@ -107,6 +108,7 @@ import { skillError } from '../components/userSkills/skillErrors'
 import ConfigurationDrawer from '../components/workbench/ConfigurationDrawer'
 import ConfigurationFieldLabel from '../components/workbench/ConfigurationFieldLabel'
 import ScheduledTasksView from '../components/scheduledTasks/ScheduledTasksView'
+import PptGeneratorView from '../components/pptgen/PptGeneratorView'
 import ScheduledTaskCountChip from '../components/scheduledTasks/ScheduledTaskCountChip'
 import MessageActionCapsule from '../components/workbench/MessageActionCapsule'
 import ImageLightbox from '../components/workbench/ImageLightbox'
@@ -1009,7 +1011,7 @@ const ChatPage: React.FC = () => {
   const [contentPanelCollapsed, setContentPanelCollapsed] = useState(true)
   const [contentPanelShellMounted, setContentPanelShellMounted] = useState(false)
   const [contentPanelShellVisible, setContentPanelShellVisible] = useState(false)
-  const [workbenchView, setWorkbenchView] = useState<'chat' | 'scheduledTasks' | 'skills'>('chat')
+  const [workbenchView, setWorkbenchView] = useState<'chat' | 'scheduledTasks' | 'skills' | 'ppt'>('chat')
   const scheduledTasksActive = workbenchView === 'scheduledTasks'
   const [scheduledTaskEnabledCount, setScheduledTaskEnabledCount] = useState(0)
   const [browserPresentationEnabled, setBrowserPresentationEnabled] = useState(false)
@@ -5547,6 +5549,15 @@ const ChatPage: React.FC = () => {
             <HiOutlineBookOpen className="h-[18px] w-[18px] shrink-0 text-[var(--notion-text-soft)]" />
             <span>{t(($) => $.userSkills.title)}</span>
           </button>
+          <button
+            type="button"
+            className={`nc-sidebar-nav-row ${workbenchView === 'ppt' ? 'nc-sidebar-item-active' : ''}`}
+            onClick={() => setWorkbenchView('ppt')}
+            data-testid="workbench-ppt-button"
+          >
+            <HiOutlinePresentationChartBar className="h-[18px] w-[18px] shrink-0 text-[var(--notion-text-soft)]" />
+            <span>{t(($) => $.pptgen.title)}</span>
+          </button>
         </div>
 
         <div
@@ -5565,6 +5576,17 @@ const ChatPage: React.FC = () => {
           {getRendererRuntime().distribution === 'domestic' ? (
             <div className="nc-account-footer">
               <DesktopAccountMenu />
+              <Tooltip title={t(($) => $.common.settings)} placement="right">
+                <button
+                  type="button"
+                  onClick={() => navigate('/settings/model')}
+                  className="nc-manual-help-button"
+                  aria-label={t(($) => $.common.settings)}
+                  data-testid="workbench-settings-button"
+                >
+                  <HiOutlineCog6Tooth className="h-4 w-4" />
+                </button>
+              </Tooltip>
               <SidebarUpdateControl compact />
             </div>
           ) : (
@@ -5611,7 +5633,9 @@ const ChatPage: React.FC = () => {
       </aside>
 
       <div className="nc-main-pane min-w-0 flex-1" style={WORKBENCH_POSITIONED_PANE_STYLE}>
-        {workbenchView === 'skills' ? (
+        {workbenchView === 'ppt' ? (
+          <PptGeneratorView />
+        ) : workbenchView === 'skills' ? (
           <UserSkillsView />
         ) : scheduledTasksActive ? (
           <ScheduledTasksView

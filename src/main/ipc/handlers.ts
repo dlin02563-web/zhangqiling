@@ -2,6 +2,7 @@ import type { PartnerMemoryUpdateRequest } from '../../shared/partnerMemory'
 import { exportExcelEdits, canPreserveExcelWorkbook } from '../services/files/ExcelWorkbookEdit'
 import { UserSkillService } from '../services/skills/UserSkillService'
 import { registerDesktopAccount } from './desktopAccount'
+import { registerPptGenHandlers } from './pptgen'
 import type {
   UserSkillCreateRequest,
   UserSkillUpdateRequest,
@@ -3881,6 +3882,7 @@ export function registerHandlers(services: {
       return scheduledTaskService.dismissBusyNotice(payload)
     }
   )
+  registerPptGenHandlers(services.storageService)
   return registerDesktopAccount(
     services.currentWindow,
     services.rendererUrl,

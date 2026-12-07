@@ -42,6 +42,13 @@ import type { PresetModelsSnapshot } from '../shared/llmPresets'
 import type { DesktopAccountCommand, DesktopAccountSnapshot } from '../shared/desktopAccount'
 import type { ManagedModelsResult } from '../shared/managedModels'
 import type {
+  PptGenAssembleRequest,
+  PptGenAssembleResult,
+  PptGenCreateRequest,
+  PptGenCreateResult,
+  PptGenJobResult
+} from '../shared/pptgen'
+import type {
   AppSettings,
   ConfirmDialogRequest,
   ConfirmDialogResponse,
@@ -205,6 +212,9 @@ export type ActiveDownloadSnapshot = {
 export type DesktopApi = {
   desktopAccount: (command: DesktopAccountCommand) => Promise<DesktopAccountSnapshot>
   managedModelsGet: () => Promise<ManagedModelsResult>
+  pptGenCreateJob: (request: PptGenCreateRequest) => Promise<PptGenCreateResult>
+  pptGenGetJob: (jobId: string) => Promise<PptGenJobResult>
+  pptGenAssemble: (request: PptGenAssembleRequest) => Promise<PptGenAssembleResult>
   onDesktopAccountChanged: (listener: (snapshot: DesktopAccountSnapshot) => void) => () => void
   ingestWeb: (
     payload: WebIngestPayload

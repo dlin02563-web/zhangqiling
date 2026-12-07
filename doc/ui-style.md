@@ -57,18 +57,18 @@
 浅色值为默认值（`:root`），深色值定义在 `[data-theme='dark']`，变量名不变，因此组件只引用 token、不分支主题。
 
 - `page`：`#FFFFFF`
-- `canvas`：`#FFFFFF`
-- `sidebar`：`#FBFBFA`
-- `surface`：`#F4F4F2`
-- `surface-hover`：`#EFEFEE`
-- `line`：`#EEEEEC`
-- `line-strong`：`#E0DFDC`
-- `text`：`#37352F`
-- `text-soft`：`#787774`
-- `text-faint`：`#91918E`
-- `accent`：`#2F3437`
-- `accent-blue`：`#0B6BCB` (第二强调色，用于 focus、链接等)
-- `accent-blue-hover`：`#0958A5`
+- `canvas`：`#FAF6EC`（浅色为奶油底 + 橙强调，取自生图站后台配色）
+- `sidebar`：`#F6F0DD`
+- `surface`：`#F3ECDA`
+- `surface-hover`：`#EDE3C8`
+- `line`：`#E3D7BE`
+- `line-strong`：`#D5C49C`
+- `text`：`#2E2A23`
+- `text-soft`：`#7A7261`
+- `text-faint`：`#A2987F`
+- `accent`：`#F0A500`
+- `accent-blue`：`#B7791F` (第二强调色，用于 focus、链接等)
+- `accent-blue-hover`：`#96650F`
 - `red`：`#B3261E`
 - `red-bg`：`#F8EBE9`
 - `green`：`#2F6F4E`

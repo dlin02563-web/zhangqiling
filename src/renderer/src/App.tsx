@@ -29,22 +29,22 @@ const PENDING_NOTIFICATION_PARTNER_KEY = 'ncurator.pending-notification-partner'
 /** antd 5 的 token 只接受具体色值，因此按明暗各给一套；变量用于自研 CSS，这里不能直接用。 */
 const ANT_THEME_TOKENS = {
   light: {
-    colorPrimary: '#2F3437',
+    colorPrimary: '#F0A500',
     colorTextLightSolid: '#FFFFFF',
-    colorLink: '#0B6BCB',
-    colorText: '#37352F',
-    colorTextHeading: '#37352F',
-    colorTextSecondary: '#787774',
-    colorTextTertiary: '#9B9A97',
-    colorBorder: '#EEEEEC',
-    colorBorderSecondary: '#EEEEEC',
+    colorLink: '#B7791F',
+    colorText: '#2E2A23',
+    colorTextHeading: '#2E2A23',
+    colorTextSecondary: '#7A7261',
+    colorTextTertiary: '#A2987F',
+    colorBorder: '#E3D7BE',
+    colorBorderSecondary: '#E9DFC6',
     colorBgBase: '#FFFFFF',
     colorBgContainer: '#FFFFFF',
     colorBgElevated: '#FFFFFF',
-    colorBgLayout: '#FFFFFF',
-    colorFillAlter: '#F7F7F5',
-    colorFillSecondary: '#F4F4F2',
-    colorFillTertiary: '#EFEFED'
+    colorBgLayout: '#FAF6EC',
+    colorFillAlter: '#F8F3E4',
+    colorFillSecondary: '#F3ECDA',
+    colorFillTertiary: '#EDE3C8'
   },
   dark: {
     colorPrimary: '#E6E6E6',

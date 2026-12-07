@@ -3,23 +3,23 @@
 :root {
   color-scheme: light;
 
-  /* Notion-like 文档工作台色板（浅色） */
+  /* 文档工作台色板（浅色）：奶油底 + 橙强调，取自生图站后台配色 */
   --notion-page: #ffffff;
-  --notion-canvas: #ffffff;
-  --notion-sidebar: #fbfbfa;
-  --notion-surface: #f4f4f2;
-  --notion-surface-hover: #efefee;
-  --notion-surface-sunken: #f7f7f5;
-  --notion-line: #eeeeec;
-  --notion-line-strong: #e0dfdc;
-  --notion-text: #37352f;
-  --notion-text-soft: #787774;
-  --notion-text-faint: #91918e;
-  --notion-accent: #2f3437;
+  --notion-canvas: #faf6ec;
+  --notion-sidebar: #f6f0dd;
+  --notion-surface: #f3ecda;
+  --notion-surface-hover: #ede3c8;
+  --notion-surface-sunken: #f8f3e4;
+  --notion-line: #e3d7be;
+  --notion-line-strong: #d5c49c;
+  --notion-text: #2e2a23;
+  --notion-text-soft: #7a7261;
+  --notion-text-faint: #a2987f;
+  --notion-accent: #f0a500;
   /* 深色 accent 底上的文字；暗色主题 accent 变为浅底深字，这里跟着翻转 */
   --notion-accent-contrast: #ffffff;
-  --notion-accent-blue: #0b6bcb;
-  --notion-accent-blue-hover: #0958a5;
+  --notion-accent-blue: #b7791f;
+  --notion-accent-blue-hover: #96650f;
   --notion-accent-selection: color-mix(in srgb, var(--notion-accent-blue) 9%, var(--notion-page));
   --notion-accent-match: color-mix(in srgb, var(--notion-accent-blue) 16%, var(--notion-page));
   --notion-red: #b3261e;
@@ -46,8 +46,8 @@
   --notion-red-bg-hover: #f3ddd9;
   --notion-red-text-deep: #7a3b34;
   --notion-green-line: #c8e7d7;
-  --notion-scrollbar-thumb: #d8d6d0;
-  --notion-scrollbar-thumb-hover: #9b9a97;
+  --notion-scrollbar-thumb: #dcd0b2;
+  --notion-scrollbar-thumb-hover: #b4a67f;
   --model-offer-text: #875016;
 
   /* 文件类型图标色：保留原有品牌色相，暗色下换提亮版，避免深底上看不清。 */
