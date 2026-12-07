@@ -1,5 +1,6 @@
 import { getAppRuntime, serviceApiUrl } from '../app/AppRuntime'
 import {
+  officialApiUrl,
   officialUrl,
   routeForOfficialUrl,
   type AppRuntimeSnapshot
@@ -164,7 +165,7 @@ export class PresetModelCatalogService {
   private resolveIconUrl(value: string): string {
     if (!routeForOfficialUrl(value)) return value
     const url = new URL(value)
-    return officialUrl(this.context.serviceRoute, `${url.pathname}${url.search}`)
+    return officialApiUrl(this.context.serviceRoute, `${url.pathname}${url.search}`)
   }
 
   private cachePath(): string {
