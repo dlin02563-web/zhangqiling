@@ -144,15 +144,18 @@ jobs:
           security dump-keychain "$KC" 2>&1 | grep -E "class:|\"labl\"|\"alis\"" | head -20 || true
           TESTBIN="$RUNNER_TEMP/codesign-test"
           cp /bin/echo "$TESTBIN"
+          codesign --remove-signature --force "$TESTBIN" || true
           codesign --sign "Ncurator Update Signing" --force --keychain "$KC" "$TESTBIN" && echo "[diag] sign-by-name+keychain: PASS" || echo "[diag] sign-by-name+keychain: FAIL"
           codesign --verify --verbose "$TESTBIN" && echo "[diag] verify: PASS" || echo "[diag] verify: FAIL"
           HASH="$(security find-identity -v -p codesigning "$KC" | awk '/Ncurator Update Signing/ {print $2; exit}')"
           echo "[diag] identity hash: $HASH"
           if [ -n "$HASH" ]; then
             cp /bin/echo "$TESTBIN"
+            codesign --remove-signature --force "$TESTBIN" || true
             codesign --sign "$HASH" --force --keychain "$KC" "$TESTBIN" && echo "[diag] sign-by-hash+keychain: PASS" || echo "[diag] sign-by-hash+keychain: FAIL"
           fi
           cp /bin/echo "$TESTBIN"
+          codesign --remove-signature --force "$TESTBIN" || true
           codesign --sign "Ncurator Update Signing" --force "$TESTBIN" && echo "[diag] sign-by-name-no-keychain: PASS" || echo "[diag] sign-by-name-no-keychain: FAIL"
 
       - name: Build candidate (Windows)

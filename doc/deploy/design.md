@@ -8,7 +8,7 @@
 
 ### macOS
 
-prepare 必须在 Apple Silicon Mac；需已信任的 `Ncurator Update Signing` P12（自建更新签名，`timestamp: none`、`notarize: false`，非 Apple Developer ID 公证）。候选包须完成正式包 E2E；发布时需 AWS CLI、COS 存储配置及已配置认证的 GitHub CLI。不构建、测试或发布 Intel Mac。
+prepare 必须在 Apple Silicon Mac；需已信任的 `Ncurator Update Signing` P12（自建更新签名，`timestamp: none`、`notarize: false`，非 Apple Developer ID 公证）。证书须带代码签名用途（`keyUsage=digitalSignature`，`extendedKeyUsage=codeSigning`）：缺失时 `find-identity` 仍会列出它，但每次 `codesign --sign` 都报 `no identity found`。候选包须完成正式包 E2E；发布时需 AWS CLI、COS 存储配置及已配置认证的 GitHub CLI。不构建、测试或发布 Intel Mac。
 
 ### 构建与产物边界
 

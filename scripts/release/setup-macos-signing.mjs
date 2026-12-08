@@ -168,4 +168,31 @@ if (!stdout.includes('Ncurator Update Signing')) {
       diagnostics.join('\n')
   )
 }
+
+// `find-identity` listing the certificate is not proof that `codesign` can
+// use it: a certificate whose key usage forbids code signing is still listed,
+// yet every `codesign --sign` fails with "no identity found". Prove the
+// identity with a real signature on an unsigned binary now, while the
+// failure is cheap, instead of ten minutes into packaging.
+const testBinaryPath = path.join(os.tmpdir(), 'ncurator-codesign-test')
+await execFileAsync('/bin/cp', ['/bin/echo', testBinaryPath])
+await execFileAsync('/usr/bin/codesign', ['--remove-signature', '--force', testBinaryPath]).catch(
+  () => {}
+)
+try {
+  await execFileAsync(
+    '/usr/bin/codesign',
+    ['--sign', 'Ncurator Update Signing', '--force', '--keychain', keychain, testBinaryPath],
+    { timeout: SECURITY_TIMEOUT_MS }
+  )
+} catch (error) {
+  throw new Error(
+    `Ncurator Update Signing cannot sign: ${String(error?.stderr || error.message).trim()}`
+  )
+}
+await execFileAsync('/usr/bin/codesign', ['--verify', '--verbose', testBinaryPath])
+try {
+  fs.unlinkSync(testBinaryPath)
+} catch {}
+process.stdout.write('[release] Ncurator Update Signing test signature verified\n')
 process.stdout.write('[release] Ncurator Update Signing is installed and trusted\n')
