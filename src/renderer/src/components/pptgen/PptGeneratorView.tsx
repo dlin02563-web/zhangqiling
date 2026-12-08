@@ -3,6 +3,12 @@ import { useEffect, useRef, useState } from 'react'
 import { App as AntdApp, Button, Input, Segmented, Select } from 'antd'
 import { HiOutlinePresentationChartBar } from 'react-icons/hi2'
 import type { PptGenPage, PptGenStyle } from '../../../../shared/pptgen'
+import {
+  extractMaterialText,
+  isPlainTextMaterialFile,
+  isSupportedMaterialFile,
+  materialFileExtension
+} from '../../utils/materialText'
 import ViewToolbar from '../workbench/ViewToolbar'
 
 type Phase =
@@ -41,13 +47,22 @@ export default function PptGeneratorView() {
   const importMaterial = async () => {
     const pick = await window.api.pickFile()
     if (pick.canceled || !pick.path) return
-    if (!/\.(txt|md)$/i.test(pick.path)) {
+    if (!isSupportedMaterialFile(pick.path)) {
       message.error(t(($) => $.pptgen.importUnsupported))
       return
     }
     try {
       const bytes = await window.api.readFile(pick.path)
-      setMaterial(new TextDecoder('utf-8').decode(bytes))
+      if (isPlainTextMaterialFile(pick.path)) {
+        setMaterial(new TextDecoder('utf-8').decode(bytes))
+        return
+      }
+      const text = await extractMaterialText(bytes, materialFileExtension(pick.path))
+      if (!text) {
+        message.error(t(($) => $.pptgen.importFailed))
+        return
+      }
+      setMaterial(text)
     } catch {
       message.error(t(($) => $.pptgen.importFailed))
     }

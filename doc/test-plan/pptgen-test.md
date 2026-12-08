@@ -16,6 +16,8 @@
 
 拼装层另有结构校验（不依赖 UI）：用任意 SVG 页集合调用拼装，断言产物可被解析、幻灯片数/SVG 部件数/svgBlip 数等于页数、PNG 为 2560×1440、幻灯片尺寸为 12192000×6858000 EMU，并与 PoC 成品做部件清单层面对照（允许差异仅 docProps、printerSettings、thumbnail 与媒体命名）。
 
+材料文字提取另有单元校验（不依赖 UI）：`tests/case/unit/pptgen` 用固定样本（`tests/fixtures/pptgen`）断言 docx 段落提取、pptx 按幻灯片页序提取与 pdf 文本层逐页提取的结果，并覆盖不支持的扩展名与损坏文件的失败路径，随提取模块改动定向执行。
+
 ### 执行
 
 **隔离源码回归。** 使用已登录测试账号的源码环境，执行 `pnpm test:e2e:source --domain pptgen`，覆盖表单校验、一次 6 页真实生成与落盘打开检查。

@@ -111,7 +111,7 @@ export const en = {
     material: 'Material (optional)',
     materialPlaceholder: 'Optional: paste your script, outline or source material. The more specific it is, the closer the slides will match. Leave it empty to generate from the topic alone.',
     importFile: 'Import from file',
-    importUnsupported: 'Only .txt or .md files can be imported',
+    importUnsupported: 'Only .txt, .md, .docx, .pptx or .pdf files can be imported',
     importFailed: 'Failed to read the file',
     pages: 'Pages',
     style: 'Style',

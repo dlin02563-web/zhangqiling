@@ -102,7 +102,7 @@ export const zh = {
     material: '材料（可选）',
     materialPlaceholder: '选填：粘贴讲解稿、提纲或相关资料，内容越具体，生成的页面越贴合；不填则仅凭主题生成。',
     importFile: '从文件导入',
-    importUnsupported: '只支持导入 .txt 或 .md 文件',
+    importUnsupported: '只支持导入 .txt、.md、.docx、.pptx 或 .pdf 文件',
     importFailed: '读取文件失败',
     pages: '页数',
     style: '风格',
