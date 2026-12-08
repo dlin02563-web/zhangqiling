@@ -571,7 +571,8 @@ export const en = {
     thisWebpageNeedsToBeIndexedOrUpdated: 'This webpage needs to be indexed or updated.',
     expandSettingsSidebar: 'Expand settings sidebar',
     collapseSettingsSidebar: 'Collapse settings sidebar',
-    backToWorkbench: 'Back to workbench'
+    backToWorkbench: 'Back to workbench',
+    imageSite: 'Image Site'
   },
   workbench: {
     loadingPartiallyFailed: 'Partially failed',

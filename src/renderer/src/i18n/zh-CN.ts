@@ -545,7 +545,8 @@ export const zh = {
     thisWebpageNeedsToBeIndexedOrUpdated: '网页需要建立或更新索引。',
     expandSettingsSidebar: '展开设置侧边栏',
     collapseSettingsSidebar: '收起设置侧边栏',
-    backToWorkbench: '返回工作台'
+    backToWorkbench: '返回工作台',
+    imageSite: '生图站'
   },
   workbench: {
     loadingPartiallyFailed: '部分失败',

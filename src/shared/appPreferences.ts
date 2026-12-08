@@ -56,6 +56,10 @@ export const OFFICIAL_API_ORIGINS: Record<ServiceRoute, string> = {
   domestic: 'https://desk.lindongai.cn',
   international: OFFICIAL_ORIGINS.international
 }
+export const IMAGE_SITE_ORIGINS: Record<AppDistribution, string> = {
+  domestic: 'https://imga.lindongai.cn',
+  international: ''
+}
 export const DOWNLOAD_ORIGINS: Record<AppDistribution, string> = {
   domestic: 'https://github.com/dlin02563-web/zhangqiling/releases',
   international: 'https://github.com/dlin02563-web/zhangqiling/releases'
@@ -70,6 +74,8 @@ export const manualUrl = (runtime: AppRuntimeSnapshot, anchor = ''): string =>
   officialUrl(runtime.distribution, `/${runtime.locale === 'zh-CN' ? 'zh' : 'en'}/manual${anchor}`)
 export const contactUrl = (runtime: AppRuntimeSnapshot): string =>
   officialUrl(runtime.distribution, `/${runtime.locale === 'zh-CN' ? 'zh' : 'en'}/contact`)
+export const imageSiteUrl = (runtime: AppRuntimeSnapshot): string =>
+  IMAGE_SITE_ORIGINS[runtime.distribution]
 export const downloadPageUrl = (runtime: AppRuntimeSnapshot): string =>
   officialUrl(runtime.distribution, `/${runtime.locale === 'zh-CN' ? 'zh' : 'en'}`)
 export const routeForOfficialUrl = (value: string): ServiceRoute | null => {

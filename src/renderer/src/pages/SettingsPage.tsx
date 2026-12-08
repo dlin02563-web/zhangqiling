@@ -1,8 +1,8 @@
-import { t, getRendererRuntime } from '../i18n'
+import { t, getImageSiteUrl, getRendererRuntime } from '../i18n'
 import React, { useEffect, useMemo, useState } from 'react'
-import { ConfigProvider } from 'antd'
+import { ConfigProvider, message } from 'antd'
 import { NavLink, Navigate, useLocation, useParams } from 'react-router-dom'
-import { HiArrowLeft } from 'react-icons/hi2'
+import { HiArrowLeft, HiOutlinePhoto } from 'react-icons/hi2'
 
 import ModelSettingsPanel from '../components/settings/ModelSettingsPanel'
 import VectorModelSettingsPanel from '../components/settings/VectorModelSettingsPanel'
@@ -57,6 +57,15 @@ const SettingsPage: React.FC = () => {
     () => (currentSection ? SETTINGS_SECTION_META[currentSection] : null),
     [currentSection]
   )
+  const imageSiteUrl = getImageSiteUrl()
+  const openImageSite = (): void => {
+    void window.api
+      .openExternal(imageSiteUrl)
+      .then((result) => {
+        if (!result.success) message.error(t(($) => $.account.openWebsiteError))
+      })
+      .catch(() => message.error(t(($) => $.account.openWebsiteError)))
+  }
 
   useEffect(() => {
     setPlatform(detectRendererPlatform())
@@ -151,6 +160,20 @@ const SettingsPage: React.FC = () => {
                   </NavLink>
                 )
               })}
+              {imageSiteUrl ? (
+                <button
+                  type="button"
+                  className="nc-sidebar-item flex w-full items-center gap-2.5 px-2.5 py-2"
+                  onClick={openImageSite}
+                >
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center text-[var(--notion-text-soft)]">
+                    <HiOutlinePhoto className="h-5 w-5" />
+                  </span>
+                  <span className="truncate text-[13px] font-medium">
+                    {t(($) => $.settings.imageSite)}
+                  </span>
+                </button>
+              ) : null}
             </div>
           </div>
           {getRendererRuntime().distribution === 'domestic' && (
