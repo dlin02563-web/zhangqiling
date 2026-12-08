@@ -1,6 +1,10 @@
 appId: com.zhangqiling.app
 productName: 张起灵
 artifactName: zhangqiling-${os}-${arch}.${ext}
+protocols:
+  - name: Ncurator
+    schemes:
+      - ncurator
 compression: maximum
 directories:
   app: release-stage/app
