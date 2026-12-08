@@ -117,7 +117,16 @@ jobs:
           security list-keychains -d user -s "$KC" "$HOME/Library/Keychains/login.keychain-db"
           security default-keychain -s "$KC"
           MAC_SIGNING_KEYCHAIN="$KC" MAC_SIGNING_KEYCHAIN_PASSWORD="$KCPW" CSC_LINK="$RUNNER_TEMP/signing.p12" pnpm release:signing:setup
-          echo "CSC_LINK=$RUNNER_TEMP/signing.p12" >> "$GITHUB_ENV"
+          # Hand electron-builder the prepared keychain instead of the .p12:
+          # when CSC_LINK is set, electron-builder 26 creates its own
+          # temporary keychain with a random password and then runs
+          # set-key-partition-list with the .p12 password against it, which
+          # fails with "SecKeychainUnlock: The user name or passphrase you
+          # entered is not correct." With CSC_LINK unset and CSC_KEYCHAIN
+          # set, it signs from the keychain prepared above instead (the
+          # certificate is already imported, codesign is pre-authorized and
+          # the keychain is unlocked).
+          echo "CSC_KEYCHAIN=$KC" >> "$GITHUB_ENV"
 
       - name: Build candidate (Windows)
         if: steps.tag.outputs.tag != '' && matrix.platform == 'windows'
