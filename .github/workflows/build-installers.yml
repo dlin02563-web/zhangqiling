@@ -130,7 +130,30 @@ jobs:
           # The keychain can re-lock before packaging reaches electron-builder,
           # so hand the random keychain password to the build step as well:
           # the packager unlocks the keychain again right before signing.
+          # Mask it first: GITHUB_ENV values are echoed in later steps' env.
+          echo "::add-mask::$KCPW"
           echo "MAC_SIGNING_KEYCHAIN_PASSWORD=$KCPW" >> "$GITHUB_ENV"
+          # Diagnostic: prove (or disprove) that codesign can use the identity
+          # right after setup, before the ten-minute build. A failure here
+          # isolates the problem to codesign/keychain, not electron-builder.
+          echo "[diag] === find-identity -v ==="
+          security find-identity -v "$KC" || true
+          echo "[diag] === find-identity -v -p codesigning ==="
+          security find-identity -v -p codesigning "$KC" || true
+          echo "[diag] === keychain items ==="
+          security dump-keychain "$KC" 2>&1 | grep -E "class:|\"labl\"|\"alis\"" | head -20 || true
+          TESTBIN="$RUNNER_TEMP/codesign-test"
+          cp /bin/echo "$TESTBIN"
+          codesign --sign "Ncurator Update Signing" --force --keychain "$KC" "$TESTBIN" && echo "[diag] sign-by-name+keychain: PASS" || echo "[diag] sign-by-name+keychain: FAIL"
+          codesign --verify --verbose "$TESTBIN" && echo "[diag] verify: PASS" || echo "[diag] verify: FAIL"
+          HASH="$(security find-identity -v -p codesigning "$KC" | awk '/Ncurator Update Signing/ {print $2; exit}')"
+          echo "[diag] identity hash: $HASH"
+          if [ -n "$HASH" ]; then
+            cp /bin/echo "$TESTBIN"
+            codesign --sign "$HASH" --force --keychain "$KC" "$TESTBIN" && echo "[diag] sign-by-hash+keychain: PASS" || echo "[diag] sign-by-hash+keychain: FAIL"
+          fi
+          cp /bin/echo "$TESTBIN"
+          codesign --sign "Ncurator Update Signing" --force "$TESTBIN" && echo "[diag] sign-by-name-no-keychain: PASS" || echo "[diag] sign-by-name-no-keychain: FAIL"
 
       - name: Build candidate (Windows)
         if: steps.tag.outputs.tag != '' && matrix.platform == 'windows'
