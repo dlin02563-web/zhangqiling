@@ -32,7 +32,7 @@ if (/designated => .*cdhash\b/mu.test(signatureDetails)) {
 if (!/^Authority=.+$/mu.test(signatureDetails)) {
   throw new Error('macOS release does not contain a signing authority')
 }
-if (!/designated => .*identifier "com\.yoan\.ncurator"/mu.test(signatureDetails)) {
+if (!/designated => .*identifier "com\.zhangqiling\.app"/mu.test(signatureDetails)) {
   throw new Error('macOS release has an unexpected designated requirement')
 }
 
