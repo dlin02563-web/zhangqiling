@@ -127,6 +127,10 @@ jobs:
           # certificate is already imported, codesign is pre-authorized and
           # the keychain is unlocked).
           echo "CSC_KEYCHAIN=$KC" >> "$GITHUB_ENV"
+          # The keychain can re-lock before packaging reaches electron-builder,
+          # so hand the random keychain password to the build step as well:
+          # the packager unlocks the keychain again right before signing.
+          echo "MAC_SIGNING_KEYCHAIN_PASSWORD=$KCPW" >> "$GITHUB_ENV"
 
       - name: Build candidate (Windows)
         if: steps.tag.outputs.tag != '' && matrix.platform == 'windows'
