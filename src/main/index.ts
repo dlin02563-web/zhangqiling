@@ -17,7 +17,8 @@ import { app, shell, BrowserWindow, ipcMain, screen, powerMonitor } from 'electr
 import { join } from 'path'
 import { fileURLToPath } from 'node:url'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
-import icon from '../../resources/icon.png?asset'
+import devIcon from '../../resources/icon.png?asset'
+import devTrayIcon from '../../resources/tray-icon.png?asset'
 import { registerHandlers, registerOpenExternalHandler } from './ipc/handlers'
 import { registerPreviewHandlers, registerPreviewScheme } from './ipc/preview'
 import { desktopProtocolLink } from './ipc/desktopAccount'
@@ -50,6 +51,12 @@ import { WpsSyncService } from './services/wps/WpsSyncService'
 import { setOfficeFileWriteListener } from './services/wps/officeFileWriteNotify'
 
 registerPreviewScheme()
+
+// The ?asset imports resolve to ../../resources/*.png relative to out/main,
+// which only exists in the dev tree. Packaged builds ship both icons via
+// extraResources, landing next to app.asar in process.resourcesPath.
+const icon = app.isPackaged ? join(process.resourcesPath, 'icon.png') : devIcon
+const trayIcon = app.isPackaged ? join(process.resourcesPath, 'tray-icon.png') : devTrayIcon
 
 if (!app.isPackaged) {
   loadRootEnvOnce()
@@ -462,7 +469,8 @@ if (!singleInstanceLock) {
     // the plain close-to-quit flow it drives today.
     if (!process.env.NCURATOR_E2E_OBSERVER) {
       appTray = new AppTray({
-        iconPath: icon,
+        iconPath: trayIcon,
+        fallbackIconPath: icon,
         showMainWindow: restoreMainWindow,
         requestQuit: () => {
           void prepareAppShutdown().then(() => app.quit())

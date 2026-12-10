@@ -23,6 +23,6 @@ export const createDistributionConfig = (base, { distribution, output, resources
       language: distribution === 'international' ? '1033' : '2052',
       installerLanguages: distribution === 'international' ? ['en_US'] : ['zh_CN']
     },
-    publish: { provider: 'github', owner: 'dlin02563-web', repo: 'zhangqiling' }
+    publish: { provider: 'generic', url: 'https://desk.lindongai.cn/dl/' }
   }
 }

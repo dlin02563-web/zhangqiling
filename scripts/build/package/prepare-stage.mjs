@@ -28,6 +28,8 @@ const SIDECAR_BIN_DIR = path.join(ROOT, 'resources', 'web_crawler_sidecar', 'bin
 const NATIVE_RESOURCE_DIR = path.join(ROOT, 'resources', 'native')
 const OPEN_WITH_RESOURCE_DIR = path.join(ROOT, 'resources', 'open-with')
 const WPS_ADDON_RESOURCE_DIR = path.join(ROOT, 'resources', 'wps-addon')
+const APP_ICON_PATH = path.join(ROOT, 'resources', 'icon.png')
+const TRAY_ICON_PATH = path.join(ROOT, 'resources', 'tray-icon.png')
 const VC_REDIST_DIR = path.join(ROOT, 'build', 'vc-redist', 'win-x64')
 const RUNTIME_TRACE_POLICY_PATH = path.join(ROOT, 'build', 'runtime-trace-policy.json')
 const RUNTIME_TRACE_REPORT_PATH = path.join(ROOT, 'release-stage', 'runtime-trace-report.json')
@@ -514,6 +516,10 @@ const main = async () => {
     force: true,
     verbatimSymlinks: true
   })
+  // Window/notification/tray icons ship via extraResources; without these
+  // copies the packaged app resolves them to a path that does not exist.
+  fs.copyFileSync(APP_ICON_PATH, path.join(STAGE_DIR, 'resources', 'icon.png'))
+  fs.copyFileSync(TRAY_ICON_PATH, path.join(STAGE_DIR, 'resources', 'tray-icon.png'))
   fs.rmSync(path.join(STAGE_DIR, 'resources', 'web_crawler_sidecar', 'bin', '.source.sha256'), {
     force: true
   })

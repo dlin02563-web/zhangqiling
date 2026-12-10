@@ -14,6 +14,10 @@ files:
   - 'node_modules/exceljs/lib/doc/**/*'
   - 'node_modules/yaml/dist/doc/**/*'
 extraResources:
+  - from: release-stage/app/resources/icon.png
+    to: icon.png
+  - from: release-stage/app/resources/tray-icon.png
+    to: tray-icon.png
   - from: release-stage/app/resources/open-with
     to: open-with
     filter:
@@ -83,6 +87,5 @@ dmg:
   artifactName: zhangqiling-mac-${arch}.${ext}
 npmRebuild: false
 publish:
-  provider: github
-  owner: dlin02563-web
-  repo: zhangqiling
+  provider: generic
+  url: https://desk.lindongai.cn/dl/

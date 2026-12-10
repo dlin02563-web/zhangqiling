@@ -162,9 +162,8 @@ for (const archivePath of archives) {
     )
     if (
       marker.distribution !== distribution ||
-      update.provider !== 'github' ||
-      update.owner !== 'dlin02563-web' ||
-      update.repo !== 'zhangqiling' ||
+      update.provider !== 'generic' ||
+      update.url !== 'https://desk.lindongai.cn/dl/' ||
       update.updaterCacheDirName !== 'zhangqiling-updater'
     )
       throw new Error('Packaged distribution or fixed update configuration is incorrect')

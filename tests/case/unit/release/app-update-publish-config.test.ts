@@ -32,9 +32,8 @@ describe('app update publish config', () => {
     expect(domestic.productName).toBe('张起灵')
     expect(international.productName).toBe('Zhangqiling')
     expect(domestic.publish).toEqual({
-      provider: 'github',
-      owner: 'dlin02563-web',
-      repo: 'zhangqiling'
+      provider: 'generic',
+      url: 'https://desk.lindongai.cn/dl/'
     })
     expect(international.publish).toEqual(domestic.publish)
     expect(international.win.executableName).toBe('Zhangqiling')
@@ -51,9 +50,8 @@ describe('app update publish config', () => {
     ])
 
     expect(config.publish).toEqual({
-      provider: 'github',
-      owner: 'dlin02563-web',
-      repo: 'zhangqiling'
+      provider: 'generic',
+      url: 'https://desk.lindongai.cn/dl/'
     })
     expect(config.nsis?.include).toBe('build/nsis-updated-silent.nsh')
     expect(config.nsis?.oneClick).toBe(false)

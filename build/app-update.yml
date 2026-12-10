@@ -1,4 +1,3 @@
-provider: github
-owner: dlin02563-web
-repo: zhangqiling
+provider: generic
+url: https://desk.lindongai.cn/dl/
 updaterCacheDirName: zhangqiling-updater

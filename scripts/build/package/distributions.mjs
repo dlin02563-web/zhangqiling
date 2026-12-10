@@ -83,7 +83,7 @@ for (const distribution of ACTIVE_RELEASE_DISTRIBUTIONS) {
   const markerFile = path.join(configurationDirectory, 'app-distribution.json')
   writeFileSync(
     updateFile,
-    `provider: github\nowner: dlin02563-web\nrepo: zhangqiling\nupdaterCacheDirName: zhangqiling-updater\n`
+    `provider: generic\nurl: https://desk.lindongai.cn/dl/\nupdaterCacheDirName: zhangqiling-updater\n`
   )
   writeFileSync(markerFile, JSON.stringify(marker) + '\n')
   const config = createDistributionConfig(base, {

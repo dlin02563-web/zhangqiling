@@ -184,6 +184,45 @@ jobs:
           FILES=$(find "$DIR" -maxdepth 2 -type f \( -name '*.exe' -o -name '*.dmg' \) | tr '\n' ' ')
           test -n "$FILES"
           echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+          # electron-updater (GitHub provider) reads latest.yml from the
+          # Release assets; the candidate bundle does not carry the copy
+          # electron-builder wrote into dist, so regenerate it here from
+          # the installer bytes to guarantee it matches the shipped exe.
+          if [ "${{ matrix.platform }}" = "windows" ]; then
+            python3 - "$DIR" "${{ steps.tag.outputs.tag }}" <<'PYEOF'
+          import base64, datetime, glob, hashlib, os, sys
+          cand_dir, tag = sys.argv[1], sys.argv[2]
+          version = tag.removeprefix('windows-v')
+          exe = sorted(glob.glob(os.path.join(cand_dir, '*.exe')))[0]
+          # ASCII asset name keeps the generic update feed URL unambiguous;
+          # latest.yml must reference exactly this name.
+          name = f'zhangqiling-{version}-windows-x64.exe'
+          renamed = os.path.join(cand_dir, name)
+          if exe != renamed:
+              os.rename(exe, renamed)
+              if os.path.exists(exe + '.blockmap'):
+                  os.rename(exe + '.blockmap', renamed + '.blockmap')
+              exe = renamed
+          data = open(exe, 'rb').read()
+          sha512 = base64.b64encode(hashlib.sha512(data).digest()).decode()
+          release_date = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+          lines = [
+              f'version: {version}',
+              'files:',
+              f'  - url: {name}',
+              f'    sha512: {sha512}',
+              f'    size: {len(data)}',
+              f'path: {name}',
+              f'sha512: {sha512}',
+              f"releaseDate: '{release_date}'",
+              '',
+          ]
+          with open(os.path.join(cand_dir, 'latest.yml'), 'w', encoding='utf-8') as fh:
+              fh.write('\n'.join(lines))
+          print('latest.yml written for', name, version)
+          PYEOF
+            cat "$DIR/latest.yml"
+          fi
 
       - name: Upload candidate artifact
         if: steps.tag.outputs.tag != ''
