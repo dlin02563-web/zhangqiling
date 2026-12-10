@@ -51,7 +51,7 @@ jobs:
             tag_prefix: windows-v
             candidate_platform: windows-x64
           - platform: mac
-            os: macos-14
+            os: macos-26
             tag_prefix: mac-v
             candidate_platform: macos-arm64
     env:
@@ -91,6 +91,11 @@ jobs:
         uses: pnpm/action-setup@v4
         # No version input: pnpm/action-setup reads the pinned
         # packageManager field from package.json (pnpm@9.12.2).
+
+      - name: Install dependencies
+        if: steps.tag.outputs.tag != ''
+        shell: bash
+        run: pnpm install --frozen-lockfile
 
       - name: Setup Python 3.12 x64 (Windows sidecar build requirement)
         if: steps.tag.outputs.tag != '' && matrix.platform == 'windows'
