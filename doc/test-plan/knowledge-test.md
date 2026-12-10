@@ -1,4 +1,4 @@
-# NCurator-Desktop 知识库测试计划
+# Zhangqiling-Desktop 知识库测试计划
 
 ## 1. 总体目标
 

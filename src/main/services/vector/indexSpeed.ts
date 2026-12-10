@@ -15,7 +15,7 @@ const resolveLogicalCoreCount = (logicalCores?: number): number => {
 
 const EMBEDDING_INTRA_OP_THREADS_ENV = 'NCURATOR_EMBEDDING_INTRA_OP_THREADS'
 const EMBEDDING_ALLOW_SPINNING_ENV = 'NCURATOR_EMBEDDING_ALLOW_SPINNING'
-const EMBEDDING_RUNTIME_PROCESS_TITLE = 'ncurator-emb'
+const EMBEDDING_RUNTIME_PROCESS_TITLE = 'zhangqiling-emb'
 
 export const embeddingRuntimeProcessTitle = (intraOpNumThreads: number): string =>
   `${EMBEDDING_RUNTIME_PROCESS_TITLE}-${intraOpNumThreads}`

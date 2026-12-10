@@ -1,11 +1,11 @@
 {
-  "name": "ncurator",
+  "name": "zhangqiling",
   "version": "2.0.2",
   "description": "An AI assistant for office work, video editing, coding, and everyday computer tasks",
   "main": "./out/main/index.js",
-  "author": "NCurator",
+  "author": "zhangqiling",
   "license": "AGPL-3.0-only",
-  "homepage": "https://www.guanzhangai.cn",
+  "homepage": "https://github.com/dlin02563-web/zhangqiling",
   "scripts": {
     "format": "prettier --write .",
     "lint": "eslint --cache .",

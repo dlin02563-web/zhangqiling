@@ -35,7 +35,7 @@ describe('showcase collection', () => {
       await runShowcaseCase({
         caseId: CASE_ID,
         groups: ['pdf'],
-        description: '官网样例：@星河项目服务合同.pdf 追问尾款，截原文页和馆长回答对照。',
+        description: '官网样例：@星河项目服务合同.pdf 追问尾款，截原文页和张起灵回答对照。',
         fixtures: [],
         serviceMode: 'real',
         execution: 'live',

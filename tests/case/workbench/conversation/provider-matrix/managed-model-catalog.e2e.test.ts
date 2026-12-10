@@ -27,7 +27,7 @@ it('managed-model-catalog', async () => {
       domain: 'workbench',
       suite: 'conversation',
       groups: ['provider-matrix'],
-      description: '核对馆长目录的登录边界、动态折扣、启停和选择保留。',
+      description: '核对张起灵目录的登录边界、动态折扣、启停和选择保留。',
       fixtures: [],
       serviceMode: 'real',
       execution: 'exclusive',
@@ -44,7 +44,7 @@ it('managed-model-catalog', async () => {
           `${workbenchSelectors.modelSelectManagedOptionPrefix}-${model.id}`
         )
         const inspector = getWorkbenchLocator(page, workbenchSelectors.inspector)
-        await createPartnerThroughWorkbenchUi(page, '馆长目录回归')
+        await createPartnerThroughWorkbenchUi(page, '张起灵目录回归')
         await dismissWorkbenchLlmConfigMissingNotification(page)
         const initial = await picker.innerText()
         await picker.click()
@@ -68,7 +68,7 @@ it('managed-model-catalog', async () => {
           .toBeGreaterThan(0)
         await option.getByText(/7\.5\s*折/u).waitFor()
         await option.hover()
-        await inspector.getByText('馆长余额', { exact: true }).waitFor()
+        await inspector.getByText('张起灵余额', { exact: true }).waitFor()
         expect(await inspector.getByText(/折扣随.+官方定价动态调整/u).count()).toBe(0)
         await inspector.getByText(/7\.5\s*折/u).waitFor()
         expect(await inspector.getByText(/百万 Token|参考价|峰时|谷时/u).count()).toBe(0)
@@ -86,7 +86,7 @@ it('managed-model-catalog', async () => {
         await page.getByText('0 / 104,857 tokens', { exact: true }).waitFor()
 
         const admin = await service.manager()
-        await admin.goto('https://www.guanzhangai.cn/ops/models')
+        await admin.goto('https://desk.lindongai.cn/ops/models')
         await admin.getByRole('button', { name: '编辑 ' + modelName, exact: true }).click()
         await admin.getByLabel(/折扣系数/u).fill('0.8')
         await admin.getByRole('button', { name: '预览新售价', exact: true }).click()
@@ -97,7 +97,7 @@ it('managed-model-catalog', async () => {
         await admin.getByText('新售价已保存。', { exact: true }).waitFor()
         await admin.getByLabel('费用档位', { exact: true }).click()
         await admin.locator('.ant-select-dropdown:visible').getByText('低', { exact: true }).click()
-        const description = '馆长目录条目的公开简介。折扣随模型的官方定价动态调整。'
+        const description = '张起灵目录条目的公开简介。折扣随模型的官方定价动态调整。'
         const descriptionField = admin.getByLabel('模型说明', { exact: true })
         if (!(await descriptionField.isVisible())) {
           await admin.getByText('更多设置', { exact: true }).click()
@@ -116,7 +116,7 @@ it('managed-model-catalog', async () => {
         await inspector.getByText('较低', { exact: true }).waitFor()
         await runtime.captureScreenshot({
           name: 'managed-model-catalog-refreshed',
-          message: '重新打开列表后显示后台保存的馆长模型简介和价格档位'
+          message: '重新打开列表后显示后台保存的张起灵模型简介和价格档位'
         })
         await page.keyboard.press('Escape')
         await service.recharge(web)
@@ -132,7 +132,7 @@ it('managed-model-catalog', async () => {
 
         await openAccountMenu(page)
         await menuItem(page, labels.signOut).click()
-        await picker.getByText('请先登录馆长', { exact: true }).waitFor()
+        await picker.getByText('请先登录张起灵', { exact: true }).waitFor()
         await picker.click()
         await loginPrompt.waitFor()
         expect(await option.count()).toBe(0)
@@ -145,7 +145,7 @@ it('managed-model-catalog', async () => {
         expect(await readDesktopUserNo(page)).toBe(await service.userNumber(nextWeb))
         await runtime.captureScreenshot({
           name: 'managed-model-catalog-unavailable',
-          message: '停用的馆长条目不会在新账号的选择列表中出现'
+          message: '停用的张起灵条目不会在新账号的选择列表中出现'
         })
         return {
           chargeCount: (await service.evidence(email)).calls.length,

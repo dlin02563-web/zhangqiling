@@ -110,7 +110,12 @@ export const isFreeModelApiUrl = (value: string, domesticApiOrigin = officialApi
     const url = new URL(value)
     if (url.username || url.password) return false
     if (url.origin === domesticApiOrigin) {
-      return ['/api/v2/free', '/api/v2/free/chat/completions'].includes(url.pathname)
+      if (['/api/v2/free', '/api/v2/free/chat/completions'].includes(url.pathname)) return true
+      // Single-host deployments serve the legacy v1 namespace from the same origin.
+      return (
+        url.origin === officialUrl('domestic', '') &&
+        (url.pathname === '/api/v1/free' || url.pathname.startsWith('/api/v1/free/'))
+      )
     }
     const route = routeForOfficialUrl(value)
     if (!route) return false

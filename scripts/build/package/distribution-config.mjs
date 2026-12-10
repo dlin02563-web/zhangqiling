@@ -4,10 +4,6 @@ import { assertDistribution, distributionName } from '../../release/shared/distr
 export const createDistributionConfig = (base, { distribution, output, resourcesDirectory }) => {
   assertDistribution(distribution)
   const name = distributionName(distribution)
-  const origin =
-    distribution === 'international'
-      ? 'https://download.ncurator.com'
-      : 'https://download.guanzhangai.cn'
   return {
     ...base,
     productName: name,
@@ -27,6 +23,6 @@ export const createDistributionConfig = (base, { distribution, output, resources
       language: distribution === 'international' ? '1033' : '2052',
       installerLanguages: distribution === 'international' ? ['en_US'] : ['zh_CN']
     },
-    publish: { provider: 'generic', url: `${origin}/updates/latest` }
+    publish: { provider: 'github', owner: 'dlin02563-web', repo: 'zhangqiling' }
   }
 }

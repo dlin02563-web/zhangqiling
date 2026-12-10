@@ -38,7 +38,7 @@ describe('release live tag detection', () => {
       const tag = `${family}-v1.0.0`
       const folder = family === 'windows' ? 'windows' : 'macos'
       const installerName =
-        family === 'windows' ? '馆长-1.0.0-Windows-x64.exe' : '馆长-1.0.0-macos-arm64.dmg'
+        family === 'windows' ? '张起灵-1.0.0-Windows-x64.exe' : '张起灵-1.0.0-macos-arm64.dmg'
       const installer = {
         role: 'installer',
         name: installerName,

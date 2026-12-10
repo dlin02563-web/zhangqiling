@@ -1,4 +1,4 @@
-# NCurator-Desktop AI 测试计划
+# Zhangqiling-Desktop AI 测试计划
 
 ## 1. 总体目标
 
@@ -69,7 +69,7 @@
 
 结构化输出回归验证纯文本请求、代码块解析、JSON 修复和 Schema 校验的单一路径；相关证据在 `tests/case/unit/ai/structured-output-single-path.test.ts`。
 
-LLM 错误分类与退避按 [Human Harness](../ai-harness/human-harness.md#84-失败告警与重试) 验证结构化信号、不可重试边界及重试事件，Unit 证据分别由 `llm-error-classification.test.ts` 与 `structured-chat-activity.test.ts` 提供。馆长流式完成语义（有正文/tool-call 放行、空完成 `invalid_output`、已计费统一重试、`settlement_*` 不重放、纯文本请求出现 tool call 不重试）由 `desktop-account.test.ts` 的 managed 用例补证。系统休眠/唤醒对活跃模型调用的中断、计时器晚到判定与 `process_interrupted` 文案由 `system-suspend-interruption.test.ts` 覆盖。馆长瞬时传输失败用同一 requestId 和连接退避重试、202 已受理未结束时同 ID 查回、已 settled 后新 requestId 新调用，由 `desktop-account.test.ts` 的 managed 用例补证。
+LLM 错误分类与退避按 [Human Harness](../ai-harness/human-harness.md#84-失败告警与重试) 验证结构化信号、不可重试边界及重试事件，Unit 证据分别由 `llm-error-classification.test.ts` 与 `structured-chat-activity.test.ts` 提供。张起灵流式完成语义（有正文/tool-call 放行、空完成 `invalid_output`、已计费统一重试、`settlement_*` 不重放、纯文本请求出现 tool call 不重试）由 `desktop-account.test.ts` 的 managed 用例补证。系统休眠/唤醒对活跃模型调用的中断、计时器晚到判定与 `process_interrupted` 文案由 `system-suspend-interruption.test.ts` 覆盖。张起灵瞬时传输失败用同一 requestId 和连接退避重试、202 已受理未结束时同 ID 查回、已 settled 后新 requestId 新调用，由 `desktop-account.test.ts` 的 managed 用例补证。
 
 ## 4. 回归测试清单
 
@@ -1098,7 +1098,7 @@ Unit `docx-diff` 补重复内容匹配、跨 run 字符、Unicode 分段、大�
 
 ##### `human-context-compaction-natural-trigger-live`
 
-馆长目录容量传入预算前的取值由 `desktop-account.test.ts` 按公开条目 ID 验证，阈值及压缩判断由 `context-window-resolve.test.ts`、`context-budget-node.test.ts` 覆盖。本场景验证真实 graph 的压缩行为。
+张起灵目录容量传入预算前的取值由 `desktop-account.test.ts` 按公开条目 ID 验证，阈值及压缩判断由 `context-window-resolve.test.ts`、`context-budget-node.test.ts` 覆盖。本场景验证真实 graph 的压缩行为。
 
 - 测试类型：`backend / live`
 - What：live 模式下 `human` 会先用普通短问铺出一条完整历史轮，再在风险周报长任务中自然触发压缩；压完后发给主模型的数组为 `[System] + [Compact User] + 原文 tail`。同一次可走历史 + 半截。Run 2 未压出 checkpoint 则不发 Run 3。续做再压，且 Run 3 首轮 brain 必须明显复用 Run 2 末次前缀缓存。

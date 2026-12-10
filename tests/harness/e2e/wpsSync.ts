@@ -308,7 +308,7 @@ export const waitForWpsDispatch = async (options: {
     await sleep(150)
   }
   throw new Error(
-    `馆长未在 ${timeoutMs}ms 内向 WPS 通道 dispatch ${options.filePath}${
+    `张起灵未在 ${timeoutMs}ms 内向 WPS 通道 dispatch ${options.filePath}${
       lastError instanceof Error ? `: ${lastError.message}` : ''
     }`
   )

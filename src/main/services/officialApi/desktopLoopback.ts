@@ -41,8 +41,8 @@ export async function listenForDesktopCallback(
       ? success ? '登录成功' : '未能完成登录'
       : success ? 'Signed in' : 'Could not complete sign-in'
     const detail = locale === 'zh-CN'
-      ? success ? '可以返回馆长继续使用。' : '请返回馆长重新发起登录。'
-      : success ? 'You can return to NCurator.' : 'Return to NCurator and try signing in again.'
+      ? success ? '可以返回张起灵继续使用。' : '请返回张起灵重新发起登录。'
+      : success ? 'You can return to Zhangqiling.' : 'Return to Zhangqiling and try signing in again.'
     response.writeHead(success ? 200 : 409, { 'Content-Type': 'text/html; charset=utf-8' })
     response.end(`<!doctype html><html lang="${locale}"><meta charset="utf-8"><title>${title}</title><h1>${title}</h1><p>${detail}</p></html>`)
     if (success) onSuccess()

@@ -1218,7 +1218,7 @@ describe('WpsSyncService', () => {
     const port = service.getPort()
     const ribbon = await fetch(`http://127.0.0.1:${port}/addon/ribbon.xml`)
     expect(ribbon.ok).toBe(true)
-    expect(await ribbon.text()).toContain('label="馆长"')
+    expect(await ribbon.text()).toContain('label="张起灵"')
     const rootRibbon = await fetch(`http://127.0.0.1:${port}/ribbon.xml`)
     expect(rootRibbon.ok).toBe(true)
     const portFile = (await (await fetch(`http://127.0.0.1:${port}/addon/port.json`)).json()) as {

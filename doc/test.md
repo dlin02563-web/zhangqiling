@@ -1,4 +1,4 @@
-# NCurator-Desktop 测试架构
+# Zhangqiling-Desktop 测试架构
 
 ## 1. 测试体系总览
 
@@ -198,7 +198,7 @@ runner 不负责：
   - `pnpm test:terminal`：直接 `vitest` 运行终端相关 unit 文件。
 - E2E（源码 / 正式包）
   - `pnpm test:e2e:source`：构建当前源码并运行常规全量 E2E；独立执行范围见本节。
-  - `pnpm test:e2e:package --bundle <release-bundle.json>`：校验并安装已经构建的正式包，再对安装后的可执行程序运行所选正式 E2E。安装落在本机 `NCurator-E2E` 目录；Windows 可能覆盖本机已安装的正式包。测完删除 E2E 安装目录及指向它的入口。
+  - `pnpm test:e2e:package --bundle <release-bundle.json>`：校验并安装已经构建的正式包，再对安装后的可执行程序运行所选正式 E2E。安装落在本机 `Zhangqiling-E2E` 目录；Windows 可能覆盖本机已安装的正式包。测完删除 E2E 安装目录及指向它的入口。
 - Settings
   - `pnpm test:settings:e2e`
 - Workbench

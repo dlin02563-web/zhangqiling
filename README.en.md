@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="./assets/brand/ncurator-logo.svg" alt="NCurator" width="96" />
+  <img src="./assets/brand/ncurator-logo-1024.png" alt="Zhangqiling" width="96" />
 </p>
 
-<h1 align="center">NCurator</h1>
+<h1 align="center">Zhangqiling</h1>
 
-<p align="center">An AI assistant for <strong>📄 office work, 🎬 video editing</strong>, coding, and everyday computer tasks</p>
+<p align="center"><strong>An AI assistant for local office work and video creation and editing</strong></p>
 
 <p align="center">
   <a href="./README.md">简体中文</a> · <strong>English</strong>
@@ -17,16 +17,13 @@
 </p>
 
 <p align="center">
-  <a href="https://www.ncurator.com/en">Website & demos</a> ·
-  <a href="https://www.ncurator.com/en/manual">Manual</a> ·
-  <a href="https://github.com/Yoan98/Ncurator/releases">GitHub Releases</a> ·
-  <a href="https://x.com/Yoan_Huang">Author on X</a> ·
-  <a href="#get-involved">QQ group</a>
+  <a href="https://github.com/dlin02563-web/zhangqiling">GitHub repository</a> ·
+  <a href="https://github.com/dlin02563-web/zhangqiling/releases">Releases</a>
 </p>
 
 <p align="center">
-  <a href="https://www.ncurator.com/api/download/windows-x64"><strong>Download for Windows</strong></a> ·
-  <a href="https://www.ncurator.com/api/download/mac-arm64"><strong>Download for macOS (Apple silicon)</strong></a>
+  <a href="https://github.com/dlin02563-web/zhangqiling/releases"><strong>Download for Windows</strong></a> ·
+  <a href="https://github.com/dlin02563-web/zhangqiling/releases"><strong>Download for macOS (Apple silicon)</strong></a>
 </p>
 
 ## Architecture Design
@@ -35,7 +32,7 @@
   <img src="./assets/readme/architecture.en.png" alt="A task goes to a language model, which chooses file, web, and terminal tools, then delivers the result for human review" width="1100" />
 </p>
 
-Both distributions include Simplified Chinese and English interfaces. Choose a language and official service region in General settings. The domestic installer is named 馆长 and updates from COS; the international installer is named NCurator and updates from R2. Changing the service region does not change the update channel.
+Both distributions include Simplified Chinese and English interfaces. Choose a language and official service region in General settings. The domestic installer is named 张起灵 and updates from COS; the international installer is named Zhangqiling and updates from R2. Changing the service region does not change the update channel.
 
 ## Capabilities
 
@@ -51,9 +48,9 @@ Both distributions include Simplified Chinese and English interfaces. Choose a l
 | 🔗 WPS integration      | Click an AI change to open the document at that location in WPS; auto-refresh after AI edits or reverts |
 | ⏰ Scheduled tasks      | Run tasks on a schedule using a partner's material and model configuration                              |
 
-WPS integration requires its add-in to be enabled. To jump to a change, set WPS as the default app for that file type. See the [setup guide](https://www.ncurator.com/en/manual#wps-integration).
+WPS integration requires its add-in to be enabled. To jump to a change, set WPS as the default app for that file type. See the [setup guide](https://github.com/dlin02563-web/zhangqiling).
 
-See the [website](https://www.ncurator.com/en) for demos and real task examples.
+See the [website](https://github.com/dlin02563-web/zhangqiling/en) for demos and real task examples.
 
 ## Get started
 
@@ -77,23 +74,18 @@ Current progress and planned work. Join the discussion and help shape what comes
 
 ## Get involved
 
-### Contact
-
-- QQ group: **891209383** (Chinese)
-- X: [@Yoan_Huang](https://x.com/Yoan_Huang)
-
 ### Feedback and contributions
 
-- Bugs, feature requests, and questions: [Issues](https://github.com/Yoan98/Ncurator/issues)
+- Bugs, feature requests, and questions: [Issues](https://github.com/dlin02563-web/zhangqiling/issues)
 - Code, tests, and documentation: [Contribution guide](./CONTRIBUTING.en.md)
+
+### About this repository
+
+This project is a modified release of [NCurator](https://github.com/Yoan98/Ncurator), with the built-in services replaced by self-hosted ones. In accordance with the AGPL-3.0 license, the modified source code is published in this repository.
 
 ### Development environment
 
 Recommended: Node.js 22, pnpm 9.12.2, and Python 3.12.
-
-## Browser extension
-
-A separately maintained bookmark viewer and URL copying tool: [Source repository](https://github.com/Yoan98/Ncurator-Extension) · [Chrome](https://chromewebstore.google.com/detail/ncurator-knowledge-base-a/jdlfflbeekclkgcckcfombmfojmcdeio?hl=zh-CN) · [Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/hkdfdbpkmkpooopbkdghecbaipeoijpj).
 
 ## License
 
@@ -103,10 +95,10 @@ Licensed under [AGPL-3.0-only](./LICENSE). Commercial use is permitted subject t
 
 ### Mac installation issues
 
-If macOS reports that the app is damaged or cannot be opened, see the [Mac installation troubleshooting guide](https://www.ncurator.com/en/manual#mac-download).
+If macOS reports that the app is damaged or cannot be opened, right-click the app and choose "Open", or allow it under System Settings → Privacy & Security.
 
 ## Contributors
 
-Thank you to everyone who contributes code, documentation, testing, and feedback to NCurator! The image below shows the repository's code contributors. Click it to see the full list.
+Thank you to everyone who contributes code, documentation, testing, and feedback to Zhangqiling! The image below shows the repository's code contributors. Click it to see the full list.
 
-[![Contributors](https://contrib.rocks/image?repo=yoan98/ncurator)](https://github.com/Yoan98/Ncurator/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=dlin02563-web/zhangqiling)](https://github.com/dlin02563-web/zhangqiling/graphs/contributors)

@@ -1191,7 +1191,7 @@ const drawingRun = (
   extent.setAttribute('cy', height)
   const docProperties = namespacedElement(doc, WORDPROCESSING_DRAWING_NS, 'wp', 'docPr')
   docProperties.setAttribute('id', String(drawingId))
-  docProperties.setAttribute('name', `NCurator image ${drawingId}`)
+  docProperties.setAttribute('name', `Zhangqiling image ${drawingId}`)
   docProperties.setAttribute('descr', altText)
   const graphic = namespacedElement(doc, DRAWING_NS, 'a', 'graphic')
   const graphicData = namespacedElement(doc, DRAWING_NS, 'a', 'graphicData')
@@ -1200,7 +1200,7 @@ const drawingRun = (
   const nonVisual = namespacedElement(doc, PICTURE_NS, 'pic', 'nvPicPr')
   const pictureProperties = namespacedElement(doc, PICTURE_NS, 'pic', 'cNvPr')
   pictureProperties.setAttribute('id', String(drawingId))
-  pictureProperties.setAttribute('name', `NCurator image ${drawingId}`)
+  pictureProperties.setAttribute('name', `Zhangqiling image ${drawingId}`)
   pictureProperties.setAttribute('descr', altText)
   nonVisual.appendChild(pictureProperties)
   nonVisual.appendChild(namespacedElement(doc, PICTURE_NS, 'pic', 'cNvPicPr'))
@@ -1732,7 +1732,7 @@ const applyCommentDomainOp = async (
     parent.insertBefore(end, anchors.last.nextSibling)
     appendCommentReference(parent, end.nextSibling, commentId)
     comments.documentElement.appendChild(
-      createCommentElement(comments, commentId, op.comment, op.author || 'NCurator', randomHexId())
+      createCommentElement(comments, commentId, op.comment, op.author || 'Zhangqiling', randomHexId())
     )
     affectedOwners = [ownerNodeId(index, op.nodeId)]
   } else {
@@ -1820,7 +1820,7 @@ const applyCommentDomainOp = async (
           comments,
           replyId,
           op.comment,
-          op.author || 'NCurator',
+          op.author || 'Zhangqiling',
           replyParagraphId
         )
       )

@@ -141,8 +141,8 @@ describe('ai tool docx apply and diff backend', () => {
           await harness.invoke('docx_format', {
             sourcePath: stylePath,
             type: 'create_named_style',
-            styleId: 'NCuratorAuditStyle',
-            name: 'NCurator Audit Style',
+            styleId: 'ZhangqilingAuditStyle',
+            name: 'Zhangqiling Audit Style',
             run: { bold: true }
           })
           await harness.invoke('docx_format', {

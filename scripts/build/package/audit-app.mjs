@@ -160,14 +160,12 @@ for (const archivePath of archives) {
     const update = parseYaml(
       fs.readFileSync(path.join(resourcesDirectory, 'app-update.yml'), 'utf8')
     )
-    const origin =
-      distribution === 'international'
-        ? 'https://download.ncurator.com'
-        : 'https://download.guanzhangai.cn'
     if (
       marker.distribution !== distribution ||
-      update.url !== `${origin}/updates/latest` ||
-      update.updaterCacheDirName !== 'ncurator-updater'
+      update.provider !== 'github' ||
+      update.owner !== 'dlin02563-web' ||
+      update.repo !== 'zhangqiling' ||
+      update.updaterCacheDirName !== 'zhangqiling-updater'
     )
       throw new Error('Packaged distribution or fixed update configuration is incorrect')
     const name = distributionName(distribution)

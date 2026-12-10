@@ -102,7 +102,7 @@ export class WpsOpenDocumentRegistry {
     })
   }
 
-  // 实例断开后它的文档就不存在了，留着会让馆长把 close / open 投给幽灵客户端。
+  // 实例断开后它的文档就不存在了，留着会让张起灵把 close / open 投给幽灵客户端。
   public dropClient(clientId: string): void {
     this.byClient.delete(clientId)
   }
@@ -685,7 +685,7 @@ export class WpsSyncService {
       }
     }
     for (const pending of this.navigationResults.values())
-      pending.finish({ status: 'failed', reason: '馆长已停止 WPS 通信' })
+      pending.finish({ status: 'failed', reason: '张起灵已停止 WPS 通信' })
     this.clients.clear()
     this.registry.clear()
     this.lastDispatches.length = 0

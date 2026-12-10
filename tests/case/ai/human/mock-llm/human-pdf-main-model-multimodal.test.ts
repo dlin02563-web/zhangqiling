@@ -50,7 +50,7 @@ describe('ai human mock-llm backend', () => {
           description: '',
           capabilities: ['text'],
           iconUrl: 'https://example.test/icon.png',
-          baseUrl: 'https://www.guanzhangai.cn/api/v1/free',
+          baseUrl: 'https://desk.lindongai.cn/api/v2/free',
           apiKey: `test.${Buffer.from(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 5400 })).toString('base64url')}.signature`
         }
         await fs.mkdir(userDataPath, { recursive: true })

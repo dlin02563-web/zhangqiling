@@ -57,7 +57,7 @@ describe('shared llm presets catalog', () => {
             {
               id: 'deepseek-flash',
               label: 'DeepSeek V4.1 Flash',
-              iconUrl: 'https://www.guanzhangai.cn/llm/deepseek.png',
+              iconUrl: 'https://desk.lindongai.cn/llm/deepseek.png',
               priceTier: 'low',
               description: '',
               capabilities: ['text', 'vision']
@@ -77,7 +77,7 @@ describe('shared llm presets catalog', () => {
           {
             id: 'deepseek-flash',
             label: 'DeepSeek V4.1 Flash',
-            iconUrl: 'https://www.guanzhangai.cn/llm/deepseek.png',
+            iconUrl: 'https://desk.lindongai.cn/llm/deepseek.png',
             priceTier: 'low',
             description: 'native multimodal',
             capabilities: ['text', 'vision']
@@ -88,7 +88,7 @@ describe('shared llm presets catalog', () => {
     expect(merged).toHaveLength(1)
     expect(merged[0].label).toBe('DeepSeek')
     expect(merged[0].models[0].id).toBe('deepseek-flash')
-    expect(merged[0].models[0].iconUrl).toBe('https://www.guanzhangai.cn/llm/deepseek.png')
+    expect(merged[0].models[0].iconUrl).toBe('https://desk.lindongai.cn/llm/deepseek.png')
     expect(merged[0].models[0].contextWindowTokens).toBeUndefined()
   })
 
@@ -100,7 +100,7 @@ describe('shared llm presets catalog', () => {
           {
             id: 'deepseek-flash',
             label: 'DeepSeek V4.1 Flash',
-            iconUrl: 'https://www.guanzhangai.cn/llm/deepseek.png',
+            iconUrl: 'https://desk.lindongai.cn/llm/deepseek.png',
             priceTier: 'low',
             description: 'native multimodal',
             capabilities: ['text', 'vision'],

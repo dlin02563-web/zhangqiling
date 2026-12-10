@@ -42,7 +42,7 @@ it('managed-request-admission-and-recovery', async () => {
         let web = await service.browserPage()
         await service.authorize(runtime, web, email)
         web = await service.continueInBrowser(web)
-        await createPartnerThroughWorkbenchUi(page, '馆长请求恢复回归')
+        await createPartnerThroughWorkbenchUi(page, '张起灵请求恢复回归')
         await dismissWorkbenchLlmConfigMissingNotification(page)
         await getWorkbenchLocator(page, workbenchSelectors.modelSelect).getByRole('button').click()
         await page

@@ -50,7 +50,7 @@ describe('ai unit llm error classification', () => {
 
   it('uses a slower backoff for transient managed transport failures', () => {
     const transport = new LlmProviderError({
-      message: '与馆长服务的连接意外中断，回答未完整接收。',
+      message: '与张起灵服务的连接意外中断，回答未完整接收。',
       providerCode: 'incomplete',
       retryable: true,
       diagnostics: { transport: true }

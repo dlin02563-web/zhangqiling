@@ -32,7 +32,7 @@ describe('showcase collection', () => {
         caseId: CASE_ID,
         groups: ['web-search'],
         description:
-          '官网样例：不指定网站，按网页搜索查国内差旅住宿和交通税前扣除口径，截馆长带来源的回答。',
+          '官网样例：不指定网站，按网页搜索查国内差旅住宿和交通税前扣除口径，截张起灵带来源的回答。',
         fixtures: [],
         serviceMode: 'real',
         execution: 'live',

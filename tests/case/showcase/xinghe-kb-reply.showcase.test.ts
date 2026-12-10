@@ -28,7 +28,7 @@ describe('showcase collection', () => {
         caseId: CASE_ID,
         groups: ['knowledge'],
         description:
-          '官网样例：不点名文件，按本地知识库对星河交付承诺和验收口径，截资料页和馆长回复。',
+          '官网样例：不点名文件，按本地知识库对星河交付承诺和验收口径，截资料页和张起灵回复。',
         fixtures: [],
         serviceMode: 'real',
         execution: 'live',

@@ -15,7 +15,7 @@ import {
 } from './notes.mjs'
 import { fetchWithRetry } from './shared/http.mjs'
 
-export const GITHUB_RELEASE_REPOSITORY = 'Yoan98/Ncurator'
+export const GITHUB_RELEASE_REPOSITORY = 'dlin02563-web/zhangqiling'
 const REPOSITORY_PATH = `repos/${GITHUB_RELEASE_REPOSITORY}`
 const REPOSITORY_URL = `https://github.com/${GITHUB_RELEASE_REPOSITORY}`
 const execFileAsync = promisify(execFile)
@@ -156,10 +156,10 @@ export const createGitHubReleasePublisher = ({
       const { family, version } = parseReleaseTag(bundle.tag)
       const windows = family === 'windows'
       const platform = windows ? 'Windows x64' : 'macOS arm64'
-      const title = `NCurator ${version} · ${platform} · 国内包`
+      const title = `张起灵 ${version} · ${platform} · 国内包`
       const githubInstaller = {
         ...installer,
-        name: `NCurator-${version}-${windows ? 'Windows-x64-CN.exe' : 'macOS-arm64-CN.dmg'}`
+        name: `Zhangqiling-${version}-${windows ? 'Windows-x64-CN.exe' : 'macOS-arm64-CN.dmg'}`
       }
       const staging = path.join(candidate.directory, 'github')
       await mkdir(staging, { recursive: true })

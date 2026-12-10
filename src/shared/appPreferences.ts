@@ -90,16 +90,16 @@ export const resolveAppLocale = (
 }
 
 export const OFFICIAL_ORIGINS: Record<ServiceRoute, string> = {
-  domestic: 'https://www.guanzhangai.cn',
-  international: 'https://www.ncurator.com'
+  domestic: 'https://desk.lindongai.cn',
+  international: 'https://github.com'
 }
 export const OFFICIAL_API_ORIGINS: Record<ServiceRoute, string> = {
-  domestic: 'https://api.guanzhangai.cn',
-  international: OFFICIAL_ORIGINS.international
+  domestic: 'https://desk.lindongai.cn',
+  international: 'https://github.com'
 }
 export const DOWNLOAD_ORIGINS: Record<AppDistribution, string> = {
-  domestic: 'https://download.guanzhangai.cn',
-  international: 'https://download.ncurator.com'
+  domestic: 'https://github.com/dlin02563-web/zhangqiling/releases',
+  international: 'https://github.com/dlin02563-web/zhangqiling/releases'
 }
 export const IMAGE_SITE_ORIGINS: Record<AppDistribution, string> = {
   domestic: 'https://imga.lindongai.cn',

@@ -103,8 +103,8 @@ describe('application language and service preferences', () => {
       locale: 'en',
       serviceRoute: 'domestic'
     } as const
-    expect(manualUrl(runtime)).toBe('https://www.ncurator.com/en/manual')
-    expect(downloadPageUrl(runtime)).toBe('https://www.ncurator.com/en')
+    expect(manualUrl(runtime)).toBe('https://github.com/en/manual')
+    expect(downloadPageUrl(runtime)).toBe('https://github.com/en')
   })
 
   it('accepts exactly the known chat background values', () => {

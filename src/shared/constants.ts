@@ -1,8 +1,8 @@
 export const APP_ID = 'com.yoan.ncurator'
 /** 界面品牌随有效语言选择；系统安装名称由发行包固定。 */
-export const PRODUCT_NAME_ZH = '馆长'
-export const PRODUCT_NAME_EN = 'NCurator'
-const OFFICIAL_WEBSITE_URL = 'https://www.guanzhangai.cn'
+export const PRODUCT_NAME_ZH = '张起灵'
+export const PRODUCT_NAME_EN = 'Zhangqiling'
+const OFFICIAL_WEBSITE_URL = 'https://github.com/dlin02563-web/zhangqiling'
 const USER_MANUAL_URL = `${OFFICIAL_WEBSITE_URL}/zh/manual`
 export const WPS_INTEGRATION_MANUAL_URL = `${USER_MANUAL_URL}#wps-integration`
 export const OFFICIAL_DOWNLOAD_PAGE_URL = `${OFFICIAL_WEBSITE_URL}/zh`

@@ -1,6 +1,6 @@
-appId: com.yoan.ncurator
-productName: 馆长
-artifactName: Ncurator-${os}-${arch}.${ext}
+appId: com.zhangqiling.app
+productName: 张起灵
+artifactName: zhangqiling-${os}-${arch}.${ext}
 compression: maximum
 directories:
   app: release-stage/app
@@ -44,13 +44,13 @@ asarUnpack:
   - '**/node_modules/@node-rs/jieba-*/**/*'
 win:
   icon: build/icon.ico
-  executableName: 馆长
+  executableName: 张起灵
   target:
     - target: nsis
       arch:
         - x64
 nsis:
-  artifactName: 馆长-${version}-Windows-${arch}.${ext}
+  artifactName: 张起灵-${version}-Windows-${arch}.${ext}
   include: build/nsis-updated-silent.nsh
   oneClick: false
   allowToChangeInstallationDirectory: true
@@ -60,7 +60,7 @@ nsis:
   createDesktopShortcut: always
 mac:
   icon: build/icon.icns
-  artifactName: Ncurator-mac-${arch}.${ext}
+  artifactName: zhangqiling-mac-${arch}.${ext}
   # @electron/osx-sign 会把部分二进制格式的数据文件误判成可执行文件。
   # 这些资源由外层 bundle 签名保护；Mach-O、.node、.dylib 和 .so 不在忽略范围内。
   signIgnore:
@@ -80,8 +80,9 @@ mac:
     - NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
   notarize: false
 dmg:
-  artifactName: Ncurator-mac-${arch}.${ext}
+  artifactName: zhangqiling-mac-${arch}.${ext}
 npmRebuild: false
 publish:
-  provider: generic
-  url: https://download.guanzhangai.cn/updates/latest
+  provider: github
+  owner: dlin02563-web
+  repo: zhangqiling

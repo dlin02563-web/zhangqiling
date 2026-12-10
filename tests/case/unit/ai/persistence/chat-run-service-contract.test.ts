@@ -632,7 +632,7 @@ describe('unit ai persistence backend', () => {
       await executionStarted.promise
       const queued = await setup.service.submit({
         partnerId: run.partnerId, mainModel: { configId: 'managed:1', modelName: '测试模型' },
-        contentNodes: [{ kind: 'text', text: '不执行这条馆长消息' }]
+        contentNodes: [{ kind: 'text', text: '不执行这条张起灵消息' }]
       })
       expect(queued.queued).toBe(true)
       yielded.resolve()
@@ -750,7 +750,7 @@ describe('unit ai persistence backend', () => {
       partialAnswer: '',
       artifacts: [],
       pendingMessages: [queuedMessage, { ...queuedMessage, id: 'queued-managed-message',
-        input: '重启后只显示的馆长消息', createdAt: createdAt + 2,
+        input: '重启后只显示的张起灵消息', createdAt: createdAt + 2,
         mainModel: { configId: 'managed:1', modelName: '测试模型' } }],
       createdAt,
       updatedAt: createdAt
@@ -767,7 +767,7 @@ describe('unit ai persistence backend', () => {
     expect(messages.filter((item) => item.role === 'user').map((item) => item.content)).toEqual([
       '原始请求',
       queuedMessage.input,
-      '重启后只显示的馆长消息'
+      '重启后只显示的张起灵消息'
     ])
     expect((await setup.storage.chatMessageLog.listForModel('partner-1'))
       .filter(record => record.entry.kind === 'user').map(record => record.entry.input)).toEqual([queuedMessage.input])
