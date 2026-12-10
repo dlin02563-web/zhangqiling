@@ -51,11 +51,10 @@ jobs:
             tag_prefix: windows-v
             candidate_platform: windows-x64
           - platform: mac
-            # macos-26 runners repeatedly cancelled while queued (capacity)
-            # and the macos-14 arm64 image is no longer supported; macos-15
-            # is arm64 and the signing/packaging scripts only use standard
-            # security/electron-builder tooling.
-            os: macos-15
+            # macOS arm64 runners keep cancelling while queued (capacity)
+            # on both macos-15 and macos-26; the macos-14 arm64 image is
+            # no longer supported. Retry on macos-26.
+            os: macos-26
             tag_prefix: mac-v
             candidate_platform: macos-arm64
     env:
