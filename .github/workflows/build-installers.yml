@@ -97,6 +97,16 @@ jobs:
         shell: bash
         run: pnpm install --frozen-lockfile
 
+      - name: Write production env
+        if: steps.tag.outputs.tag != ''
+        shell: bash
+        env:
+          APP_SECRET: ${{ secrets.NCURATOR_APP_SECRET_DOMESTIC }}
+        run: |
+          test -n "$APP_SECRET"
+          printf 'NCURATOR_APP_SECRET_DOMESTIC=%s\n' "$APP_SECRET" > .env.production
+          printf 'NCURATOR_ENABLE_DESKTOP_ACCOUNT=1\n' >> .env.production
+
       - name: Setup Python 3.12 x64 (Windows sidecar build requirement)
         if: steps.tag.outputs.tag != '' && matrix.platform == 'windows'
         uses: actions/setup-python@v5
@@ -106,6 +116,7 @@ jobs:
 
       - name: Setup macOS signing
         if: steps.tag.outputs.tag != '' && matrix.platform == 'mac'
+        timeout-minutes: 10
         shell: bash
         env:
           CSC_LINK_B64: ${{ secrets.CSC_LINK_B64 }}
@@ -113,11 +124,32 @@ jobs:
         run: |
           test -n "$CSC_LINK_B64" && test -n "$CSC_KEY_PASSWORD"
           echo "$CSC_LINK_B64" | base64 --decode > "$RUNNER_TEMP/signing.p12"
-          echo "CSC_LINK=$RUNNER_TEMP/signing.p12" >> "$GITHUB_ENV"
-          pnpm release:signing:setup
-        # CSC_KEY_PASSWORD reaches the setup script (and later the build)
-        # through the step/job environment; loadReleaseEnvironment only fills
-        # missing values from .env, so no secret file is written to disk.
+          # Import into a dedicated temporary keychain: importing into the
+          # login keychain blocks forever on an interactive authorization
+          # prompt on the headless runner. The keychain is created unlocked
+          # with a random password and codesign is pre-authorized, so no
+          # step can wait on a GUI prompt.
+          KC="$RUNNER_TEMP/build.keychain-db"
+          KCPW="$(openssl rand -hex 12)"
+          security create-keychain -p "$KCPW" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$KCPW" "$KC"
+          security list-keychains -d user -s "$KC" "$HOME/Library/Keychains/login.keychain-db"
+          security default-keychain -s "$KC"
+          MAC_SIGNING_KEYCHAIN="$KC" MAC_SIGNING_KEYCHAIN_PASSWORD="$KCPW" CSC_LINK="$RUNNER_TEMP/signing.p12" pnpm release:signing:setup
+          # Hand electron-builder the prepared keychain instead of the .p12:
+          # when CSC_LINK is set, electron-builder creates its own temporary
+          # keychain and then fails to unlock it with the .p12 password.
+          # With CSC_LINK unset and CSC_KEYCHAIN set, it signs from the
+          # keychain prepared above instead.
+          echo "CSC_KEYCHAIN=$KC" >> "$GITHUB_ENV"
+          # The keychain can re-lock before packaging reaches
+          # electron-builder, so hand the random keychain password to the
+          # build step as well (masked first: GITHUB_ENV values are echoed
+          # in later steps' env).
+          echo "::add-mask::$KCPW"
+          echo "MAC_SIGNING_KEYCHAIN_PASSWORD=$KCPW" >> "$GITHUB_ENV"
+          security find-identity -v -p codesigning "$KC" || true
 
       - name: Build candidate (Windows)
         if: steps.tag.outputs.tag != '' && matrix.platform == 'windows'

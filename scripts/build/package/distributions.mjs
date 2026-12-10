@@ -41,6 +41,37 @@ const distributionKeys = Object.fromEntries(
 )
 if (distributionKeys.international && distributionKeys.domestic === distributionKeys.international)
   throw new Error('Distribution application keys must differ')
+if (platform === 'mac') {
+  // The CI signing keychain is prepared in a much earlier workflow step;
+  // by the time packaging reaches electron-builder (ten minutes later) it
+  // can already be locked again, and codesign then reports "no identity
+  // found" even though find-identity still lists the certificate. Unlock
+  // it here, seconds before signing, and re-authorize codesign for the key.
+  // Local runs do not set these variables and keep using the login keychain.
+  const signingKeychain = String(
+    process.env.CSC_KEYCHAIN || process.env.MAC_SIGNING_KEYCHAIN || ''
+  ).trim()
+  const signingKeychainPassword = String(
+    process.env.MAC_SIGNING_KEYCHAIN_PASSWORD || ''
+  ).trim()
+  if (signingKeychain && signingKeychainPassword) {
+    run('/usr/bin/security', [
+      'unlock-keychain',
+      '-p',
+      signingKeychainPassword,
+      signingKeychain
+    ])
+    run('/usr/bin/security', [
+      'set-key-partition-list',
+      '-S',
+      'apple-tool:,apple:,codesign:',
+      '-s',
+      '-k',
+      signingKeychainPassword,
+      signingKeychain
+    ])
+  }
+}
 for (const distribution of ACTIVE_RELEASE_DISTRIBUTIONS) {
   const marker = { distribution, appKey: distributionKeys[distribution] }
   const configurationDirectory = path.join(root, 'release-stage', 'distribution', distribution)
