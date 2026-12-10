@@ -51,7 +51,10 @@ jobs:
             tag_prefix: windows-v
             candidate_platform: windows-x64
           - platform: mac
-            os: macos-26
+            # macos-26 runners repeatedly cancelled while queued (capacity);
+            # macos-14 is arm64 and the signing/packaging scripts only use
+            # standard security/electron-builder tooling.
+            os: macos-14
             tag_prefix: mac-v
             candidate_platform: macos-arm64
     env:
@@ -222,6 +225,42 @@ jobs:
           print('latest.yml written for', name, version)
           PYEOF
             cat "$DIR/latest.yml"
+          fi
+          # Same for macOS: electron-updater reads latest-mac.yml from the
+          # generic feed; regenerate it from the shipped dmg/zip bytes.
+          if [ "${{ matrix.platform }}" = "mac" ]; then
+            python3 - "$DIR" "${{ steps.tag.outputs.tag }}" <<'PYEOF'
+          import base64, datetime, glob, hashlib, os, sys
+          cand_dir, tag = sys.argv[1], sys.argv[2]
+          version = tag.removeprefix('mac-v')
+          entries = []
+          for ext in ('zip', 'dmg'):
+              found = sorted(glob.glob(os.path.join(cand_dir, f'*.{ext}')))
+              if not found:
+                  continue
+              src = found[0]
+              name = f'zhangqiling-{version}-mac-arm64.{ext}'
+              renamed = os.path.join(cand_dir, name)
+              if src != renamed:
+                  os.rename(src, renamed)
+                  if os.path.exists(src + '.blockmap'):
+                      os.rename(src + '.blockmap', renamed + '.blockmap')
+              data = open(renamed, 'rb').read()
+              sha512 = base64.b64encode(hashlib.sha512(data).digest()).decode()
+              entries.append((name, sha512, len(data)))
+          if not entries:
+              sys.exit('no mac dmg/zip found in candidate dir')
+          release_date = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+          lines = [f'version: {version}', 'files:']
+          for name, sha512, size in entries:
+              lines += [f'  - url: {name}', f'    sha512: {sha512}', f'    size: {size}']
+          lines += [f'path: {entries[0][0]}', f'sha512: {entries[0][1]}',
+                    f"releaseDate: '{release_date}'", '']
+          with open(os.path.join(cand_dir, 'latest-mac.yml'), 'w', encoding='utf-8') as fh:
+              fh.write('\n'.join(lines))
+          print('latest-mac.yml written for', version)
+          PYEOF
+            cat "$DIR/latest-mac.yml"
           fi
 
       - name: Upload candidate artifact
