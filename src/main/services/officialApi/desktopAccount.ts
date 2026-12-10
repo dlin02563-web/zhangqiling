@@ -60,6 +60,27 @@ function validCredentials(value: unknown): value is Credentials {
     refreshToken.length <= 4096 && jwt.test(refreshToken)
 }
 
+// Account labels (display name / username) are cosmetic: accept only bounded,
+// control-character-free strings and silently drop anything else instead of
+// failing the surrounding auth flow.
+function parseAccountLabel(value: unknown): string | undefined {
+  if (typeof value !== 'string' || value.length < 1 || value.length > 64) return undefined
+  for (let index = 0; index < value.length; index++) {
+    const code = value.charCodeAt(index)
+    if (code < 0x20 || code === 0x7f) return undefined
+  }
+  return value
+}
+
+function accountLabels(value: Record<string, unknown>) {
+  const displayName = parseAccountLabel(value.displayName)
+  const username = parseAccountLabel(value.username)
+  return {
+    ...(displayName !== undefined && { displayName }),
+    ...(username !== undefined && { username })
+  }
+}
+
 function validSessionResponse(value: Record<string, unknown>) {
   const { accessToken, expiresIn } = value
   if (!validCredentials(value) || typeof accessToken !== 'string' ||
@@ -67,7 +88,8 @@ function validSessionResponse(value: Record<string, unknown>) {
     throw new DesktopAccountError('unavailable')
   return {
     stored: { userNo: value.userNo, refreshToken: value.refreshToken },
-    access: { token: accessToken, expiresAt: Date.now() + 3600000 }
+    access: { token: accessToken, expiresAt: Date.now() + 3600000 },
+    ...accountLabels(value)
   }
 }
 
@@ -161,7 +183,8 @@ export class DesktopAccount {
       this.publish({
         ...this.snapshot,
         maskedPhone: typeof maskedPhone === 'string' && /^1[3-9]\d\*{4}\d{4}$/.test(maskedPhone) ? maskedPhone : null,
-        maskedEmail: typeof maskedEmail === 'string' && /^[^\s@]\*{3}@[^\s@]+$/.test(maskedEmail) ? maskedEmail : null
+        maskedEmail: typeof maskedEmail === 'string' && /^[^\s@]\*{3}@[^\s@]+$/.test(maskedEmail) ? maskedEmail : null,
+        ...accountLabels(response)
       })
     } catch (error) {
       if (generation === this.generation && error instanceof DesktopAccountError && error.code === 'invalid_grant') {
@@ -372,7 +395,11 @@ export class DesktopAccount {
     const generation = this.advanceGeneration()
     this.refresh = undefined
     this.access = session.access
-    this.publish({ status: 'signed_in', userNo: session.stored.userNo })
+    this.publish({
+      status: 'signed_in', userNo: session.stored.userNo,
+      ...(session.displayName !== undefined && { displayName: session.displayName }),
+      ...(session.username !== undefined && { username: session.username })
+    })
     void this.reportReceipt(pending, session.access.token, 'saved', generation)
     return session.stored.userNo
   }
@@ -427,8 +454,12 @@ export class DesktopAccount {
       if (session.stored.userNo !== stored.userNo) throw new DesktopAccountError('unavailable')
       this.deps.store.save(session.stored)
       this.access = session.access
+      const labels = {
+        ...(session.displayName !== undefined && { displayName: session.displayName }),
+        ...(session.username !== undefined && { username: session.username })
+      }
       this.publish(this.snapshot.status === 'signed_in' && this.snapshot.userNo === session.stored.userNo
-        ? this.snapshot : { status: 'signed_in', userNo: session.stored.userNo })
+        ? { ...this.snapshot, ...labels } : { status: 'signed_in', userNo: session.stored.userNo, ...labels })
       return session.access.token
     } catch (error) {
       if (generation !== this.generation) throw new DesktopAccountError('cancelled')

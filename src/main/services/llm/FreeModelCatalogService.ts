@@ -28,7 +28,7 @@ import { ensureFreeModelToken, readJwtExpiryMs } from '../officialApi/freeModelT
 
 const CACHE_FILE_NAME = 'free-models-catalog.json'
 const FETCH_TIMEOUT_MS = 15_000
-const DOMESTIC_CATALOG_CACHE_VERSION = 4
+const DOMESTIC_CATALOG_CACHE_VERSION = 5
 
 type CachePayload = {
   schemaVersion: number
@@ -97,6 +97,7 @@ const parseEntry = (value: unknown, current = false): FreeModelCatalogEntry | nu
     label,
     description,
     capabilities,
+    ...(row.visionRelay === true ? { visionRelay: true } : {}),
     contextWindowTokens: parseCatalogContextWindowTokens(row.contextWindowTokens),
     iconUrl,
     baseUrl,
@@ -155,6 +156,7 @@ const parseDomesticResponse = (
         label: row.label,
         description: row.description,
         capabilities: row.capabilities,
+        visionRelay: row.visionRelay,
         contextWindowTokens: row.contextWindowTokens,
         iconUrl: row.iconUrl,
         baseUrl,

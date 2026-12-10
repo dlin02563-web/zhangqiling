@@ -23,7 +23,11 @@ import type {
   VideoPreviewOpenRequest,
   VideoPreviewConvertRequest
 } from '../shared/preview'
-import type { AppResolvedTheme } from '../shared/appPreferences'
+import type {
+  AppResolvedTheme,
+  ChatBackgroundImageState,
+  ChatBackgroundPickResult
+} from '../shared/appPreferences'
 import type {
   GetFileReviewResponse,
   OpenFileReviewLocationRequest,
@@ -371,6 +375,9 @@ export type DesktopApi = {
     error?: string
     errorCode?: AppSettingsErrorCode
   }>
+  chatBackgroundPick: () => Promise<ChatBackgroundPickResult>
+  chatBackgroundGet: () => Promise<{ image: ChatBackgroundImageState | null }>
+  chatBackgroundClear: () => Promise<{ success: boolean }>
   errorLogOpenDirectory: () => Promise<{ success: boolean; error?: string }>
   aiRunCancel: (runId: string) => Promise<AiRunCancelResponse>
   aiRunApprovalBatchDecide: (

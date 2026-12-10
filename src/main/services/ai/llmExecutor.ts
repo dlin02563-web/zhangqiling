@@ -42,8 +42,27 @@ import { serializeChatToolsRequestWire } from './utils/llmRequestWire'
 
 type TextMessage = {
   content: unknown
+  additional_kwargs?: Record<string, unknown>
   response_metadata?: Record<string, unknown>
   usage_metadata?: Record<string, unknown>
+}
+
+/**
+ * Provider reasoning (DeepSeek-style `reasoning_content`) is not part of the
+ * message content: LangChain surfaces it under `additional_kwargs`. Some
+ * OpenAI-compatible providers expose the same text as `reasoning` instead;
+ * prefer `reasoning_content` and never emit both (they carry the same text).
+ */
+const extractReasoningContent = (message?: {
+  additional_kwargs?: Record<string, unknown>
+}): string => {
+  const kwargs = message?.additional_kwargs
+  if (!kwargs) return ''
+  const reasoningContent = kwargs.reasoning_content
+  if (typeof reasoningContent === 'string') return reasoningContent
+  const reasoning = kwargs.reasoning
+  if (typeof reasoning === 'string') return reasoning
+  return ''
 }
 
 type TextRunnable = {
@@ -124,6 +143,7 @@ export type AiLlmTextRequest = {
   temperature?: number
   streamingMode?: AiLlmStreamingMode
   onTextDelta?: (text: string) => void
+  onReasoningDelta?: (text: string) => void
 }
 
 export type AiLlmTextMessagesRequest = {
@@ -135,6 +155,7 @@ export type AiLlmTextMessagesRequest = {
   temperature?: number
   streamingMode?: AiLlmStreamingMode
   onTextDelta?: (text: string) => void
+  onReasoningDelta?: (text: string) => void
 }
 
 export type AiLlmStructuredRequest<T extends Record<string, unknown>> = {
@@ -188,6 +209,7 @@ export type AiLlmToolCallRequest = {
   temperature?: number
   streamingMode?: AiLlmStreamingMode
   onTextDelta?: (text: string) => void
+  onReasoningDelta?: (text: string) => void
   onTextReset?: () => void
   onToolCallDelta?: () => void
   contextBudgetSnapshot?: BrainContextBudgetSnapshot
@@ -448,6 +470,13 @@ const streamTextFromRunnable = async (input: {
   for await (const chunk of iterateWithAbort(stream, input.signal)) {
     input.checkCancelled()
     lastChunk = chunk
+    const reasoning = extractReasoningContent(chunk)
+    if (reasoning) {
+      // Reasoning-only chunks are progress, not a blank stall.
+      blankChunkCount = 0
+      blankStreakStartedAt = undefined
+      input.observer?.onReasoningDelta?.(reasoning)
+    }
     const text = extractTextContent(chunk.content)
     if (!text) continue
     if (text.trim()) {
@@ -479,12 +508,15 @@ const streamTextFromRunnable = async (input: {
 const invokeTextFromRunnable = async (input: {
   runnable: TextRunnable
   messages: Array<SystemMessage | HumanMessage>
+  observer?: LlmCallStreamObserver
   checkCancelled: () => void
   signal?: AbortSignal
 }): Promise<{ text: string; message: TextMessage }> => {
   input.checkCancelled()
   const response = await input.runnable.invoke(input.messages, createRunnableConfig(input.signal))
   input.checkCancelled()
+  const reasoning = extractReasoningContent(response)
+  if (reasoning) input.observer?.onReasoningDelta?.(reasoning)
   return { text: extractTextContent(response.content), message: response }
 }
 
@@ -537,6 +569,7 @@ const invokeTextChat = async (input: {
     : await invokeTextFromRunnable({
         runnable,
         messages,
+        observer: request.observer,
         checkCancelled: request.checkCancelled,
         signal: request.signal
       })
@@ -595,6 +628,7 @@ const invokeTextMessagesChat = async (input: {
     : await invokeTextFromRunnable({
         runnable,
         messages: request.messages as Array<SystemMessage | HumanMessage>,
+        observer: request.observer,
         checkCancelled: request.checkCancelled,
         signal: request.signal
       })
@@ -648,6 +682,7 @@ const invokeStructuredChatCore = async (input: {
     : await invokeTextFromRunnable({
         runnable,
         messages,
+        observer: request.observer,
         checkCancelled: request.checkCancelled,
         signal: request.signal
       })
@@ -698,6 +733,8 @@ const streamToolCallingCore = async (input: {
   for await (const chunk of iterateWithAbort(stream, request.signal)) {
     input.checkCancelled()
     lastChunk = chunk
+    const reasoning = extractReasoningContent(chunk)
+    if (reasoning) request.observer?.onReasoningDelta?.(reasoning)
     const text = extractTextContent(chunk.content)
     if (text) {
       textChunks.push(text)
@@ -775,6 +812,8 @@ const invokeToolCallingCore = async (input: {
   }) as ToolCallingModel
   const bound = runnable.bindTools(request.tools)
   const response = await bound.invoke(request.messages, createRunnableConfig(request.signal))
+  const reasoning = extractReasoningContent(response)
+  if (reasoning) request.observer?.onReasoningDelta?.(reasoning)
   const text = extractTextContent(response.content)
   const metadata = toInvocationMetadata({
     message: response,
@@ -896,6 +935,7 @@ export const createAiLlmExecutor = (input: {
           attempt: 1
         },
         onTextDelta: request.onTextDelta,
+        onReasoningDelta: request.onReasoningDelta,
         maxAttempts: AI_LLM_CALL_MAX_RETRY_ATTEMPTS,
         classifyRetry: isManagedModelConfigId(cfg.id) ? classifyManagedLlmRetry : classifyLlmRetry,
         execute: async (observer) =>
@@ -951,6 +991,7 @@ export const createAiLlmExecutor = (input: {
           attempt: 1
         },
         onTextDelta: request.onTextDelta,
+        onReasoningDelta: request.onReasoningDelta,
         maxAttempts: AI_LLM_CALL_MAX_RETRY_ATTEMPTS,
         classifyRetry: isManagedModelConfigId(cfg.id) ? classifyManagedLlmRetry : classifyLlmRetry,
         execute: async (observer) =>
@@ -1019,6 +1060,7 @@ export const createAiLlmExecutor = (input: {
           contextBudgetSnapshot: request.contextBudgetSnapshot
         },
         onTextDelta: request.onTextDelta,
+        onReasoningDelta: request.onReasoningDelta,
         onTextReset: request.onTextReset,
         onToolCallDelta: request.onToolCallDelta,
         maxAttempts: AI_LLM_CALL_MAX_RETRY_ATTEMPTS,

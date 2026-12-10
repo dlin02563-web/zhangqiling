@@ -31,7 +31,10 @@ export const hasEffectiveImageContextInMessageLog = (
   })
 }
 
-/** 当前选中模型是否为免费目录中的无 vision 条目。目录未命中时视为否，避免误拦。 */
+/**
+ * 当前选中模型是否为免费目录中「无 vision 且无转述」的条目。目录未命中时视为否，避免误拦。
+ * visionRelay 条目由服务端把图片转述为文字，不算无视觉。
+ */
 export const isFreeModelWithoutVision = (input: {
   mainModel: WorkbenchSelectedModel | null | undefined
   freeModels: readonly FreeModelPublicEntry[]
@@ -40,7 +43,7 @@ export const isFreeModelWithoutVision = (input: {
   if (!mainModel?.configId || !isFreeModelConfigId(mainModel.configId)) return false
   const entry = input.freeModels.find((item) => item.configId === mainModel.configId)
   if (!entry) return false
-  return !entry.capabilities.includes('vision')
+  return !entry.capabilities.includes('vision') && entry.visionRelay !== true
 }
 
 /**

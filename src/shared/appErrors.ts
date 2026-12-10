@@ -3,6 +3,7 @@ export type AppSettingsErrorCode =
   | 'invalid_service_route'
   | 'invalid_index_speed'
   | 'invalid_theme'
+  | 'invalid_chat_background'
   | 'invalid_notification_setting'
 
 export class AppSettingsError extends Error {

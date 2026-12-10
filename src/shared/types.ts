@@ -1,5 +1,11 @@
 import type { IWorkbookData } from '@univerjs/core'
-import type { AppLanguage, AppRuntimeSnapshot, AppTheme, ServiceRoute } from './appPreferences'
+import type {
+  AppLanguage,
+  AppRuntimeSnapshot,
+  AppTheme,
+  ChatBackground,
+  ServiceRoute
+} from './appPreferences'
 
 export type DocumentSourceType = 'file' | 'web'
 export type DocumentImportStatus = 1 | 2 | 3
@@ -1341,6 +1347,7 @@ export type AppSettings = {
   knowledgeIndexSpeed: KnowledgeIndexSpeed
   language: AppLanguage
   theme: AppTheme
+  chatBackground: ChatBackground
   serviceRoute: ServiceRoute
 }
 

@@ -25,6 +25,8 @@ export type DesktopAccountSnapshot =
   | {
       status: 'signed_in'
       userNo: string
+      displayName?: string | null
+      username?: string | null
       maskedPhone?: string | null
       maskedEmail?: string | null
       wallet?: DesktopWallet

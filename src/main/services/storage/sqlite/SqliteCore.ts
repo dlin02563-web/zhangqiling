@@ -24,6 +24,7 @@ import { openWithPreferencesMigration } from './migrations/017_open_with_prefere
 import { appLanguageAndServiceRouteMigration } from './migrations/018_app_language_and_service_route'
 import { officeDiffPreferenceMigration } from './migrations/024_office_diff_preference'
 import { partnerMemoryMigration } from './migrations/025_partner_memory'
+import { chatBackgroundMigration } from './migrations/026_chat_background'
 import { appThemeMigration } from './migrations/023_app_theme'
 
 import { userSkillsMigration } from './migrations/019_user_skills'
@@ -59,10 +60,11 @@ const MIGRATIONS: readonly Migration[] = [
   llmManualModelsMigration,
   appThemeMigration,
   officeDiffPreferenceMigration,
-  partnerMemoryMigration
+  partnerMemoryMigration,
+  chatBackgroundMigration
 ]
 
-export const CURRENT_SCHEMA_VERSION = 25
+export const CURRENT_SCHEMA_VERSION = 26
 
 const MIGRATION_NAME_ALIASES = new Map<number, ReadonlySet<string>>([
   [2, new Set(['workspace_change_sets'])]

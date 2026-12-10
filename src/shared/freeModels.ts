@@ -19,6 +19,8 @@ export type FreeModelCatalogEntry = {
   label: string
   description: string
   capabilities: FreeModelCapability[]
+  /** No native vision: the service relays image inputs through a vision model as text. */
+  visionRelay?: boolean
   contextWindowTokens?: number
   iconUrl: string
   baseUrl: string
@@ -40,6 +42,8 @@ export type FreeModelPublicEntry = {
   label: string
   description: string
   capabilities: FreeModelCapability[]
+  /** No native vision: the service relays image inputs through a vision model as text. */
+  visionRelay?: boolean
   contextWindowTokens?: number
   iconUrl: string
 }
@@ -75,6 +79,7 @@ export const toFreeModelPublicEntry = (entry: FreeModelCatalogEntry): FreeModelP
   label: entry.label,
   description: entry.description,
   capabilities: entry.capabilities,
+  visionRelay: entry.visionRelay,
   contextWindowTokens: entry.contextWindowTokens,
   iconUrl: entry.iconUrl
 })

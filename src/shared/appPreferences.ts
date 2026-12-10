@@ -24,6 +24,47 @@ export const isAppLanguage = (value: string | undefined | null): value is AppLan
   value === 'system' || value === 'zh-CN' || value === 'en'
 export const isAppTheme = (value: string | undefined | null): value is AppTheme =>
   value === 'system' || value === 'light' || value === 'dark'
+
+/**
+ * Chat message-area background. `default` follows the theme page colour; the named
+ * presets are pure CSS (each carries a light and a dark variant); `custom` paints the
+ * user-imported image stored by Main under the user-data directory.
+ */
+export type ChatBackground =
+  | 'default'
+  | 'cream'
+  | 'mist'
+  | 'aqua'
+  | 'graphite'
+  | 'dawn'
+  | 'dots'
+  | 'custom'
+
+export const CHAT_BACKGROUNDS: readonly ChatBackground[] = [
+  'default',
+  'cream',
+  'mist',
+  'aqua',
+  'graphite',
+  'dawn',
+  'dots',
+  'custom'
+]
+
+export const isChatBackground = (value: string | undefined | null): value is ChatBackground =>
+  typeof value === 'string' && (CHAT_BACKGROUNDS as readonly string[]).includes(value)
+
+/** The imported custom background as Main serves it to the renderer. */
+export interface ChatBackgroundImageState {
+  dataUrl: string
+  /** Stored-file mtime; changes whenever a new image is imported. */
+  revision: number
+}
+
+export type ChatBackgroundPickResult =
+  | { canceled: true }
+  | { canceled: false; success: true; image: ChatBackgroundImageState }
+  | { canceled: false; success: false; error: string }
 export const resolveDistribution = (value?: string | null): AppDistribution => {
   if (!isServiceRoute(value)) throw new Error('Invalid application distribution')
   return value
@@ -60,6 +101,10 @@ export const DOWNLOAD_ORIGINS: Record<AppDistribution, string> = {
   domestic: 'https://download.guanzhangai.cn',
   international: 'https://download.ncurator.com'
 }
+export const IMAGE_SITE_ORIGINS: Record<AppDistribution, string> = {
+  domestic: 'https://imga.lindongai.cn',
+  international: ''
+}
 export const productName = (locale: AppLocale): string =>
   locale === 'zh-CN' ? PRODUCT_NAME_ZH : PRODUCT_NAME_EN
 export const officialUrl = (route: ServiceRoute, pathname: string): string =>
@@ -70,6 +115,8 @@ export const manualUrl = (runtime: AppRuntimeSnapshot, anchor = ''): string =>
   officialUrl(runtime.distribution, `/${runtime.locale === 'zh-CN' ? 'zh' : 'en'}/manual${anchor}`)
 export const contactUrl = (runtime: AppRuntimeSnapshot): string =>
   officialUrl(runtime.distribution, `/${runtime.locale === 'zh-CN' ? 'zh' : 'en'}/contact`)
+export const imageSiteUrl = (runtime: AppRuntimeSnapshot): string =>
+  IMAGE_SITE_ORIGINS[runtime.distribution]
 export const downloadPageUrl = (runtime: AppRuntimeSnapshot): string =>
   officialUrl(runtime.distribution, `/${runtime.locale === 'zh-CN' ? 'zh' : 'en'}`)
 export const routeForOfficialUrl = (value: string): ServiceRoute | null => {

@@ -3,8 +3,10 @@ import type { AppSettings, KnowledgeIndexSpeed } from '../../../../shared/types'
 import {
   isAppLanguage,
   isAppTheme,
+  isChatBackground,
   type AppDistribution,
-  type AppTheme
+  type AppTheme,
+  type ChatBackground
 } from '../../../../shared/appPreferences'
 import { getAppRuntime } from '../../app/AppRuntime'
 import type { SqliteCore } from '../sqlite/SqliteCore'
@@ -16,6 +18,7 @@ type AppSettingsRow = {
   knowledge_index_speed: string
   language: string
   theme: string
+  chat_background: string
 }
 const normalizeIndexSpeed = (value: string | undefined): KnowledgeIndexSpeed =>
   value === 'fast' ? 'fast' : 'slow'
@@ -44,12 +47,21 @@ export class AppSettingsStore {
         .prepare('UPDATE app_settings SET theme = ? WHERE id = ?')
         .run(theme, SETTINGS_ROW_ID)
     }
+    const chatBackground: ChatBackground = isChatBackground(row.chat_background)
+      ? row.chat_background
+      : 'default'
+    if (row.chat_background !== chatBackground) {
+      this.sqlite
+        .prepare('UPDATE app_settings SET chat_background = ? WHERE id = ?')
+        .run(chatBackground, SETTINGS_ROW_ID)
+    }
     return {
       openOfficeDiffInWps: row.open_office_diff_in_wps !== 0,
       systemNotificationsEnabled: row.system_notifications_enabled !== 0,
       knowledgeIndexSpeed: normalizeIndexSpeed(row.knowledge_index_speed),
       language,
       theme,
+      chatBackground,
       serviceRoute
     }
   }
@@ -59,6 +71,8 @@ export class AppSettingsStore {
       throw new AppSettingsError('invalid_language')
     if (patch.theme !== undefined && !isAppTheme(patch.theme))
       throw new AppSettingsError('invalid_theme')
+    if (patch.chatBackground !== undefined && !isChatBackground(patch.chatBackground))
+      throw new AppSettingsError('invalid_chat_background')
     if (
       patch.knowledgeIndexSpeed !== undefined &&
       !['slow', 'fast'].includes(patch.knowledgeIndexSpeed)
@@ -82,7 +96,8 @@ export class AppSettingsStore {
         system_notifications_enabled = COALESCE(@notifications, system_notifications_enabled),
         knowledge_index_speed = COALESCE(@speed, knowledge_index_speed),
         language = COALESCE(@language, language),
-        theme = COALESCE(@theme, theme)
+        theme = COALESCE(@theme, theme),
+        chat_background = COALESCE(@chatBackground, chat_background)
       WHERE id = @id
     `
       )
@@ -98,7 +113,8 @@ export class AppSettingsStore {
               : 0,
         speed: patch.knowledgeIndexSpeed ?? null,
         language: patch.language ?? null,
-        theme: patch.theme ?? null
+        theme: patch.theme ?? null,
+        chatBackground: patch.chatBackground ?? null
       })
     return this.get()
   }

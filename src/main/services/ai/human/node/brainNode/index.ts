@@ -142,6 +142,34 @@ export const createBrainNode = (input: {
       const requestMessageTokenEstimate = estimateMessagesForContext(messages)
       const roundId = randomUUID()
       let streamClassifiedAsThought = false
+      // Provider reasoning (reasoning_content) is display-only: it streams into
+      // its own process-thought entry, separate from the round's narration
+      // thought, so neither replaces the other in the renderer (keyed by id).
+      let streamedReasoning = ''
+      const reasoningThoughtId = `${input.ctx.runId}:thought:${roundId}:reasoning`
+      // Each process-thought event persists the run row immediately, so live
+      // updates are throttled; the round end flushes the exact full text.
+      let lastReasoningEmittedLength = 0
+      let lastReasoningEmitAt = 0
+      const emitReasoningThought = (force = false): void => {
+        if (!streamedReasoning.trim()) return
+        const now = Date.now()
+        if (
+          !force &&
+          now - lastReasoningEmitAt < 120 &&
+          streamedReasoning.length - lastReasoningEmittedLength < 240
+        ) {
+          return
+        }
+        lastReasoningEmittedLength = streamedReasoning.length
+        lastReasoningEmitAt = now
+        emitAssistantProcessThought({
+          sendEvent: input.ctx.sendEvent,
+          runId: input.ctx.runId,
+          text: streamedReasoning,
+          thoughtId: reasoningThoughtId
+        })
+      }
       input.ctx.sendEvent({
         type: 'assistant_brain_stream_started',
         runId: input.ctx.runId,
@@ -182,8 +210,15 @@ export const createBrainNode = (input: {
             stage: 'human_brain'
           })
         },
+        onReasoningDelta: (text) => {
+          streamedReasoning += text
+          emitReasoningThought()
+        },
         onTextReset: () => {
           streamClassifiedAsThought = false
+          streamedReasoning = ''
+          lastReasoningEmittedLength = 0
+          lastReasoningEmitAt = 0
           input.ctx.sendEvent({
             type: 'assistant_brain_stream_reset',
             runId: input.ctx.runId,
@@ -194,6 +229,7 @@ export const createBrainNode = (input: {
         },
         onToolCallDelta: classifyStreamAsThought
       })
+      emitReasoningThought(true)
 
       const inputTokens = result.usage?.inputTokens
       if (inputTokens !== undefined) {

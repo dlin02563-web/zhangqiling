@@ -1,4 +1,5 @@
 import { initializeAppMenu } from './services/app/AppMenu'
+import { AppTray } from './services/app/AppTray'
 import { startSystemSuspendMonitor } from './services/app/systemSuspend'
 import { configureServiceEnvironment, getAppRuntime, initializeAppRuntime, usesLocalService } from './services/app/AppRuntime'
 import {
@@ -78,6 +79,7 @@ let quitAfterShutdown = false
 let shutdownRequested = false
 let rendererFlushSequence = 0
 let mainAppWindow: BrowserWindow | undefined
+let appTray: AppTray | undefined
 let deliverDesktopLink: ((link: string) => void) | undefined
 let focusOnShow = false
 
@@ -89,6 +91,18 @@ function focusAppWindow() {
   if (mainAppWindow.isMinimized()) mainAppWindow.restore()
   mainAppWindow.show()
   mainAppWindow.focus()
+}
+
+/** Bring the main window back from the tray, recreating it when it is gone. */
+function restoreMainWindow() {
+  if (shutdownRequested) return
+  if (mainAppWindow && !mainAppWindow.isDestroyed()) {
+    focusAppWindow()
+    return
+  }
+  mainAppWindow = undefined
+  focusOnShow = true
+  createWindow()
 }
 
 const requestRendererWorkbenchFlush = async (window: BrowserWindow): Promise<void> => {
@@ -139,6 +153,10 @@ app.on('before-quit', (event) => {
   void prepareAppShutdown().then(() => {
     app.quit()
   })
+})
+
+app.on('will-quit', () => {
+  appTray?.dispose()
 })
 
 const INITIAL_WINDOW_WIDTH = 1600
@@ -289,6 +307,12 @@ function createWindow(): BrowserWindow {
       return
     event.preventDefault()
     void requestRendererWorkbenchFlush(mainWindow).finally(() => {
+      // With a system tray (Windows), closing the window only hides it once
+      // the renderer state is flushed; the app keeps running in the tray.
+      if (appTray?.isStarted) {
+        if (!mainWindow.isDestroyed()) mainWindow.hide()
+        return
+      }
       closeAfterRendererFlush = true
       if (!mainWindow.isDestroyed()) mainWindow.close()
     })
@@ -433,6 +457,19 @@ if (!singleInstanceLock) {
     initializeAppMenu()
     // Set app user model id for windows
     electronApp.setAppUserModelId(APP_ID)
+
+    // The tray owns the Windows close-to-tray behavior; the E2E observer keeps
+    // the plain close-to-quit flow it drives today.
+    if (!process.env.NCURATOR_E2E_OBSERVER) {
+      appTray = new AppTray({
+        iconPath: icon,
+        showMainWindow: restoreMainWindow,
+        requestQuit: () => {
+          void prepareAppShutdown().then(() => app.quit())
+        }
+      })
+      appTray.start()
+    }
 
     // Default open or close DevTools by F12 in development
     // and ignore CommandOrControl + R in production.

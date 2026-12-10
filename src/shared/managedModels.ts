@@ -35,6 +35,8 @@ export type ManagedModel = {
   label: string
   description: string | null
   capabilities: ('text' | 'vision')[]
+  /** No native vision: the service relays image inputs through a vision model as text. */
+  visionRelay?: boolean
   contextWindowTokens?: number
   iconUrl: string
   priceTier?: LlmPriceTier
@@ -90,6 +92,7 @@ export function parseManagedModels(value: unknown): ManagedModel[] {
   return models.map(value => {
     const { id, kind, label, description, capabilities, iconUrl, priceTier, pricing } = record(value)
     const effort = parseEffort(value.effort)
+    const visionRelay = value.visionRelay === true
     if (!validId(id) || ids.has(id) || kind !== 'managed' || typeof label !== 'string' || !label.trim() ||
       (description !== null && typeof description !== 'string') || !Array.isArray(capabilities) ||
       !capabilities.every(item => item === 'text' || item === 'vision') || typeof iconUrl !== 'string' ||
@@ -105,6 +108,7 @@ export function parseManagedModels(value: unknown): ManagedModel[] {
       : { discountRate, offPeak: period(price.offPeak), peak: period(price.peak), timeRule: schedule(price.timeRule) }
     return {
       id, label, description, capabilities, iconUrl,
+      ...(visionRelay ? { visionRelay: true } : {}),
       contextWindowTokens: parseCatalogContextWindowTokens(value.contextWindowTokens),
       ...(priceTier === 'low' || priceTier === 'mid' || priceTier === 'high' ? { priceTier } : {}),
       ...(effort && { effort }),

@@ -472,6 +472,9 @@ const api: DesktopApi = {
   isE2EMode: () => isE2EObserverEnabled,
   appSettingsGet: () => ipcRenderer.invoke('app-settings-get'),
   appSettingsSave: (settings) => ipcRenderer.invoke('app-settings-save', settings),
+  chatBackgroundPick: () => ipcRenderer.invoke('chat-background-pick'),
+  chatBackgroundGet: () => ipcRenderer.invoke('chat-background-get'),
+  chatBackgroundClear: () => ipcRenderer.invoke('chat-background-clear'),
   errorLogOpenDirectory: () => {
     emitE2EIpcCall('errorLogOpenDirectory')
     return ipcRenderer.invoke('error-log-open-directory')

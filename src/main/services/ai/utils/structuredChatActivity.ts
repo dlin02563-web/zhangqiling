@@ -24,6 +24,8 @@ import { normalizeStructuredOutputError } from '../structuredOutput'
 export type LlmCallStreamObserver = {
   onStart?: () => void
   onDelta?: (text: string) => void
+  /** Provider reasoning/thinking increments (e.g. DeepSeek reasoning_content); display-only. */
+  onReasoningDelta?: (text: string) => void
   onReset?: () => void
   onToolCallDelta?: () => void
   onComplete?: (input: { rawText?: string }) => void
@@ -157,6 +159,7 @@ export const runLlmCallWithActivity = async <T>(input: {
   requestWire?: AiLlmRequestWire
   telemetry: LlmCallTelemetry
   onTextDelta?: (text: string) => void
+  onReasoningDelta?: (text: string) => void
   onTextReset?: () => void
   onToolCallDelta?: () => void
   execute: (observer: LlmCallStreamObserver, callId: string) => Promise<LlmCallExecutionResult<T>>
@@ -231,6 +234,12 @@ export const runLlmCallWithActivity = async <T>(input: {
         internal: true
       })
       input.onTextDelta?.(text)
+    },
+    onReasoningDelta: (text) => {
+      if (!text) return
+      // Reasoning is progress too: a retry that starts reasoning has recovered.
+      clearRetryRow()
+      input.onReasoningDelta?.(text)
     },
     onReset: () => input.onTextReset?.(),
     onToolCallDelta: () => {

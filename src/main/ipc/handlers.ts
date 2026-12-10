@@ -13,6 +13,12 @@ import { APP_THEME_CHANGED_CHANNEL } from '../../shared/constants'
 import { mainText } from '../services/app/i18n'
 import { getAppRuntime } from '../services/app/AppRuntime'
 import { setAppThemePreference, subscribeAppearance } from '../services/app/AppearanceService'
+import {
+  clearChatBackgroundImage,
+  importChatBackgroundImage,
+  readChatBackgroundImage
+} from '../services/app/ChatBackgroundService'
+import type { ChatBackgroundPickResult } from '../../shared/appPreferences'
 import { FileReviewService } from '../services/ai/fileChanges/FileReviewService'
 import { isWpsApplication, type OpenFileReviewLocationRequest } from '../../shared/fileReview'
 import { notifyWpsFileOpened } from '../services/wps/officeFileWriteNotify'
@@ -3726,6 +3732,7 @@ export function registerHandlers(services: {
         knowledgeIndexSpeed: 'slow',
         language: 'system',
         theme: getAppRuntime().theme,
+        chatBackground: 'default',
         serviceRoute: getAppRuntime().serviceRoute
       }
     }
@@ -3759,6 +3766,49 @@ export function registerHandlers(services: {
         ...(e instanceof AppSettingsError ? { errorCode: e.code } : {})
       }
     }
+  })
+
+  ipcMain.handle(
+    'chat-background-pick',
+    async (event): Promise<ChatBackgroundPickResult> => {
+      try {
+        const dialogOptions: OpenDialogOptions = {
+          title: mainText('selectChatBackgroundImage'),
+          buttonLabel: mainText('choose'),
+          properties: ['openFile', 'dontAddToRecent'],
+          filters: [
+            {
+              name: 'Images',
+              extensions: ['png', 'jpg', 'jpeg', 'webp', 'bmp', 'gif']
+            }
+          ]
+        }
+        const ownerWindow = BrowserWindow.fromWebContents(event.sender)
+        const result = ownerWindow
+          ? await dialog.showOpenDialog(ownerWindow, dialogOptions)
+          : await dialog.showOpenDialog(dialogOptions)
+        if (result.canceled || result.filePaths.length === 0) return { canceled: true }
+        const image = importChatBackgroundImage(result.filePaths[0])
+        return { canceled: false, success: true, image }
+      } catch (error) {
+        console.error('[CHAT-BACKGROUND-PICK] Error:', error)
+        return { canceled: false, success: false, error: getErrorMessage(error) }
+      }
+    }
+  )
+
+  ipcMain.handle('chat-background-get', async () => {
+    try {
+      return { image: readChatBackgroundImage() }
+    } catch (error) {
+      console.error('[CHAT-BACKGROUND-GET] Error:', error)
+      return { image: null }
+    }
+  })
+
+  ipcMain.handle('chat-background-clear', async () => {
+    clearChatBackgroundImage()
+    return { success: true }
   })
 
   ipcMain.handle('error-log-open-directory', async () => {
