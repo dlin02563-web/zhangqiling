@@ -417,7 +417,8 @@ describe('sqlite storage core and stores', () => {
       { version: 22, name: 'llm_manual_models' },
       { version: 23, name: 'app_theme' },
       { version: 24, name: 'office_diff_preference' },
-      { version: 25, name: 'partner_memory' }
+      { version: 25, name: 'partner_memory' },
+      { version: 26, name: 'chat_background' }
     ])
 
     const legacyTables = sqlite
@@ -451,6 +452,7 @@ describe('sqlite storage core and stores', () => {
       knowledgeIndexSpeed: 'fast',
       language: 'system',
       theme: 'dark',
+      chatBackground: 'default',
       serviceRoute: 'domestic'
     })
     expect(await settingsStore.get()).toEqual({
@@ -459,8 +461,23 @@ describe('sqlite storage core and stores', () => {
       knowledgeIndexSpeed: 'fast',
       language: 'system',
       theme: 'dark',
+      chatBackground: 'default',
       serviceRoute: 'domestic'
     })
+  })
+
+  it('persists the chat background preference and rejects invalid values', async () => {
+    const settingsStore = new AppSettingsStore(sqlite)
+    expect((await settingsStore.get()).chatBackground).toBe('default')
+
+    const saved = await settingsStore.save({ chatBackground: 'aqua' })
+    expect(saved.chatBackground).toBe('aqua')
+    expect((await settingsStore.get()).chatBackground).toBe('aqua')
+
+    await expect(
+      settingsStore.save({ chatBackground: 'neon' as never })
+    ).rejects.toMatchObject({ code: 'invalid_chat_background' })
+    expect((await settingsStore.get()).chatBackground).toBe('aqua')
   })
 
   it('persists versioned partner UI state and rejects invalid writes', async () => {

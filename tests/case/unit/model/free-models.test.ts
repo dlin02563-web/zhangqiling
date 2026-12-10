@@ -122,6 +122,11 @@ describe('free model catalog helpers', () => {
     expect(toFreeModelPublicEntry(entry).contextWindowTokens).toBe(128000)
   })
 
+  it('keeps the vision relay flag on public entries', () => {
+    expect(toFreeModelPublicEntry(sampleEntry({ visionRelay: true })).visionRelay).toBe(true)
+    expect(toFreeModelPublicEntry(sampleEntry()).visionRelay).toBeUndefined()
+  })
+
   it('only recognizes the official free API namespace', () => {
     expect(isFreeModelApiUrl('https://www.guanzhangai.cn/api/v1/free')).toBe(true)
     expect(isFreeModelApiUrl('https://www.guanzhangai.cn/api/v1/free/chat/completions')).toBe(true)

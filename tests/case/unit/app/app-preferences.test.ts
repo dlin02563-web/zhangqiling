@@ -3,6 +3,8 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
+  CHAT_BACKGROUNDS,
+  isChatBackground,
   resolveAppLocale,
   resolveDistribution,
   manualUrl,
@@ -103,5 +105,15 @@ describe('application language and service preferences', () => {
     } as const
     expect(manualUrl(runtime)).toBe('https://www.ncurator.com/en/manual')
     expect(downloadPageUrl(runtime)).toBe('https://www.ncurator.com/en')
+  })
+
+  it('accepts exactly the known chat background values', () => {
+    for (const value of CHAT_BACKGROUNDS) expect(isChatBackground(value)).toBe(true)
+    expect(CHAT_BACKGROUNDS).toContain('default')
+    expect(CHAT_BACKGROUNDS).toContain('custom')
+    expect(isChatBackground('neon')).toBe(false)
+    expect(isChatBackground('')).toBe(false)
+    expect(isChatBackground(null)).toBe(false)
+    expect(isChatBackground(undefined)).toBe(false)
   })
 })

@@ -120,7 +120,7 @@ describe('SQLite migration contract', () => {
     expect(migrationRows).toHaveLength(CURRENT_SCHEMA_VERSION)
     expect(migrationRows).toContainEqual({ version: 10, name: 'upgrade_from_v9' })
     expect(migrationRows).toContainEqual({ version: 20, name: 'skill_name_bindings' })
-    expect(migrationRows.at(-1)).toEqual({ version: 25, name: 'partner_memory' })
+    expect(migrationRows.at(-1)).toEqual({ version: 26, name: 'chat_background' })
     expect(partnerTable).toEqual({ name: 'partner' })
     expect(sessionTable).toBeUndefined()
     expect(searchTurnTable).toBeUndefined()
@@ -138,6 +138,7 @@ describe('SQLite migration contract', () => {
       ALTER TABLE llm_config DROP COLUMN manual_models_json;
       ALTER TABLE app_settings DROP COLUMN open_office_diff_in_wps;
       ALTER TABLE app_settings DROP COLUMN theme;
+      ALTER TABLE app_settings DROP COLUMN chat_background;
       DROP TABLE embedding_settings;
       ALTER TABLE document DROP COLUMN embedding_identity;
       ALTER TABLE document DROP COLUMN embedding_dim;
@@ -173,6 +174,7 @@ describe('SQLite migration contract', () => {
     previous.exec(`ALTER TABLE llm_config DROP COLUMN manual_models_json;
       ALTER TABLE app_settings DROP COLUMN open_office_diff_in_wps;
       ALTER TABLE app_settings DROP COLUMN theme;
+      ALTER TABLE app_settings DROP COLUMN chat_background;
       DROP TABLE embedding_settings;
       ALTER TABLE document DROP COLUMN embedding_identity;
       ALTER TABLE document DROP COLUMN embedding_dim;
@@ -213,6 +215,7 @@ describe('SQLite migration contract', () => {
     previous.exec(`ALTER TABLE llm_config DROP COLUMN manual_models_json;
       ALTER TABLE app_settings DROP COLUMN open_office_diff_in_wps;
       ALTER TABLE app_settings DROP COLUMN theme;
+      ALTER TABLE app_settings DROP COLUMN chat_background;
       DELETE FROM schema_migrations WHERE version >= 22;
       INSERT INTO llm_config (id, name, providerKind, base_url, api_key)
       VALUES ('manual-service', 'test', 'openai-compatible', 'http://localhost/v1', 'key'),
@@ -256,7 +259,7 @@ describe('SQLite migration contract', () => {
     prior.initialize()
     prior.exec('DROP TABLE partner_memory')
     prior.exec(
-      "ALTER TABLE app_settings DROP COLUMN open_office_diff_in_wps; DELETE FROM schema_migrations WHERE version>=24; UPDATE app_settings SET theme='dark', language='en';"
+      "ALTER TABLE app_settings DROP COLUMN open_office_diff_in_wps; ALTER TABLE app_settings DROP COLUMN chat_background; DELETE FROM schema_migrations WHERE version>=24; UPDATE app_settings SET theme='dark', language='en';"
     )
     prior.close()
     const upgraded = new SqliteCore(databasePath)
@@ -274,7 +277,7 @@ describe('SQLite migration contract', () => {
     const databasePath = await createDatabasePath()
     const previous = new SqliteCore(databasePath)
     previous.initialize()
-    previous.exec(`DROP TABLE partner_memory; DELETE FROM schema_migrations WHERE version=25;
+    previous.exec(`DROP TABLE partner_memory; ALTER TABLE app_settings DROP COLUMN chat_background; DELETE FROM schema_migrations WHERE version>=25;
       INSERT INTO partner (id,name,avatar_shape,avatar_color,created_at,updated_at,last_viewed_at)
       VALUES ('existing','Existing','circle','blue',1,1,1);`)
     previous.close()

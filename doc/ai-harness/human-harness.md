@@ -515,6 +515,7 @@ UI **不读** `ai_run.partial_answer` 作历史；对话与过程均从 log 投�
 #### 流式与终态
 
 - brain 流式：`assistant_brain_stream_*` 事件；收到 tool 分片后归类为 Thought。
+- 上游推理（`reasoning_content`）：executor 经 `onReasoningDelta` 通道逐片上送，brain 累积后以独立 thoughtId 的 `assistant_process_thought` 事件实时下发（累积全文、按 id 替换，带节流与轮末补发）；仅实时展示，不写 log、不进 brain 上下文投影，重进页面后不恢复。
 - 无 tool_calls 且流正常关闭 → Answer，触发 `finalizeDelivery`。
 - 网络中断等：草稿仅 `ai_run.partial_answer`；**不进 log、不参与 resume**（第 6.5 节）。
 

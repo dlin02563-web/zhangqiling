@@ -346,6 +346,7 @@ Settings 顶层 suite 对齐 PRD 模块：
 | 验收                                       | 现有相关 case / 证据状态                                                                                                                                                                      |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `SET-GENERAL-001-AC2/AC4/AC5/AC6`          | 真实 OS 补充检查见 §4；`tests/case/unit/system-notification-service.test.ts` 覆盖终态去重、禁用、不可用和通知点击，未自动验证 OS 展示与启动中断通知。                                         |
+| `SET-GENERAL-009-AC1/AC2/AC3/AC4`          | 部分覆盖：Unit `app-preferences` 验证聊天背景取值校验、默认值与持久化往返，`sqlite-migration` / `sqlite-storage` 验证 026 迁移与设置读写；预设切换的真实 UI、深色变体与蒙版可读性、自定义图片选图导入及仅消息滚动区生效的断言待补，列入人工验收。 |
 | `SET-WORKSPACE-004-AC5`                    | backend 已覆盖：Knowledge `workspace-interrupted-job-recovery-contract` 与 `workspace-index-job-store-contract` 验证启动恢复后的 job / 文件失败收敛；文件索引中途关闭再重启的 UI 闭环未覆盖。 |
 | `SET-WORKSPACE-004-AC9`、`SET-WEB-004-AC8` | backend 已覆盖：Knowledge `kb-indexing-blocks-search` 验证索引拦截、检查不拦截及终态恢复，`workspace-index-cancel-contract` 补充取消后的检索恢复。                                            |
 | `SET-WORKSPACE-004-AC6`                    | 手动 / 待补：当前本地模型缺失时的按钮禁用与说明、安装后恢复，以及无本地安装时选择远程仍可更新，均缺少独立 UI 验证。                                                                           |

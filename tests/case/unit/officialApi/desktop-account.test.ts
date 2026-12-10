@@ -762,6 +762,45 @@ it.each([
   expect(await account.readProfile()).toMatchObject({ status: 'signed_in', userNo, ...contacts })
 })
 
+it('publishes the display name and username returned by the exchange', async () => {
+  const { account, post, callback } = fixture()
+  await account.begin()
+  post.mockResolvedValueOnce({ ...value('named'), displayName: '张起灵', username: 'zhangqiling' })
+  await account.acceptCallback(callback())
+  expect(account.getSnapshot()).toEqual({ status: 'signed_in', userNo, displayName: '张起灵', username: 'zhangqiling' })
+})
+
+it('ignores malformed account labels instead of failing the login', async () => {
+  const { account, post, callback } = fixture()
+  await account.begin()
+  post.mockResolvedValueOnce({ ...value('named'), displayName: 42, username: 'x'.repeat(65) })
+  await account.acceptCallback(callback())
+  expect(account.getSnapshot()).toEqual({ status: 'signed_in', userNo })
+})
+
+it('reads the display name and username from the profile', async () => {
+  const { account, profile, callback } = fixture()
+  await account.begin()
+  await account.acceptCallback(callback())
+  profile.mockResolvedValueOnce({ userNo, maskedPhone: null, maskedEmail: null, displayName: '桌面测试', username: 'desk-test' })
+  expect(await account.readProfile()).toEqual({
+    status: 'signed_in', userNo, maskedPhone: null, maskedEmail: null, displayName: '桌面测试', username: 'desk-test'
+  })
+})
+
+it('refreshes the display name when the session rotates', async () => {
+  vi.useFakeTimers()
+  const { account, post, callback } = fixture()
+  await account.begin()
+  post.mockResolvedValueOnce({ ...value('named'), displayName: '旧昵称', username: 'desk-test' })
+  await account.acceptCallback(callback())
+  expect(account.getSnapshot()).toMatchObject({ displayName: '旧昵称' })
+  vi.setSystemTime(Date.now() + 3_700_000)
+  post.mockResolvedValueOnce({ ...value('rotated'), displayName: '新昵称', username: 'desk-test' })
+  await account.accessToken()
+  expect(account.getSnapshot()).toEqual({ status: 'signed_in', userNo, displayName: '新昵称', username: 'desk-test' })
+})
+
 it.each([
   [{ maskedEmail: 's***@example.test' }, null, 's***@example.test'],
   [{ maskedPhone: '138****0001' }, '138****0001', null],

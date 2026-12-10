@@ -86,6 +86,15 @@ const freeWithVision: FreeModelPublicEntry = {
   capabilities: ['text', 'vision']
 }
 
+const freeVisionRelay: FreeModelPublicEntry = {
+  ...freeTextOnly,
+  id: 'free-relay',
+  configId: 'free:free-relay',
+  modelName: 'relay-model',
+  label: 'Relay Free',
+  visionRelay: true
+}
+
 describe('messageLogVisionContext', () => {
   it('resolves history floor from latest compaction checkpoint', () => {
     expect(resolveMessageLogHistoryFloorSeq([toolWithImages(1), compaction(2, 1)])).toBe(1)
@@ -160,6 +169,23 @@ describe('messageLogVisionContext', () => {
         mainModel: { configId: freeTextOnly.configId, modelName: freeTextOnly.modelName },
         freeModels: [freeTextOnly],
         hasEffectiveImageContext: false
+      })
+    ).toBe(false)
+  })
+
+  it('does not block vision-relay free models with image history', () => {
+    const records = [toolWithImages(1)]
+    expect(
+      isFreeModelWithoutVision({
+        mainModel: { configId: freeVisionRelay.configId, modelName: freeVisionRelay.modelName },
+        freeModels: [freeVisionRelay]
+      })
+    ).toBe(false)
+    expect(
+      shouldBlockFreeModelWithoutVision({
+        mainModel: { configId: freeVisionRelay.configId, modelName: freeVisionRelay.modelName },
+        freeModels: [freeVisionRelay],
+        messageLogRecords: records
       })
     ).toBe(false)
   })
