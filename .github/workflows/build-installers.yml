@@ -1,0 +1,157 @@
+name: Build installers
+
+# Builds the domestic desktop candidate package in the cloud from a platform
+# tag and uploads the whole candidate directory as a workflow artifact.
+#
+# Trigger either by pushing a platform tag (windows-vX.Y.Z / mac-vX.Y.Z) or
+# manually with an existing platform tag as input. Tags are created by
+# `pnpm release:start`, which bumps package.json to the platform version,
+# writes the bilingual notes into the annotated tag, and pushes main + tag.
+#
+# This workflow only replaces the candidate-build step of
+# doc/deploy/release.md. It deliberately does not create a GitHub Release:
+# the mainline publisher owns draft creation (strict title, bilingual notes
+# rendered from the tag annotation, renamed -CN installer + SHA256SUMS) and
+# refuses drafts carrying unexpected assets. Download the artifact, restore
+# it under ~/.ncurator/release-candidates/<tag>/<windows-x64|macos-arm64>/domestic on the
+# release machine, then run the usual --test-only gates and --publish-only.
+#
+# Required repository secrets:
+#   NCURATOR_APP_SECRET_DOMESTIC  app key embedded in the distribution marker;
+#                                 must match the free-model service key.
+#   CSC_LINK_B64                  base64 of the macOS update-signing .p12
+#   CSC_KEY_PASSWORD              password of that .p12
+
+on:
+  push:
+    tags:
+      - 'windows-v*'
+      - 'mac-v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing platform tag, e.g. windows-v2.0.3 or mac-v2.0.4'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            os: windows-latest
+            tag_prefix: windows-v
+            candidate_platform: windows-x64
+          - platform: mac
+            os: macos-14
+            tag_prefix: mac-v
+            candidate_platform: macos-arm64
+    env:
+      # Pin the candidate root inside the workspace so the collect step does
+      # not depend on $HOME matching Node's os.homedir() on Windows runners.
+      NCURATOR_RELEASE_CANDIDATE_ROOT: ${{ github.workspace }}/.release-candidates
+    steps:
+      - name: Resolve tag
+        id: tag
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          case "$TAG" in
+            "${{ matrix.tag_prefix }}"*) echo "tag=$TAG" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Tag $TAG does not match this job, skipping."; echo "tag=" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Checkout
+        if: steps.tag.outputs.tag != ''
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.tag.outputs.tag }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        if: steps.tag.outputs.tag != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup pnpm
+        if: steps.tag.outputs.tag != ''
+        uses: pnpm/action-setup@v4
+        # No version input: pnpm/action-setup reads the pinned
+        # packageManager field from package.json (pnpm@9.12.2).
+
+      - name: Setup Python 3.12 x64 (Windows sidecar build requirement)
+        if: steps.tag.outputs.tag != '' && matrix.platform == 'windows'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+
+      - name: Setup macOS signing
+        if: steps.tag.outputs.tag != '' && matrix.platform == 'mac'
+        shell: bash
+        env:
+          CSC_LINK_B64: ${{ secrets.CSC_LINK_B64 }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+        run: |
+          test -n "$CSC_LINK_B64" && test -n "$CSC_KEY_PASSWORD"
+          echo "$CSC_LINK_B64" | base64 --decode > "$RUNNER_TEMP/signing.p12"
+          echo "CSC_LINK=$RUNNER_TEMP/signing.p12" >> "$GITHUB_ENV"
+          pnpm release:signing:setup
+        # CSC_KEY_PASSWORD reaches the setup script (and later the build)
+        # through the step/job environment; loadReleaseEnvironment only fills
+        # missing values from .env, so no secret file is written to disk.
+
+      - name: Build candidate (Windows)
+        if: steps.tag.outputs.tag != '' && matrix.platform == 'windows'
+        shell: bash
+        env:
+          NCURATOR_APP_SECRET_DOMESTIC: ${{ secrets.NCURATOR_APP_SECRET_DOMESTIC }}
+        run: |
+          test -n "$NCURATOR_APP_SECRET_DOMESTIC"
+          pnpm release:win --tag "${{ steps.tag.outputs.tag }}" --prepare-only
+        # distributions.mjs reads the key via vite loadEnv('production', ...),
+        # which includes process.env; the exported tag workspace never sees
+        # untracked files from the checkout root, so do not write .env files.
+
+      - name: Build candidate (macOS)
+        if: steps.tag.outputs.tag != '' && matrix.platform == 'mac'
+        shell: bash
+        env:
+          NCURATOR_APP_SECRET_DOMESTIC: ${{ secrets.NCURATOR_APP_SECRET_DOMESTIC }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+        run: |
+          test -n "$NCURATOR_APP_SECRET_DOMESTIC"
+          pnpm release:mac --tag "${{ steps.tag.outputs.tag }}" --prepare-only
+
+      - name: Collect candidate
+        if: steps.tag.outputs.tag != ''
+        id: collect
+        shell: bash
+        run: |
+          DIR="$NCURATOR_RELEASE_CANDIDATE_ROOT/${{ steps.tag.outputs.tag }}/${{ matrix.candidate_platform }}/domestic"
+          echo "Candidate dir: $DIR"
+          ls -la "$DIR"
+          FILES=$(find "$DIR" -maxdepth 2 -type f \( -name '*.exe' -o -name '*.dmg' \) | tr '\n' ' ')
+          test -n "$FILES"
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Upload candidate artifact
+        if: steps.tag.outputs.tag != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-${{ steps.tag.outputs.tag }}
+          path: ${{ steps.collect.outputs.dir }}
+          if-no-files-found: error
