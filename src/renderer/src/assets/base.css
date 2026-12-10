@@ -194,6 +194,33 @@
   --ui-tooltip-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
 }
 
+/* 深色下收敛写死的白色高光与浅色投影：高光只留一线，投影换成深色深度。 */
+[data-theme='dark'] .nc-composer-rail {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 16px 30px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='dark'] .nc-sidebar-update-button {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-theme='dark'] .nc-sidebar-update-button:not(:disabled):hover {
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+[data-theme='dark'] .nc-floating-composer {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='dark'] .nc-account-popup {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
 html,
 body {
   width: 100%;
@@ -207,11 +234,20 @@ body {
     -apple-system,
     BlinkMacSystemFont,
     'Segoe UI',
+    'Microsoft YaHei',
     sans-serif;
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scrollbar-width: thin;
+  scrollbar-color: var(--notion-scrollbar-thumb) transparent;
+}
+
+/* 文本选区跟随主题的选区色（浅色淡金、暗色淡蓝），与侧边栏选中态同一色源。 */
+::selection {
+  background: var(--notion-accent-selection);
+  color: var(--notion-text);
 }
 
 #root {
@@ -1009,8 +1045,9 @@ textarea,
   }
 }
 
+/* 选中态用选区色与 hover 的中性底区分：持续选中的一项必须一眼可辨，不能与临时悬停同色。 */
 .nc-sidebar-item-active {
-  @apply bg-[var(--notion-surface-hover)] text-[var(--notion-text)];
+  @apply bg-[var(--notion-accent-selection)] text-[var(--notion-text)];
 }
 
 .nc-sidebar-session-overflow {
@@ -1341,6 +1378,80 @@ textarea,
 .nc-topbar-action {
   position: relative;
   z-index: 2;
+}
+
+/* 主界面顶部正中的生图站入口：纯图形七彩发光圆钮，绝对居中、不挤动顶栏左右元素 */
+.nc-image-site-orb {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 42%),
+    conic-gradient(
+      from 210deg,
+      #ff5f6d,
+      #ffb35c,
+      #f9e784,
+      #7bd88f,
+      #4fc3f7,
+      #7d7bf0,
+      #e06be8,
+      #ff5f6d
+    );
+  box-shadow:
+    0 0 10px 2px rgba(255, 111, 168, 0.45),
+    0 0 22px 6px rgba(110, 140, 255, 0.28),
+    inset 0 0 6px rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+  animation: nc-image-site-orb-breathe 3.8s ease-in-out infinite;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.nc-image-site-orb:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow:
+    0 0 14px 4px rgba(255, 111, 168, 0.62),
+    0 0 30px 10px rgba(110, 140, 255, 0.42),
+    inset 0 0 8px rgba(255, 255, 255, 0.65);
+  animation-play-state: paused;
+}
+
+.nc-image-site-orb:focus-visible {
+  outline: 2px solid var(--notion-accent-blue);
+  outline-offset: 3px;
+}
+
+@keyframes nc-image-site-orb-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 0 10px 2px rgba(255, 111, 168, 0.45),
+      0 0 22px 6px rgba(110, 140, 255, 0.28),
+      inset 0 0 6px rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    box-shadow:
+      0 0 14px 4px rgba(255, 111, 168, 0.58),
+      0 0 30px 9px rgba(110, 140, 255, 0.38),
+      inset 0 0 8px rgba(255, 255, 255, 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-image-site-orb {
+    animation: none;
+  }
 }
 
 .nc-resource-tabbar {
@@ -1973,7 +2084,7 @@ textarea,
 }
 
 .nc-settings-topbar {
-  background: rgba(255, 255, 255, 0.94);
+  background: color-mix(in oklab, var(--notion-page) 94%, transparent);
   backdrop-filter: blur(10px);
 }
 
@@ -1994,6 +2105,81 @@ textarea,
 .nc-timeline-pin-spacer {
   height: 0;
   pointer-events: none;
+}
+
+/*
+ * 聊天背景：只挂在消息滚动区的外层容器上（data-chat-background），
+ * 输入框、侧边栏、顶栏都不受影响。预设全部用 CSS 实现，每种都给浅色 / 深色
+ * 两套值，保证两种主题下消息文字都可读；自定义图片由行内样式注入
+ * --chat-bg-image，上层再压一层跟随主题底色的半透明蒙版（--chat-bg-veil）。
+ */
+:root {
+  --chat-bg-veil: color-mix(in srgb, var(--notion-page) 60%, transparent);
+}
+
+[data-theme='dark'] {
+  --chat-bg-veil: color-mix(in srgb, var(--notion-page) 66%, transparent);
+}
+
+[data-chat-background] {
+  transition: background-color 160ms ease;
+}
+
+[data-chat-background='cream'] {
+  background-color: #faf3e1;
+}
+
+[data-theme='dark'] [data-chat-background='cream'] {
+  background-color: #28231a;
+}
+
+[data-chat-background='mist'] {
+  background-color: #f1f1ee;
+}
+
+[data-theme='dark'] [data-chat-background='mist'] {
+  background-color: #202020;
+}
+
+[data-chat-background='aqua'] {
+  background-color: #e8f3ef;
+}
+
+[data-theme='dark'] [data-chat-background='aqua'] {
+  background-color: #1c2622;
+}
+
+[data-chat-background='graphite'] {
+  background-color: #e8e6e1;
+}
+
+[data-theme='dark'] [data-chat-background='graphite'] {
+  background-color: #101010;
+}
+
+[data-chat-background='dawn'] {
+  background-image: linear-gradient(160deg, #fdf6e3 0%, #f7e8d8 55%, #e9eef5 100%);
+}
+
+[data-theme='dark'] [data-chat-background='dawn'] {
+  background-image: linear-gradient(160deg, #2a251c 0%, #241f1d 55%, #1b2027 100%);
+}
+
+[data-chat-background='dots'] {
+  background-color: var(--notion-page);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--notion-text) 7%, transparent) 1px,
+    transparent 1.4px
+  );
+  background-size: 18px 18px;
+}
+
+[data-chat-background='custom'] {
+  background-image:
+    linear-gradient(var(--chat-bg-veil), var(--chat-bg-veil)), var(--chat-bg-image, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 /* Floating "back to latest" affordance: centered over the scroll viewport, just
@@ -2323,7 +2509,7 @@ textarea,
 .nc-floating-composer:focus-within {
   border-color: var(--notion-accent-blue);
   box-shadow:
-    0 0 0 4px rgba(11, 107, 203, 0.1),
+    0 0 0 4px color-mix(in oklab, var(--notion-accent-blue) 12%, transparent),
     var(--shadow-md);
 }
 
@@ -2357,7 +2543,7 @@ textarea,
 .workbench-select-trigger-open {
   background: var(--notion-page);
   border-color: var(--notion-line-strong);
-  box-shadow: 0 0 0 3px rgba(237, 237, 235, 0.9);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--notion-accent-blue) 14%, transparent);
 }
 
 .workbench-select-trigger-disabled {
@@ -2561,7 +2747,7 @@ textarea,
 
 ::-webkit-scrollbar-thumb {
   background: var(--notion-scrollbar-thumb);
-  border-radius: 4px;
+  border-radius: 8px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -3014,7 +3200,7 @@ mark.reference-mention-match {
 .workbench-scope-select.ant-select-focused .ant-select-selector,
 .workbench-scope-select.ant-select-open .ant-select-selector {
   border-color: var(--notion-accent) !important;
-  box-shadow: 0 0 0 3px rgba(237, 237, 235, 0.95) !important;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--notion-accent-blue) 14%, transparent) !important;
 }
 
 .workbench-scope-select .ant-select-selection-placeholder {
@@ -3323,6 +3509,8 @@ mark.reference-mention-match {
   margin: 10px 0 12px;
   color: var(--notion-text-faint);
   font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   line-height: 1;
   text-align: center;
 }
@@ -3337,8 +3525,8 @@ mark.reference-mention-match {
   border-radius: 0 0 22px 22px;
   background: linear-gradient(
     180deg,
-    rgba(244, 244, 242, 0) 0%,
-    rgba(244, 244, 242, 0.62) 46%,
+    transparent 0%,
+    color-mix(in oklab, var(--notion-surface) 62%, transparent) 46%,
     var(--notion-surface) 100%
   );
   pointer-events: none;

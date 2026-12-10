@@ -78,6 +78,7 @@ import HumanInteractionCard from '../components/workbench/HumanInteractionCard'
 import ApprovalInteractionCard from '../components/workbench/ApprovalInteractionCard'
 import { MessageTimeline } from '../components/workbench/MessageTimeline'
 import { ConversationOutline } from '../components/workbench/ConversationOutline'
+import { useChatBackground } from '../components/workbench/useChatBackground'
 import {
   buildConversationOutline,
   resolveConversationQuestion,
@@ -97,6 +98,7 @@ import {
 import { collectUserMessageTimeIds } from '../../../shared/workbench/messageTimeLabel'
 import WorkbenchContentPanel from '../components/workbench/WorkbenchContentPanel'
 import ClearChatIcon from '../components/workbench/ClearChatIcon'
+import ImageSiteOrbButton from '../components/workbench/ImageSiteOrbButton'
 import UserSkillsView from '../components/userSkills/UserSkillsView'
 import PartnerSkillPicker from '../components/userSkills/PartnerSkillPicker'
 import PartnerMemoryPopover from '../components/partnerMemory/PartnerMemoryPopover'
@@ -1101,6 +1103,7 @@ const ChatPage: React.FC = () => {
   const contentPanelDragSettlingFrameRef = useRef<number | null>(null)
   const contentPanelResizeFrameRef = useRef<number | null>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
+  const chatBackground = useChatBackground()
   /** 消息内容本体：打字机、图片和字体都会在 store 不更新时继续长高。 */
   const messageListRef = useRef<HTMLDivElement>(null)
   const shouldAutoScrollRef = useRef(true)
@@ -5648,6 +5651,7 @@ const ChatPage: React.FC = () => {
                       className="nc-main-empty-titlebar-drag-region"
                       data-testid={workbenchSelectors.emptyDragRegion}
                     />
+                    <ImageSiteOrbButton />
                     {currentPartnerId && (
                       <div className="pointer-events-auto ml-auto flex items-center pr-1">
                         <PartnerMemoryPopover key={currentPartnerId} partnerId={currentPartnerId} />
@@ -5679,6 +5683,7 @@ const ChatPage: React.FC = () => {
                       data-testid={workbenchSelectors.topbarDragRegion}
                       aria-hidden="true"
                     />
+                    <ImageSiteOrbButton />
                     <div
                       className="nc-topbar-collapsed-safe-zone"
                       style={{
@@ -5783,6 +5788,8 @@ const ChatPage: React.FC = () => {
                         className={`relative flex min-h-0 min-w-0 flex-1 ${
                           isNewSession && currentPartnerId ? '!hidden' : ''
                         }`}
+                        data-chat-background={chatBackground.background}
+                        style={chatBackground.style}
                       >
                         <div
                           className={`nc-document-scroll ${isNewSession ? '!hidden' : ''}`}
@@ -5857,7 +5864,7 @@ const ChatPage: React.FC = () => {
                       >
                         <div className="relative mx-auto w-full max-w-[800px]">
                           {isNewSession && currentPartnerId ? (
-                            <div className="mb-8 flex items-center justify-center text-center text-[28px] font-normal tracking-[-0.02em] text-[var(--notion-text)]">
+                            <div className="mb-8 flex items-center justify-center text-center text-[28px] font-medium tracking-[-0.01em] text-[var(--notion-text)]">
                               <span>{t(($) => $.workbench.whatWouldYouLikeToDo)}</span>
                             </div>
                           ) : null}

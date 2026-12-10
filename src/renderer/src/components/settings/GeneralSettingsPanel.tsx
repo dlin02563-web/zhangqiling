@@ -10,6 +10,13 @@ import PartnerCacheCleanupModal from './PartnerCacheCleanupModal'
 import SettingsGroup, { SettingsRow } from './SettingsGroup'
 import SettingsChoiceCards, { type SettingsChoiceOption } from './SettingsChoiceCards'
 import {
+  ChatBackgroundPreviewAqua,
+  ChatBackgroundPreviewCream,
+  ChatBackgroundPreviewDawn,
+  ChatBackgroundPreviewDefault,
+  ChatBackgroundPreviewDots,
+  ChatBackgroundPreviewGraphite,
+  ChatBackgroundPreviewMist,
   LanguagePreviewChinese,
   LanguagePreviewEnglish,
   LanguagePreviewSystem,
@@ -17,6 +24,7 @@ import {
   ThemePreviewLight,
   ThemePreviewSystem
 } from './SettingsChoicePreviews'
+import type { ChatBackgroundImageState } from '../../../../shared/appPreferences'
 import { useAppearance } from '../../contexts/AppearanceContext'
 
 const GeneralSettingsPanel: React.FC = () => {
@@ -25,6 +33,9 @@ const GeneralSettingsPanel: React.FC = () => {
   const [saving, setSaving] = useState(false)
   const [openingLogDirectory, setOpeningLogDirectory] = useState(false)
   const [cacheCleanupOpen, setCacheCleanupOpen] = useState(false)
+  const [customBackgroundImage, setCustomBackgroundImage] =
+    useState<ChatBackgroundImageState | null>(null)
+  const [pickingBackgroundImage, setPickingBackgroundImage] = useState(false)
   const appearance = useAppearance()
 
   useEffect(() => {
@@ -32,6 +43,10 @@ const GeneralSettingsPanel: React.FC = () => {
       .appSettingsGet()
       .then(setSettings)
       .catch(() => message.error(t(($) => $.settings.couldNotLoadNotificationSettings)))
+    void window.api
+      .chatBackgroundGet()
+      .then((result) => setCustomBackgroundImage(result.image))
+      .catch(() => setCustomBackgroundImage(null))
   }, [t])
 
   const updateNotifications = async (enabled: boolean): Promise<void> => {
@@ -83,6 +98,63 @@ const GeneralSettingsPanel: React.FC = () => {
       setSaving(false)
     }
   }
+
+  const pickCustomBackground = async (): Promise<void> => {
+    if (pickingBackgroundImage || saving) return
+    setPickingBackgroundImage(true)
+    try {
+      const result = await window.api.chatBackgroundPick()
+      if (result.canceled) return
+      if (!result.success) {
+        message.error(t(($) => $.preferences.chatBackgroundImportFailed))
+        return
+      }
+      setCustomBackgroundImage(result.image)
+      await updatePreference({ chatBackground: 'custom' })
+    } catch {
+      message.error(t(($) => $.preferences.chatBackgroundImportFailed))
+    } finally {
+      setPickingBackgroundImage(false)
+    }
+  }
+
+  const chatBackgroundOptions: SettingsChoiceOption<AppSettings['chatBackground']>[] = [
+    {
+      value: 'default',
+      label: t(($) => $.preferences.chatBackgroundDefault),
+      preview: <ChatBackgroundPreviewDefault />
+    },
+    {
+      value: 'cream',
+      label: t(($) => $.preferences.chatBackgroundCream),
+      preview: <ChatBackgroundPreviewCream />
+    },
+    {
+      value: 'mist',
+      label: t(($) => $.preferences.chatBackgroundMist),
+      preview: <ChatBackgroundPreviewMist />
+    },
+    {
+      value: 'aqua',
+      label: t(($) => $.preferences.chatBackgroundAqua),
+      preview: <ChatBackgroundPreviewAqua />
+    },
+    {
+      value: 'graphite',
+      label: t(($) => $.preferences.chatBackgroundGraphite),
+      preview: <ChatBackgroundPreviewGraphite />
+    },
+    {
+      value: 'dawn',
+      label: t(($) => $.preferences.chatBackgroundDawn),
+      preview: <ChatBackgroundPreviewDawn />
+    },
+    {
+      value: 'dots',
+      label: t(($) => $.preferences.chatBackgroundDots),
+      preview: <ChatBackgroundPreviewDots />
+    }
+  ]
 
   const openErrorLogDirectory = async (): Promise<void> => {
     if (openingLogDirectory) return
@@ -168,6 +240,61 @@ const GeneralSettingsPanel: React.FC = () => {
               void updatePreference({ theme })
             }}
           />
+        </SettingsRow>
+        <SettingsRow
+          title={t(($) => $.preferences.chatBackground)}
+          description={t(($) => $.preferences.chatBackgroundDescription)}
+        >
+          <SettingsChoiceCards
+            label={t(($) => $.preferences.chatBackground)}
+            value={settings?.chatBackground ?? 'default'}
+            disabled={!settings || saving}
+            testIdPrefix="settings-chat-background"
+            options={chatBackgroundOptions}
+            onChange={(chatBackground) => void updatePreference({ chatBackground })}
+          />
+        </SettingsRow>
+        <SettingsRow
+          title={t(($) => $.preferences.customBackground)}
+          description={
+            settings?.chatBackground === 'custom' && customBackgroundImage
+              ? t(($) => $.preferences.customBackgroundActive)
+              : customBackgroundImage
+                ? t(($) => $.preferences.customBackgroundDescription)
+                : t(($) => $.preferences.customBackgroundEmpty)
+          }
+        >
+          <div className="flex items-center gap-2">
+            {customBackgroundImage ? (
+              <img
+                src={customBackgroundImage.dataUrl}
+                alt=""
+                className="h-[38px] w-[56px] rounded-[5px] border border-[var(--notion-line)] object-cover"
+              />
+            ) : null}
+            <button
+              type="button"
+              className="nc-no-drag nc-settings-action"
+              onClick={() => void pickCustomBackground()}
+              disabled={!settings || saving || pickingBackgroundImage}
+              data-testid="settings-chat-background-pick"
+            >
+              {customBackgroundImage
+                ? t(($) => $.preferences.replaceBackgroundImage)
+                : t(($) => $.preferences.chooseBackgroundImage)}
+            </button>
+            {settings && settings.chatBackground !== 'default' ? (
+              <button
+                type="button"
+                className="nc-no-drag nc-settings-action"
+                onClick={() => void updatePreference({ chatBackground: 'default' })}
+                disabled={saving}
+                data-testid="settings-chat-background-restore"
+              >
+                {t(($) => $.preferences.restoreBackgroundDefault)}
+              </button>
+            ) : null}
+          </div>
         </SettingsRow>
       </SettingsGroup>
       <SettingsGroup title={t(($) => $.settings.applicationPreferences)}>

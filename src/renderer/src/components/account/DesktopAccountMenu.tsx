@@ -33,7 +33,7 @@ export function DesktopAccountMenu() {
   const restoring = snapshot.status === 'restoring'
   const offline = snapshot.status === 'unavailable' && !!snapshot.userNo
   const logoutIncomplete = snapshot.status === 'logout_incomplete'
-  const identity = signedIn ? snapshot.maskedPhone || snapshot.maskedEmail || snapshot.userNo : t(($) => $.account.title)
+  const identity = signedIn ? snapshot.displayName || snapshot.maskedPhone || snapshot.maskedEmail || snapshot.userNo : t(($) => $.account.title)
   const wallet = signedIn ? snapshot.wallet : undefined
   const balanceStatus = !signedIn
     ? undefined

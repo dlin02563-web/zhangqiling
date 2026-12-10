@@ -143,7 +143,27 @@ export const en = {
     international: 'International',
     saveFailed: 'Could not save settings',
     loadFailed: 'Could not load settings',
-    invalidTheme: 'Invalid appearance option'
+    invalidTheme: 'Invalid appearance option',
+    invalidChatBackground: 'Invalid chat background option',
+    chatBackground: 'Chat background',
+    chatBackgroundDescription:
+      'Changes only the message area backdrop. The composer and sidebar are unaffected.',
+    chatBackgroundDefault: 'Default',
+    chatBackgroundCream: 'Cream',
+    chatBackgroundMist: 'Mist',
+    chatBackgroundAqua: 'Aqua',
+    chatBackgroundGraphite: 'Graphite',
+    chatBackgroundDawn: 'Dawn',
+    chatBackgroundDots: 'Dots',
+    customBackground: 'Custom background',
+    customBackgroundDescription:
+      'Pick an image from this computer to lay under the messages. A soft veil keeps text readable, and the image is copied into the app data folder so deleting the original is safe.',
+    customBackgroundActive: 'This image is currently in use.',
+    customBackgroundEmpty: 'No image picked yet.',
+    chooseBackgroundImage: 'Choose image',
+    replaceBackgroundImage: 'Replace image',
+    restoreBackgroundDefault: 'Restore default',
+    chatBackgroundImportFailed: 'That image could not be read. Try another one.'
   },
   common: {
     discardTitle: 'Discard your changes?',
@@ -789,6 +809,8 @@ export const en = {
     modelBillingCustomApi: 'Custom API',
     vision: 'Vision',
     supported: 'Supported',
+    visionRelaySupported: 'Supported (via relay)',
+    visionRelay: 'Vision relay',
     notSupported: 'Not supported',
     thisModelDoesNotExist: 'This model does not exist',
     modelName: 'Model name:',

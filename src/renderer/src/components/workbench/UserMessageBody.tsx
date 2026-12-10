@@ -53,7 +53,7 @@ const UserMessageBody: React.FC<UserMessageBodyProps> = ({
 
   return (
     <div className="flex w-full min-w-0 flex-col items-end">
-      <div className="relative box-border w-fit max-w-[66%] min-w-0 rounded-[22px] bg-[var(--notion-surface)] px-4 py-[10px] text-[14px] leading-6 text-[var(--notion-text)] [overflow-wrap:anywhere]">
+      <div className="relative box-border w-fit max-w-[66%] min-w-0 rounded-[22px] bg-[var(--notion-surface)] px-4 py-[10px] text-[14px] leading-6 text-[var(--notion-text)] shadow-[0_1px_2px_rgba(15,15,15,0.05)] [overflow-wrap:anywhere]">
         <div
           ref={contentRef}
           id={textId}

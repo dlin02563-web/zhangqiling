@@ -73,3 +73,60 @@ const Glyph = ({ content }: { content: ReactNode }): React.JSX.Element => (
 export const LanguagePreviewSystem = (): React.JSX.Element => <Glyph content="AUTO" />
 export const LanguagePreviewChinese = (): React.JSX.Element => <Glyph content="中" />
 export const LanguagePreviewEnglish = (): React.JSX.Element => <Glyph content="EN" />
+
+/**
+ * 聊天背景预设的缩略预览：与聊天区实际用的浅色变体同色值，固定不随主题变化
+ * （深色变体只差明度，色相一致，预览看浅色版即可辨认）。
+ */
+const ChatBackgroundSwatch = ({
+  background,
+  backgroundImage,
+  tileSize
+}: {
+  background: string
+  backgroundImage?: string
+  tileSize?: number
+}): React.JSX.Element => (
+  <span
+    aria-hidden="true"
+    style={{
+      display: 'block',
+      width: 56,
+      height: 38,
+      borderRadius: 5,
+      border: `1px solid ${LIGHT_LINE}`,
+      background,
+      backgroundImage,
+      ...(tileSize ? { backgroundSize: `${tileSize}px ${tileSize}px` } : {})
+    }}
+  />
+)
+
+export const ChatBackgroundPreviewDefault = (): React.JSX.Element => (
+  <ChatBackgroundSwatch background={LIGHT_PREVIEW} />
+)
+export const ChatBackgroundPreviewCream = (): React.JSX.Element => (
+  <ChatBackgroundSwatch background="#FAF3E1" />
+)
+export const ChatBackgroundPreviewMist = (): React.JSX.Element => (
+  <ChatBackgroundSwatch background="#F1F1EE" />
+)
+export const ChatBackgroundPreviewAqua = (): React.JSX.Element => (
+  <ChatBackgroundSwatch background="#E8F3EF" />
+)
+export const ChatBackgroundPreviewGraphite = (): React.JSX.Element => (
+  <ChatBackgroundSwatch background="#E8E6E1" />
+)
+export const ChatBackgroundPreviewDawn = (): React.JSX.Element => (
+  <ChatBackgroundSwatch
+    background="#F7E8D8"
+    backgroundImage="linear-gradient(160deg, #FDF6E3 0%, #F7E8D8 55%, #E9EEF5 100%)"
+  />
+)
+export const ChatBackgroundPreviewDots = (): React.JSX.Element => (
+  <ChatBackgroundSwatch
+    background={LIGHT_PREVIEW}
+    backgroundImage="radial-gradient(rgba(46, 42, 35, 0.18) 1px, transparent 1.4px)"
+    tileSize={9}
+  />
+)

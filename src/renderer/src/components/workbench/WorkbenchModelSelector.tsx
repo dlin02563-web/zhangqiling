@@ -898,6 +898,11 @@ const WorkbenchModelSelector: React.FC<WorkbenchModelSelectorProps> = ({
             <span className="relative top-[1px] text-[11px] font-medium leading-none text-[var(--notion-text-faint)]">
               {t(($) => $.preferences.free)}
             </span>
+            {model.visionRelay && !model.capabilities.includes('vision') ? (
+              <span className="relative top-[1px] whitespace-nowrap text-[11px] font-medium leading-none text-[var(--notion-text-faint)]">
+                {t(($) => $.workbench.visionRelay)}
+              </span>
+            ) : null}
           </span>
         </span>
         {selected ? <HiCheck className="h-3.5 w-3.5 shrink-0 text-[var(--notion-text)]" /> : null}
@@ -932,6 +937,11 @@ const WorkbenchModelSelector: React.FC<WorkbenchModelSelectorProps> = ({
           <span className="truncate text-[13px] font-medium text-[var(--model-offer-text)]">
             {model.label}
           </span>
+          {model.visionRelay && !model.capabilities.includes('vision') ? (
+            <span className="shrink-0 whitespace-nowrap text-[11px] font-medium leading-none text-[var(--notion-text-faint)]">
+              {t(($) => $.workbench.visionRelay)}
+            </span>
+          ) : null}
         </span>
         {discount && <ModelDiscountTag>{discount}</ModelDiscountTag>}
         {selected && <HiCheck className="h-3.5 w-3.5 shrink-0 text-[var(--notion-text)]" />}
@@ -1476,7 +1486,9 @@ const WorkbenchModelSelector: React.FC<WorkbenchModelSelectorProps> = ({
               <ModelInspectorDetail label={t(($) => $.workbench.vision)}>
                 {model.capabilities.includes('vision')
                   ? t(($) => $.workbench.supported)
-                  : t(($) => $.workbench.notSupported)}
+                  : 'visionRelay' in model && model.visionRelay
+                    ? t(($) => $.workbench.visionRelaySupported)
+                    : t(($) => $.workbench.notSupported)}
               </ModelInspectorDetail>
               {!free && (
                 <ModelInspectorDetail label={t(($) => $.workbench.modelBillingMethod)}>
