@@ -1,5 +1,5 @@
 {
-  "publishedThrough": 25,
+  "publishedThrough": 26,
   "migrations": [
     {
       "version": 1,
@@ -150,6 +150,12 @@
       "name": "partner_memory",
       "file": "025_partner_memory.ts",
       "sha256": "d8e9f00565b45f29d13b7e69299b0af3ff49444543ad7b842a07029afe45a768"
+    },
+    {
+      "version": 26,
+      "name": "chat_background",
+      "file": "026_chat_background.ts",
+      "sha256": "78b3a773b48138c0fb2eccb59e5d98a2ed3950b5600db5c454ce2a04fd69b8f4"
     }
   ]
 }
