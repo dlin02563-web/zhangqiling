@@ -1062,9 +1062,18 @@ export class ChatRunService {
 
   private async buildRunSnapshot(run: AiRunRecord) {
     const records = await this.deps.chatMessageLogStore.listByRun(run.id)
+    // 推理原文不进列表查询：只在快照需要展示时按轮次一次性取回。
+    const reasoningByRecordId =
+      await this.deps.chatMessageLogStore.listReasoningByRecordIds(
+        records.map((record) => record.id)
+      )
+    const recordsWithReasoning = records.map((record) => {
+      const reasoning = reasoningByRecordId.get(record.id)
+      return reasoning ? { ...record, reasoning } : record
+    })
     return {
       run,
-      messageLogRecords: records,
+      messageLogRecords: recordsWithReasoning,
       pendingApproval: run.pendingApproval,
       pendingInteraction: run.pendingInteraction
     }
