@@ -418,7 +418,8 @@ describe('sqlite storage core and stores', () => {
       { version: 23, name: 'app_theme' },
       { version: 24, name: 'office_diff_preference' },
       { version: 25, name: 'partner_memory' },
-      { version: 26, name: 'chat_background' }
+      { version: 26, name: 'chat_background' },
+      { version: 27, name: 'desk_pet' }
     ])
 
     const legacyTables = sqlite
@@ -449,6 +450,7 @@ describe('sqlite storage core and stores', () => {
     expect(saved).toEqual({
       openOfficeDiffInWps: false,
       systemNotificationsEnabled: false,
+      deskPetEnabled: true,
       knowledgeIndexSpeed: 'fast',
       language: 'system',
       theme: 'dark',
@@ -458,6 +460,7 @@ describe('sqlite storage core and stores', () => {
     expect(await settingsStore.get()).toEqual({
       openOfficeDiffInWps: false,
       systemNotificationsEnabled: false,
+      deskPetEnabled: true,
       knowledgeIndexSpeed: 'fast',
       language: 'system',
       theme: 'dark',

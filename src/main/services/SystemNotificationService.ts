@@ -17,6 +17,7 @@ type SystemNotificationServiceDeps = {
   createNotification?: (options: Electron.NotificationConstructorOptions) => NotificationLike
   isSupported?: () => boolean
   notificationIcon?: string
+  onRunStatus?: (status: 'completed' | 'failed' | 'cancelled' | 'waiting_human') => void
 }
 
 const STATUS_KEYS = {
@@ -55,6 +56,13 @@ export class SystemNotificationService {
     interactionId?: string
   ): Promise<void> {
     const settings = await this.deps.settingsStore.get()
+    // The desk-pet run state follows the run itself, not the notification
+    // preference, so report the status before the notification gate below.
+    try {
+      this.deps.onRunStatus?.(status)
+    } catch {
+      // A desk-pet failure must never block the system notification.
+    }
     if (!settings.systemNotificationsEnabled) return
     if (!(this.deps.isSupported || Notification.isSupported)()) return
 

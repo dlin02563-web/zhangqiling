@@ -15,6 +15,7 @@ const SETTINGS_ROW_ID = 'singleton'
 type AppSettingsRow = {
   open_office_diff_in_wps: number
   system_notifications_enabled: number
+  desk_pet_enabled: number
   knowledge_index_speed: string
   language: string
   theme: string
@@ -58,6 +59,7 @@ export class AppSettingsStore {
     return {
       openOfficeDiffInWps: row.open_office_diff_in_wps !== 0,
       systemNotificationsEnabled: row.system_notifications_enabled !== 0,
+      deskPetEnabled: row.desk_pet_enabled !== 0,
       knowledgeIndexSpeed: normalizeIndexSpeed(row.knowledge_index_speed),
       language,
       theme,
@@ -85,6 +87,9 @@ export class AppSettingsStore {
     ) {
       throw new AppSettingsError('invalid_notification_setting')
     }
+    if (patch.deskPetEnabled !== undefined && typeof patch.deskPetEnabled !== 'boolean') {
+      throw new AppSettingsError('invalid_desk_pet_setting')
+    }
     if (patch.openOfficeDiffInWps !== undefined && typeof patch.openOfficeDiffInWps !== 'boolean')
       throw new Error('Invalid Office diff preference')
     await this.get()
@@ -94,6 +99,7 @@ export class AppSettingsStore {
       UPDATE app_settings SET
         open_office_diff_in_wps = COALESCE(@officeDiff, open_office_diff_in_wps),
         system_notifications_enabled = COALESCE(@notifications, system_notifications_enabled),
+        desk_pet_enabled = COALESCE(@deskPet, desk_pet_enabled),
         knowledge_index_speed = COALESCE(@speed, knowledge_index_speed),
         language = COALESCE(@language, language),
         theme = COALESCE(@theme, theme),
@@ -111,6 +117,8 @@ export class AppSettingsStore {
             : patch.systemNotificationsEnabled
               ? 1
               : 0,
+        deskPet:
+          patch.deskPetEnabled === undefined ? null : patch.deskPetEnabled ? 1 : 0,
         speed: patch.knowledgeIndexSpeed ?? null,
         language: patch.language ?? null,
         theme: patch.theme ?? null,

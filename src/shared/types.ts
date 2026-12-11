@@ -1344,6 +1344,7 @@ export type HumanStepResultStatus = 'ok' | 'error'
 export type AppSettings = {
   openOfficeDiffInWps: boolean
   systemNotificationsEnabled: boolean
+  deskPetEnabled: boolean
   knowledgeIndexSpeed: KnowledgeIndexSpeed
   language: AppLanguage
   theme: AppTheme

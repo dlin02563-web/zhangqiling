@@ -24,6 +24,7 @@ import { isWpsApplication, type OpenFileReviewLocationRequest } from '../../shar
 import { notifyWpsFileOpened } from '../services/wps/officeFileWriteNotify'
 import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron'
 import type { SystemNotificationService } from '../services/SystemNotificationService'
+import type { DeskPetService } from '../services/deskpet/DeskPetService'
 import type { TelemetryService } from '../services/telemetry/TelemetryService'
 import type { AppErrorLogService } from '../services/logging/AppErrorLogService'
 import type { OpenDialogOptions } from 'electron'
@@ -286,6 +287,7 @@ export function registerHandlers(services: {
   webCrawlerService?: WebCrawlerService
   recordLlmIo?: (record: AiLlmIoRecord) => void
   systemNotificationService?: SystemNotificationService
+  deskPetService?: DeskPetService
   telemetryService?: TelemetryService
   errorLogService?: AppErrorLogService
 }) {
@@ -487,6 +489,9 @@ export function registerHandlers(services: {
     },
     onRunTerminal: async (run, status) => {
       await services.systemNotificationService?.notifyRunTerminal(run, status)
+    },
+    onRunStarted: () => {
+      services.deskPetService?.setState('working')
     },
     onQuestionRequired: async (run, interactionId) => {
       await services.systemNotificationService?.notifyRunQuestion(run, interactionId)
@@ -3729,6 +3734,7 @@ export function registerHandlers(services: {
       console.error('[APP-SETTINGS-GET] Error:', e)
       return {
         systemNotificationsEnabled: true,
+        deskPetEnabled: true,
         knowledgeIndexSpeed: 'slow',
         language: 'system',
         theme: getAppRuntime().theme,
@@ -3750,6 +3756,9 @@ export function registerHandlers(services: {
       }
       const saved = await appSettingsStore.save(settings)
       if (previous.theme !== saved.theme) setAppThemePreference(saved.theme)
+      if (previous.deskPetEnabled !== saved.deskPetEnabled) {
+        services.deskPetService?.setEnabled(saved.deskPetEnabled)
+      }
       if (previous.knowledgeIndexSpeed !== saved.knowledgeIndexSpeed) {
         if (services.embeddingModelService) {
           await services.embeddingModelService.applyIndexSpeed(saved.knowledgeIndexSpeed)

@@ -139,6 +139,7 @@ type ChatRunServiceDeps = {
     run: AiRunRecord,
     status: Extract<AiRunRecord['status'], 'completed' | 'failed' | 'cancelled'>
   ) => void | Promise<void>
+  onRunStarted?: (run: AiRunRecord) => void | Promise<void>
   onQuestionRequired?: (run: AiRunRecord, interactionId: string) => void | Promise<void>
 }
 
@@ -1204,6 +1205,11 @@ export class ChatRunService {
       pendingUserMessageSubmissions: new Set()
     }
     this.activeRuns.set(runId, activeRun)
+    try {
+      await this.deps.onRunStarted?.(run)
+    } catch {
+      // A run-started observer must never break the run itself.
+    }
     if (managed?.session.aborted) await this.stopRun(activeRun)
 
     if (this.deps.autoStartRuns !== false) {
