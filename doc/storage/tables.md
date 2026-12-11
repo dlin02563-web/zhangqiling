@@ -142,15 +142,16 @@ Workbench 单例 UI。
 
 主子会话使用相同格式的不可变消息转录。
 
-| 字段          | 类型      | 说明                                            |
-| ------------- | --------- | ----------------------------------------------- |
-| `id`          | TEXT PK   | 条目 id                                         |
-| `partner_id`  | TEXT      | 伙伴 id，级联删除                               |
-| `run_id`      | TEXT      | 所属 run                                        |
-| `subagent_id` | TEXT NULL | 空为主会话；子会话外键，子会话删除级联清理      |
-| `seq`         | INTEGER   | 各自会话内顺序，跨 run 连续                     |
-| `entry_json`  | TEXT      | 消息正文、引用与附件快照，工具消息及 annotation |
-| `created_at`  | INTEGER   | 创建时间                                        |
+| 字段             | 类型      | 说明                                               |
+| ---------------- | --------- | -------------------------------------------------- |
+| `id`             | TEXT PK   | 条目 id                                            |
+| `partner_id`     | TEXT      | 伙伴 id，级联删除                                  |
+| `run_id`         | TEXT      | 所属 run                                           |
+| `subagent_id`    | TEXT NULL | 空为主会话；子会话外键，子会话删除级联清理         |
+| `seq`            | INTEGER   | 各自会话内顺序，跨 run 连续                        |
+| `entry_json`     | TEXT      | 消息正文、引用与附件快照，工具消息及 annotation    |
+| `reasoning_text` | TEXT NULL | 助手消息的模型推理原文；列表查询不取，按轮次懒加载 |
+| `created_at`     | INTEGER   | 创建时间                                           |
 
 ### `ai_run`
 
