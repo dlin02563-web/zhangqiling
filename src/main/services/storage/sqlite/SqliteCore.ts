@@ -26,6 +26,7 @@ import { officeDiffPreferenceMigration } from './migrations/024_office_diff_pref
 import { partnerMemoryMigration } from './migrations/025_partner_memory'
 import { chatBackgroundMigration } from './migrations/026_chat_background'
 import { messageReasoningMigration } from './migrations/027_message_reasoning'
+import { deskPetMigration } from './migrations/028_desk_pet'
 import { appThemeMigration } from './migrations/023_app_theme'
 
 import { userSkillsMigration } from './migrations/019_user_skills'
@@ -63,10 +64,11 @@ const MIGRATIONS: readonly Migration[] = [
   officeDiffPreferenceMigration,
   partnerMemoryMigration,
   chatBackgroundMigration,
-  messageReasoningMigration
+  messageReasoningMigration,
+  deskPetMigration
 ]
 
-export const CURRENT_SCHEMA_VERSION = 27
+export const CURRENT_SCHEMA_VERSION = 28
 
 const MIGRATION_NAME_ALIASES = new Map<number, ReadonlySet<string>>([
   [2, new Set(['workspace_change_sets'])]

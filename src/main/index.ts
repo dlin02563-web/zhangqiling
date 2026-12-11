@@ -43,6 +43,7 @@ import { getModelsPath, syncUserDataPathFromElectron } from './utils/paths'
 import { EmbeddingModelService } from './services/vector/EmbeddingModelService'
 import { terminalSessionManager } from './services/ai/human/tools/terminal/TerminalSessionManager'
 import { AppShutdownCoordinator } from './services/AppShutdownCoordinator'
+import { DeskPetService } from './services/deskpet/DeskPetService'
 import { SystemNotificationService } from './services/SystemNotificationService'
 import { TelemetryService } from './services/telemetry/TelemetryService'
 import { AppErrorLogService } from './services/logging/AppErrorLogService'
@@ -86,6 +87,7 @@ let quitAfterShutdown = false
 let shutdownRequested = false
 let rendererFlushSequence = 0
 let mainAppWindow: BrowserWindow | undefined
+let deskPetService: DeskPetService | undefined
 let appTray: AppTray | undefined
 let deliverDesktopLink: ((link: string) => void) | undefined
 let focusOnShow = false
@@ -136,7 +138,12 @@ const prepareAppShutdown = async (): Promise<void> => {
   shutdownRequested = true
   if (developmentRendererUrl) cancelDomesticDesktopAuthorization()
   if (appStartupStatus.mode === 'normal') {
-    await Promise.all(BrowserWindow.getAllWindows().map(requestRendererWorkbenchFlush))
+    const deskPetWindow = deskPetService?.getWindow()
+    await Promise.all(
+      BrowserWindow.getAllWindows()
+        .filter((window) => window !== deskPetWindow)
+        .map(requestRendererWorkbenchFlush)
+    )
   }
   const failures = await shutdownCoordinator.shutdown()
   for (const failure of failures) {
@@ -299,6 +306,11 @@ function createWindow(): BrowserWindow {
   mainAppWindow = mainWindow
   mainWindow.on('closed', () => {
     if (mainAppWindow === mainWindow) mainAppWindow = undefined
+    // The main window decides the app lifetime: on Windows/Linux the app
+    // quits when it closes, even though the desk-pet window may still exist.
+    if (process.platform !== 'darwin' && !quitAfterShutdown && !shutdownRequested) {
+      app.quit()
+    }
   })
   if (process.platform === 'darwin') {
     attachDarwinLiveResizeThrottle(mainWindow)
@@ -561,7 +573,7 @@ if (!singleInstanceLock) {
       markStartup('window created (update required)')
       appUpdateService.checkForUpdatesOnLaunch()
       app.on('activate', () => {
-        if (BrowserWindow.getAllWindows().length === 0) createWindow()
+        if (!mainAppWindow || mainAppWindow.isDestroyed()) createWindow()
       })
       return
     }
@@ -601,6 +613,12 @@ if (!singleInstanceLock) {
     applyAppearance()
     appStartupStatus = { mode: 'normal', ...getAppRuntime() }
     initializeAppMenu()
+    deskPetService = new DeskPetService({
+      enabled: appSettings.deskPetEnabled,
+      getMainWindow: () => mainAppWindow ?? null,
+      developmentRendererUrl
+    })
+    deskPetService.initialize()
     embeddingRuntimeClient.setThreadBudget(resolveOrtThreadBudget(appSettings.knowledgeIndexSpeed))
     const embeddingModelService = new EmbeddingModelService({
       indexJobStore: storageService.workspaceIndexJob,
@@ -634,9 +652,13 @@ if (!singleInstanceLock) {
     })
     const systemNotificationService = new SystemNotificationService({
       settingsStore: storageService.appSettings,
-      getMainWindow: () => BrowserWindow.getAllWindows()[0] || null,
+      getMainWindow: () => mainAppWindow ?? null,
       createMainWindow: () => createWindow(),
-      notificationIcon: icon
+      notificationIcon: icon,
+      onRunStatus: (status) => {
+        // 'cancelled' has no pet image: a cancelled run returns to idle.
+        deskPetService?.setState(status === 'cancelled' ? 'idle' : status)
+      }
     })
     const cdpEndpointService = new CdpEndpointService()
     const browserEmbedService = new BrowserEmbedService(
@@ -682,6 +704,7 @@ if (!singleInstanceLock) {
       browserEmbedService,
       webCrawlerService,
       systemNotificationService,
+      deskPetService,
       telemetryService,
       errorLogService,
       recordLlmIo:
@@ -764,6 +787,10 @@ if (!singleInstanceLock) {
       name: 'workbench-renderer-state',
       dispose: () => requestRendererWorkbenchFlush(mainWindow)
     })
+    shutdownCoordinator.register({
+      name: 'desk-pet',
+      dispose: () => deskPetService?.dispose()
+    })
 
     vectorModelDownloadService
       .initialize()
@@ -772,7 +799,7 @@ if (!singleInstanceLock) {
     app.on('activate', function () {
       // On macOS it's common to re-create a window in the app when the
       // dock icon is clicked and there are no other windows open.
-      if (BrowserWindow.getAllWindows().length === 0) createWindow()
+      if (!mainAppWindow || mainAppWindow.isDestroyed()) createWindow()
     })
   }).catch((error) => {
     // 打一条明确的启动失败标记，再抛回去让全局 unhandledRejection 落到 app.log。

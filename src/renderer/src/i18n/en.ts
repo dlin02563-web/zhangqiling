@@ -349,6 +349,8 @@ export const en = {
     aiTaskNotifications: 'AI task notifications',
     sendDesktopNotificationsWhenAiTasksSucceedFailOr:
       'Send system notifications when tasks succeed, fail, are canceled, or need your answer.',
+    deskPet: 'Desktop pet',
+    deskPetDescription: 'Show a desktop pet; click it to return to the main window.',
     errorLog: 'Error log',
     runtimeAndIndexingErrorsAreLoggedLocallyShareApp:
       'Open the log folder to find app.log for troubleshooting.',

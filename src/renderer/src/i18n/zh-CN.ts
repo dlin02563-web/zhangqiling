@@ -331,6 +331,8 @@ export const zh = {
     aiTaskNotifications: 'AI 运行通知',
     sendDesktopNotificationsWhenAiTasksSucceedFailOr:
       '任务成功、失败、取消或等待回答时发送系统通知。',
+    deskPet: '桌宠',
+    deskPetDescription: '在桌面显示桌宠，点一下可回到主窗口。',
     errorLog: '错误日志',
     runtimeAndIndexingErrorsAreLoggedLocallyShareApp: '打开日志目录，获取 app.log 排查问题。',
     openErrorLogDirectory: '打开错误日志目录',

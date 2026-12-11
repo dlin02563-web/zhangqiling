@@ -74,6 +74,31 @@ const GeneralSettingsPanel: React.FC = () => {
     }
   }
 
+  const updateDeskPet = async (enabled: boolean): Promise<void> => {
+    if (!settings || saving) return
+    const previous = settings
+    const next = { ...settings, deskPetEnabled: enabled }
+    setSettings(next)
+    setSaving(true)
+    try {
+      const response = await window.api.appSettingsSave({ deskPetEnabled: enabled })
+      if (!response.success)
+        throw new Error(
+          normalizeUserFacingError(response.error, '') || t(($) => $.common.couldNotSave)
+        )
+      setSettings(response.settings || next)
+    } catch (error) {
+      setSettings(previous)
+      message.error(
+        error instanceof Error
+          ? normalizeUserFacingError(error.message)
+          : t(($) => $.common.couldNotSave)
+      )
+    } finally {
+      setSaving(false)
+    }
+  }
+
   const updatePreference = async (patch: Partial<AppSettings>): Promise<void> => {
     if (!settings || saving) return
     setSaving(true)
@@ -321,6 +346,18 @@ const GeneralSettingsPanel: React.FC = () => {
             onChange={(enabled) => void updateNotifications(enabled)}
             data-testid={settingsSelectors.systemNotificationsSwitch}
             aria-label={t(($) => $.settings.aiTaskNotifications)}
+          />
+        </SettingsRow>
+        <SettingsRow
+          title={t(($) => $.settings.deskPet)}
+          description={t(($) => $.settings.deskPetDescription)}
+        >
+          <Switch
+            checked={settings?.deskPetEnabled ?? false}
+            loading={!settings || saving}
+            onChange={(enabled) => void updateDeskPet(enabled)}
+            data-testid="settings-desk-pet-switch"
+            aria-label={t(($) => $.settings.deskPet)}
           />
         </SettingsRow>
         <SettingsRow

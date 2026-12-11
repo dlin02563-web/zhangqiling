@@ -30,6 +30,7 @@ const OPEN_WITH_RESOURCE_DIR = path.join(ROOT, 'resources', 'open-with')
 const WPS_ADDON_RESOURCE_DIR = path.join(ROOT, 'resources', 'wps-addon')
 const APP_ICON_PATH = path.join(ROOT, 'resources', 'icon.png')
 const TRAY_ICON_PATH = path.join(ROOT, 'resources', 'tray-icon.png')
+const DESK_PET_RESOURCE_DIR = path.join(ROOT, 'resources', 'desk-pet')
 const VC_REDIST_DIR = path.join(ROOT, 'build', 'vc-redist', 'win-x64')
 const RUNTIME_TRACE_POLICY_PATH = path.join(ROOT, 'build', 'runtime-trace-policy.json')
 const RUNTIME_TRACE_REPORT_PATH = path.join(ROOT, 'release-stage', 'runtime-trace-report.json')
@@ -520,6 +521,15 @@ const main = async () => {
   // copies the packaged app resolves them to a path that does not exist.
   fs.copyFileSync(APP_ICON_PATH, path.join(STAGE_DIR, 'resources', 'icon.png'))
   fs.copyFileSync(TRAY_ICON_PATH, path.join(STAGE_DIR, 'resources', 'tray-icon.png'))
+  // Desk-pet images ship via extraResources too, but the directory only
+  // exists once the images are generated, so copy it when present.
+  if (fs.existsSync(DESK_PET_RESOURCE_DIR)) {
+    fs.cpSync(DESK_PET_RESOURCE_DIR, path.join(STAGE_DIR, 'resources', 'desk-pet'), {
+      recursive: true,
+      force: true,
+      verbatimSymlinks: true
+    })
+  }
   fs.rmSync(path.join(STAGE_DIR, 'resources', 'web_crawler_sidecar', 'bin', '.source.sha256'), {
     force: true
   })
