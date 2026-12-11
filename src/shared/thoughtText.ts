@@ -24,3 +24,19 @@ export function* assistantProcessTextInLog(
     }
   }
 }
+
+/**
+ * Yields persisted model reasoning attached to assistant log entries.
+ * Reasoning lives in the reasoning_text column (never in entry_json) and is
+ * only loaded with the run snapshot; entries without reasoning yield nothing,
+ * so old data renders exactly as before.
+ */
+export function* assistantReasoningInLog(
+  records: readonly Pick<ChatMessageLogRecord, 'entry' | 'seq' | 'createdAt' | 'reasoning'>[]
+) {
+  for (const record of records) {
+    if (record.entry.kind !== 'assistant') continue
+    const text = normalizeThoughtText(record.reasoning ?? '')
+    if (text) yield { record, text }
+  }
+}
