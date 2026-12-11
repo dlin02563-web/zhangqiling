@@ -14,20 +14,47 @@ type ChatMessageLogRow = {
   run_id?: unknown
   seq?: unknown
   entry_json?: unknown
+  /** 助手消息的模型推理原文；列表查询不取，只按需懒加载。 */
+  reasoning_text?: unknown
   created_at?: unknown
 }
+
+/** 列表查询的列：不含 reasoning_text，避免长推理拖慢会话打开。 */
+const LOG_COLUMNS_WITHOUT_REASONING =
+  'id, partner_id, subagent_id, run_id, seq, entry_json, created_at'
 
 const toMessageLogRecord = (row: ChatMessageLogRow): ChatMessageLogRecord | null => {
   const entry = parseJsonObject<ChatMessageLogEntry>(row.entry_json)
   if (!entry) return null
+  const reasoningText =
+    typeof row.reasoning_text === 'string' && row.reasoning_text.trim()
+      ? row.reasoning_text
+      : undefined
   return {
     id: toRequiredString(row.id),
     partnerId: toRequiredString(row.partner_id),
     runId: toRequiredString(row.run_id),
     seq: toRequiredNumber(row.seq),
     entry,
+    ...(reasoningText ? { reasoning: reasoningText } : {}),
     createdAt: toRequiredNumber(row.created_at)
   }
+}
+
+/** 助手条目的推理原文只存 reasoning_text 列，不进 entry_json。 */
+const toReasoningText = (entry: ChatMessageLogEntry): string | null => {
+  if (entry.kind !== 'assistant') return null
+  const reasoning = entry.reasoning?.trim()
+  return reasoning ? reasoning : null
+}
+
+const toStoredEntryJson = (entry: ChatMessageLogEntry): string | null => {
+  if (entry.kind !== 'assistant' || entry.reasoning === undefined) {
+    return jsonStringify(entry)
+  }
+  const { reasoning: _reasoning, ...stored } = entry
+  void _reasoning
+  return jsonStringify(stored)
 }
 
 export type MessageLogScope = { partnerId: string; subagentId?: string }
@@ -62,8 +89,8 @@ export class ChatMessageLogStore {
       const startSeq = toRequiredNumber(nextSeqRow.next_seq, 1)
       const insert = this.sqlite.prepare(
         `
-        INSERT INTO chat_session_message_log (id, partner_id, subagent_id, run_id, seq, entry_json, created_at)
-        VALUES (@id, @partner_id, @subagent_id, @run_id, @seq, @entry_json, @created_at)
+        INSERT INTO chat_session_message_log (id, partner_id, subagent_id, run_id, seq, entry_json, reasoning_text, created_at)
+        VALUES (@id, @partner_id, @subagent_id, @run_id, @seq, @entry_json, @reasoning_text, @created_at)
       `
       )
       const baseCreatedAt = input.createdAt != null ? input.createdAt : Date.now()
@@ -84,7 +111,8 @@ export class ChatMessageLogStore {
           subagent_id: input.subagentId || null,
           run_id: record.runId,
           seq: record.seq,
-          entry_json: jsonStringify(record.entry),
+          entry_json: toStoredEntryJson(record.entry),
+          reasoning_text: toReasoningText(record.entry),
           created_at: record.createdAt
         })
         records.push(record)
@@ -96,7 +124,7 @@ export class ChatMessageLogStore {
   public async list(partnerId: string, subagentId?: string): Promise<ChatMessageLogRecord[]> {
     const rows = this.sqlite
       .prepare(
-        'SELECT * FROM chat_session_message_log WHERE partner_id = ? AND subagent_id IS ? ORDER BY seq ASC'
+        `SELECT ${LOG_COLUMNS_WITHOUT_REASONING} FROM chat_session_message_log WHERE partner_id = ? AND subagent_id IS ? ORDER BY seq ASC`
       )
       .all(partnerId, subagentId || null) as ChatMessageLogRow[]
     return rows
@@ -120,7 +148,7 @@ export class ChatMessageLogStore {
     const placeholders = ids.map(() => '?').join(', ')
     const rows = this.sqlite
       .prepare(
-        `SELECT * FROM chat_session_message_log
+        `SELECT ${LOG_COLUMNS_WITHOUT_REASONING} FROM chat_session_message_log
          WHERE partner_id = ? AND subagent_id IS NULL AND run_id IN (${placeholders})
          ORDER BY seq ASC`
       )
@@ -163,7 +191,7 @@ export class ChatMessageLogStore {
     const rows = this.sqlite
       .prepare(
         `
-        SELECT * FROM chat_session_message_log
+        SELECT ${LOG_COLUMNS_WITHOUT_REASONING} FROM chat_session_message_log
         WHERE partner_id = @partner_id
           AND subagent_id IS @subagent_id
           AND (@before IS NULL OR seq < @before)
@@ -184,11 +212,38 @@ export class ChatMessageLogStore {
 
   public async listByRun(runId: string): Promise<ChatMessageLogRecord[]> {
     const rows = this.sqlite
-      .prepare('SELECT * FROM chat_session_message_log WHERE run_id = ? ORDER BY seq ASC')
+      .prepare(
+        `SELECT ${LOG_COLUMNS_WITHOUT_REASONING} FROM chat_session_message_log WHERE run_id = ? ORDER BY seq ASC`
+      )
       .all(runId) as ChatMessageLogRow[]
     return rows
       .map(toMessageLogRecord)
       .filter((record): record is ChatMessageLogRecord => record !== null)
+  }
+
+  /**
+   * 按记录 id 批量取推理原文：只在轮次快照需要展示推理区时调用，
+   * 一次查询覆盖一轮的全部记录；无推理内容的记录不在返回结果里。
+   */
+  public async listReasoningByRecordIds(
+    recordIds: readonly string[]
+  ): Promise<Map<string, string>> {
+    const ids = recordIds.map((id) => String(id || '').trim()).filter(Boolean)
+    const result = new Map<string, string>()
+    if (ids.length === 0) return result
+    const placeholders = ids.map(() => '?').join(', ')
+    const rows = this.sqlite
+      .prepare(
+        `SELECT id, reasoning_text FROM chat_session_message_log
+         WHERE id IN (${placeholders}) AND reasoning_text IS NOT NULL`
+      )
+      .all(...ids) as Array<{ id?: unknown; reasoning_text?: unknown }>
+    for (const row of rows) {
+      if (typeof row.id !== 'string' || typeof row.reasoning_text !== 'string') continue
+      if (!row.reasoning_text.trim()) continue
+      result.set(row.id, row.reasoning_text)
+    }
+    return result
   }
 
   public async deleteByPartner(partnerId: string): Promise<void> {
