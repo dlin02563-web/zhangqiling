@@ -25,6 +25,7 @@ import { cacheModelIcons, resolveCachedIconUrls } from './modelIconCache'
 import { getUserDataPath } from '../../utils/paths'
 import { buildDesktopAppGatewayHeaders } from '../officialApi/appClient'
 import { ensureFreeModelToken, readJwtExpiryMs } from '../officialApi/freeModelToken'
+import { serviceFetch } from '../../utils/serviceFetch'
 
 const CACHE_FILE_NAME = 'free-models-catalog.json'
 const FETCH_TIMEOUT_MS = 15_000
@@ -300,7 +301,7 @@ export class FreeModelCatalogService {
         this.context.serviceRoute,
         domestic ? '/api/v2/free' : '/api/v1/free'
       )
-      const response = await fetch(url, {
+      const response = await serviceFetch(url, {
         method: 'GET',
         redirect: 'error',
         headers: {

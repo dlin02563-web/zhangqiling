@@ -23,6 +23,7 @@ import { parseEffort } from '../../../shared/llmEffort'
 import { cacheModelIcons, resolveCachedIconUrls } from './modelIconCache'
 import { getUserDataPath } from '../../utils/paths'
 import { buildDesktopAppGatewayHeaders } from '../officialApi/appClient'
+import { serviceFetch } from '../../utils/serviceFetch'
 
 const CACHE_FILE_NAME = 'preset-models-catalog.json'
 const FETCH_TIMEOUT_MS = 15_000
@@ -250,7 +251,7 @@ export class PresetModelCatalogService {
         this.context.serviceRoute,
         domestic ? '/api/v1/model-catalog' : '/api/v1/preset-models'
       )
-      const response = await fetch(url, {
+      const response = await serviceFetch(url, {
         method: 'GET',
         redirect: 'error',
         headers: {

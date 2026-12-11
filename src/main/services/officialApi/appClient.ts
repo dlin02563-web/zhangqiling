@@ -1,6 +1,7 @@
 import { getAppRuntime, getOfficialAppKey, routeForServiceUrl, serviceApiUrl, usesLocalService } from '../app/AppRuntime'
 import { isFreeModelApiUrl, isFreeModelExecutionId } from '../../../shared/freeModels'
 import { createHmac, createHash, randomUUID } from 'node:crypto'
+import { serviceFetch } from '../../utils/serviceFetch'
 
 export const APP_CLIENT_HEADER = 'x-ncurator-client'
 export const APP_TIMESTAMP_HEADER = 'x-ncurator-timestamp'
@@ -108,7 +109,7 @@ export const createFreeModelFetch = (baseUrl?: string): typeof fetch => {
     }
 
     const execute = async (): Promise<Response> =>
-      await fetch(url, {
+      await serviceFetch(url, {
         method,
         redirect: 'error',
         headers,

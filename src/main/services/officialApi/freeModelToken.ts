@@ -1,5 +1,6 @@
 import { getAppRuntime, routeForServiceUrl, serviceApiUrl } from '../app/AppRuntime'
 import { buildDesktopAppGatewayHeaders, getDesktopAppSecret } from './appClient'
+import { serviceFetch } from '../../utils/serviceFetch'
 
 const REFRESH_SKEW_MS = 5 * 60_000
 
@@ -73,7 +74,7 @@ export const refreshFreeModelToken = async (
         body
       })
     }
-    const response = await fetch(tokenUrl, {
+    const response = await serviceFetch(tokenUrl, {
       method: 'POST',
       redirect: 'error',
       headers,

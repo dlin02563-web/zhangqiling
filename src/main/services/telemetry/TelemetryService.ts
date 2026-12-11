@@ -8,6 +8,7 @@ import { getAppRuntime } from '../app/AppRuntime'
 import { FreeModelCatalogService } from '../llm/FreeModelCatalogService'
 import { PresetModelCatalogService } from '../llm/PresetModelCatalogService'
 import { buildDesktopAppGatewayHeaders } from '../officialApi/appClient'
+import { serviceFetch } from '../../utils/serviceFetch'
 
 export type TelemetryEventName = 'app_started' | 'message_submitted' | 'run_finished'
 export type TelemetryFailureCode = 'llm_request_failed' | 'output_truncated' | 'input_too_long' | 'runtime_limit' | 'internal_error' | 'unexpected_error' | 'process_interrupted'
@@ -296,7 +297,7 @@ export class TelemetryService {
     const fallback = { retryAfterMs: RETRY_BACKOFF_MS }
     try {
       const body = JSON.stringify(event)
-      const response = await fetch(this.endpoint, {
+      const response = await serviceFetch(this.endpoint, {
         method: 'POST',
         redirect: 'error',
         headers: {

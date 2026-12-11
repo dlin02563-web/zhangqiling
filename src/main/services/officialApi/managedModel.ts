@@ -9,6 +9,7 @@ import { isProviderFailureCode, providerFailure, providerFailureMessage } from '
 import { classifyManagedLlmRetry, ManagedModelConcurrencyRejection, NON_REPLAYABLE_MANAGED_CODES } from '../ai/llmRetry'
 import { buildDesktopAppGatewayHeaders } from './appClient'
 import { currentDomesticDesktopAccount } from './desktopAccount'
+import { serviceFetch } from '../../utils/serviceFetch'
 
 const endpoint = '/api/v2/managed'
 const resultEvent = 'ncurator.result'
@@ -282,7 +283,7 @@ function managedStream(response: Response, requestId: string, scope: Scope, allo
 }
 
 export function createManagedModelFetch(config: LlmRuntimeConfig, deps: Dependencies = {
-  fetch: globalThis.fetch, wait: (ms, signal) => delay(ms, undefined, { signal })
+  fetch: serviceFetch, wait: (ms, signal) => delay(ms, undefined, { signal })
 }): typeof fetch {
   const id = managedModelEntryId(config.id)
   if (!id || getAppRuntime().distribution !== 'domestic') throw failure('model_not_found')

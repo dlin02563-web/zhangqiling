@@ -5,6 +5,7 @@ import { shell } from 'electron'
 import type { DesktopAccountSnapshot, DesktopWallet } from '../../../shared/desktopAccount'
 import { MANAGED_MODELS_PATH, parseManagedModels, type ManagedModelsResult } from '../../../shared/managedModels'
 import { getUserDataPath } from '../../utils/userDataPath'
+import { serviceFetch } from '../../utils/serviceFetch'
 import { getAppRuntime, serviceApiUrl, serviceWebUrl } from '../app/AppRuntime'
 import { buildDesktopAppGatewayHeaders } from './appClient'
 import type { DesktopCallbackListener } from './desktopLoopback'
@@ -622,7 +623,7 @@ export async function readManagedModels(account: DesktopAccount, refresh = true)
 
 async function fetchManagedModels(scope: ReturnType<DesktopAccount['managedCallScope']>): Promise<ManagedModelsResult> {
   const url = serviceApiUrl('domestic', MANAGED_MODELS_PATH)
-  const get = (token: string) => fetch(url, {
+  const get = (token: string) => serviceFetch(url, {
     headers: { ...buildDesktopAppGatewayHeaders({ url, method: 'GET' }), authorization: 'Bearer ' + token },
     cache: 'no-store', redirect: 'error', signal: AbortSignal.any([scope.session, AbortSignal.timeout(10_000)])
   })
@@ -652,7 +653,7 @@ export function createDomesticDesktopAccount(changed: (snapshot: DesktopAccountS
       if (body) headers.set('content-type', 'application/json')
       if (bearer) headers.set('authorization', 'Bearer ' + bearer)
       const timeout = AbortSignal.timeout(route === 'receipt' || route === 'abandon' ? 4_000 : 15_000)
-      const response = await fetch(url, { method, body, headers, redirect: 'error',
+      const response = await serviceFetch(url, { method, body, headers, redirect: 'error',
         cache: 'no-store', signal: signal ? AbortSignal.any([signal, timeout]) : timeout })
       const result = await response.json()
       if (lookup && response.status === 404 && result?.error === 'not_found') return { status: 'not_found' }
