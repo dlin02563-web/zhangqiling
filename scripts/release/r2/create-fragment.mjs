@@ -25,18 +25,18 @@ const definitions = {
     metadata: 'latest.yml',
     signature: undefined,
     assets: (version) => [
-      [`${name}-${version}-Windows-x64.exe`, 'Ncurator-windows-x64.exe', 'installer'],
-      [`${name}-${version}-Windows-x64.exe.blockmap`, 'Ncurator-windows-x64.exe.blockmap', 'update']
+      [`${name}-${version}-Windows-x64.exe`, 'zhangqiling-windows-x64.exe', 'installer'],
+      [`${name}-${version}-Windows-x64.exe.blockmap`, 'zhangqiling-windows-x64.exe.blockmap', 'update']
     ]
   },
   'macos-arm64': {
     metadata: 'latest-mac.yml',
     signature: 'mac-update-signature.txt',
     assets: (version) => [
-      [`${name}-${version}-macos-arm64.dmg`, 'Ncurator-mac-arm64.dmg', 'installer'],
-      ['Ncurator-mac-arm64.dmg.blockmap', 'Ncurator-mac-arm64.dmg.blockmap', 'update'],
-      ['Ncurator-mac-arm64.zip', 'Ncurator-mac-arm64.zip', 'update'],
-      ['Ncurator-mac-arm64.zip.blockmap', 'Ncurator-mac-arm64.zip.blockmap', 'update']
+      [`${name}-${version}-macos-arm64.dmg`, 'zhangqiling-mac-arm64.dmg', 'installer'],
+      ['zhangqiling-mac-arm64.dmg.blockmap', 'zhangqiling-mac-arm64.dmg.blockmap', 'update'],
+      ['zhangqiling-mac-arm64.zip', 'zhangqiling-mac-arm64.zip', 'update'],
+      ['zhangqiling-mac-arm64.zip.blockmap', 'zhangqiling-mac-arm64.zip.blockmap', 'update']
     ]
   }
 }

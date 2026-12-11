@@ -30,7 +30,7 @@ describe('R2 update metadata', () => {
         files: [
           {
             name: '张起灵-0.1.1-Windows-x64.exe',
-            storageName: 'Ncurator-windows-x64.exe'
+            storageName: 'zhangqiling-windows-x64.exe'
           }
         ]
       }),
@@ -62,7 +62,7 @@ describe('R2 update metadata', () => {
     await import('node:fs/promises').then(({ mkdir }) => mkdir(inputDirectory, { recursive: true }))
     await writeFile(
       path.join(inputDirectory, 'latest-mac.yml'),
-      'version: 0.1.4\nfiles:\n  - url: Ncurator-mac-arm64.dmg\n  - url: Ncurator-mac-arm64.zip\npath: Ncurator-mac-arm64.zip\n',
+      'version: 0.1.4\nfiles:\n  - url: zhangqiling-mac-arm64.dmg\n  - url: zhangqiling-mac-arm64.zip\npath: zhangqiling-mac-arm64.zip\n',
       'utf8'
     )
     const fragmentPath = path.join(temporaryDirectory, 'macos-arm64.json')
@@ -72,11 +72,11 @@ describe('R2 update metadata', () => {
         files: [
           {
             name: '张起灵-0.1.4-macos-arm64.dmg',
-            storageName: 'Ncurator-mac-arm64.dmg'
+            storageName: 'zhangqiling-mac-arm64.dmg'
           },
           {
-            name: 'Ncurator-mac-arm64.zip',
-            storageName: 'Ncurator-mac-arm64.zip'
+            name: 'zhangqiling-mac-arm64.zip',
+            storageName: 'zhangqiling-mac-arm64.zip'
           }
         ]
       }),
@@ -91,7 +91,7 @@ describe('R2 update metadata', () => {
     ])
     const macMetadata = await readFile(path.join(outputDirectory, 'latest-mac.yml'), 'utf8')
     expect(macMetadata).toContain('../../artifacts/macos/mac-v0.1.4/张起灵-0.1.4-macos-arm64.dmg')
-    expect(macMetadata).toContain('../../artifacts/macos/mac-v0.1.4/Ncurator-mac-arm64.zip')
+    expect(macMetadata).toContain('../../artifacts/macos/mac-v0.1.4/zhangqiling-mac-arm64.zip')
   })
 
   it('can prepare only macOS metadata for a platform-only release', async () => {
@@ -101,7 +101,7 @@ describe('R2 update metadata', () => {
     await import('node:fs/promises').then(({ mkdir }) => mkdir(inputDirectory, { recursive: true }))
     await writeFile(
       path.join(inputDirectory, 'latest-mac.yml'),
-      'version: 0.1.4\nfiles:\n  - url: Ncurator-mac-arm64.zip\npath: Ncurator-mac-arm64.zip\n',
+      'version: 0.1.4\nfiles:\n  - url: zhangqiling-mac-arm64.zip\npath: zhangqiling-mac-arm64.zip\n',
       'utf8'
     )
 
@@ -113,7 +113,7 @@ describe('R2 update metadata', () => {
     ])
 
     const macMetadata = await readFile(path.join(outputDirectory, 'latest-mac.yml'), 'utf8')
-    expect(macMetadata).toContain('../../artifacts/macos/mac-v0.1.4/Ncurator-mac-arm64.zip')
+    expect(macMetadata).toContain('../../artifacts/macos/mac-v0.1.4/zhangqiling-mac-arm64.zip')
     await expect(readFile(path.join(outputDirectory, 'latest.yml'), 'utf8')).rejects.toThrow()
   })
 })

@@ -120,7 +120,7 @@ try {
   const metadata = metadataResponse.ok ? await metadataResponse.text() : ''
   if (
     !metadata.includes(`version: ${releaseVersion}`) ||
-    !metadata.includes(`artifacts/macos/${releaseTag}/Ncurator-mac-arm64.zip`)
+    !metadata.includes(`artifacts/macos/${releaseTag}/zhangqiling-mac-arm64.zip`)
   ) {
     throw new Error('public latest-mac.yml does not match the Mac release')
   }

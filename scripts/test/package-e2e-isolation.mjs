@@ -181,7 +181,7 @@ if (Test-Path $uninstallRoot) {
     $script:removedUninstall++
   }
 }
-$softwareKey = 'HKCU:\\Software\\com.yoan.ncurator'
+$softwareKey = 'HKCU:\\Software\\com.zhangqiling.app'
 if (Test-Path $softwareKey) {
   $installLocation = [string](Get-ItemProperty $softwareKey -ErrorAction SilentlyContinue).InstallLocation
   if (Test-E2EPath $installLocation) {

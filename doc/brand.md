@@ -23,7 +23,7 @@
 | 安装后       | 张起灵.exe / 张起灵.app            | Zhangqiling.exe / Zhangqiling.app        |
 | 发布位置     | GitHub Releases（dlin02563-web/zhangqiling） | GitHub Releases（同左）     |
 
-公开 URL 末段使用对应用户可见下载名；浏览器保存名与之相同。本地构建和 fragment 的 `storageName` 保持 ASCII，例如 `Ncurator-mac-arm64.dmg`；每个发行包通过独立产物目录隔离，不为展示名改动更新 zip、blockmap 的内部命名。
+公开 URL 末段使用对应用户可见下载名；浏览器保存名与之相同。本地构建和 fragment 的 `storageName` 保持 ASCII，例如 `zhangqiling-mac-arm64.dmg`；每个发行包通过独立产物目录隔离，不为展示名改动更新 zip、blockmap 的内部命名。
 
 GitHub Releases 附件名为 `zhangqiling-<版本>-Windows-x64-CN.exe` 或 `zhangqiling-<版本>-macOS-arm64-CN.dmg`；自动更新走同一仓库的 Releases 通道。
 

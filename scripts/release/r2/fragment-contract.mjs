@@ -146,8 +146,8 @@ export const assertReleaseFragment = (
   }
   if (fragment.platform === 'windows-x64') {
     const expectedAssets = new Map([
-      [`${name}-${fragment.version}-Windows-x64.exe`, 'Ncurator-windows-x64.exe'],
-      [`${name}-${fragment.version}-Windows-x64.exe.blockmap`, 'Ncurator-windows-x64.exe.blockmap']
+      [`${name}-${fragment.version}-Windows-x64.exe`, 'zhangqiling-windows-x64.exe'],
+      [`${name}-${fragment.version}-Windows-x64.exe.blockmap`, 'zhangqiling-windows-x64.exe.blockmap']
     ])
     if (
       fragment.files.length !== expectedAssets.size ||
@@ -158,10 +158,10 @@ export const assertReleaseFragment = (
   }
   if (fragment.platform === 'macos-arm64') {
     const expectedAssets = new Map([
-      [`${name}-${fragment.version}-macos-arm64.dmg`, 'Ncurator-mac-arm64.dmg'],
-      [`Ncurator-mac-arm64.dmg.blockmap`, 'Ncurator-mac-arm64.dmg.blockmap'],
-      ['Ncurator-mac-arm64.zip', 'Ncurator-mac-arm64.zip'],
-      ['Ncurator-mac-arm64.zip.blockmap', 'Ncurator-mac-arm64.zip.blockmap']
+      [`${name}-${fragment.version}-macos-arm64.dmg`, 'zhangqiling-mac-arm64.dmg'],
+      [`zhangqiling-mac-arm64.dmg.blockmap`, 'zhangqiling-mac-arm64.dmg.blockmap'],
+      ['zhangqiling-mac-arm64.zip', 'zhangqiling-mac-arm64.zip'],
+      ['zhangqiling-mac-arm64.zip.blockmap', 'zhangqiling-mac-arm64.zip.blockmap']
     ])
     if (
       fragment.files.length !== expectedAssets.size ||

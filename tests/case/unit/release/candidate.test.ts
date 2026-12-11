@@ -48,13 +48,13 @@ const createBundle = async ({
   const assets = [
     {
       name: `${name}-${version}-Windows-x64.exe`,
-      storageName: 'Ncurator-windows-x64.exe',
+      storageName: 'zhangqiling-windows-x64.exe',
       role: 'installer',
       content: 'installer'
     },
     {
       name: `${name}-${version}-Windows-x64.exe.blockmap`,
-      storageName: 'Ncurator-windows-x64.exe.blockmap',
+      storageName: 'zhangqiling-windows-x64.exe.blockmap',
       role: 'update',
       content: 'blockmap'
     }

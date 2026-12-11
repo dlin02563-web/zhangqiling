@@ -456,12 +456,12 @@ const main = async () => {
   const runtimeDirectory = path.join(ROOT, '.codex-tmp', 'app-update-real-windows', runId)
   const outputPath = path.join(runtimeDirectory, 'packaged')
   const feedDirectory = path.join(runtimeDirectory, 'feed')
-  const installDirectory = path.join(process.env.LOCALAPPDATA, 'Programs', 'Ncurator')
+  const installDirectory = path.join(process.env.LOCALAPPDATA, 'Programs', '张起灵')
   const userDataPath = path.join(runtimeDirectory, 'user-data')
-  const updaterCacheDirectory = path.join(process.env.LOCALAPPDATA, 'ncurator-updater')
+  const updaterCacheDirectory = path.join(process.env.LOCALAPPDATA, 'zhangqiling-updater')
   const updaterCacheBackupDirectory = path.join(
     process.env.LOCALAPPDATA,
-    `ncurator-updater.update-real-backup-${runId}`
+    `zhangqiling-updater.update-real-backup-${runId}`
   )
   const markerPath = path.join(userDataPath, 'update-smoke-marker.txt')
   const logs = []
@@ -486,7 +486,7 @@ const main = async () => {
       const entries = await readdir(installDirectory).catch(() => [])
       if (entries.some((name) => /\.exe$/iu.test(name))) {
         throw new Error(
-          `Refusing to replace an existing Ncurator installation: ${installDirectory}`
+          `Refusing to replace an existing 张起灵 installation: ${installDirectory}`
         )
       }
     }

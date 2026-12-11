@@ -9,11 +9,11 @@ import {
 describe('release storage layout', () => {
   it('keeps immutable assets and the tag fragment under the same artifacts prefix', () => {
     expect(
-      artifactKey({ platform: 'windows-x64', tag: 'windows-v0.2.0' }, 'Ncurator-windows-x64.exe')
-    ).toBe('artifacts/windows/windows-v0.2.0/Ncurator-windows-x64.exe')
+      artifactKey({ platform: 'windows-x64', tag: 'windows-v0.2.0' }, 'zhangqiling-windows-x64.exe')
+    ).toBe('artifacts/windows/windows-v0.2.0/zhangqiling-windows-x64.exe')
     expect(
-      artifactKey({ platform: 'macos-arm64', tag: 'mac-v0.1.6' }, 'Ncurator-mac-arm64.dmg')
-    ).toBe('artifacts/macos/mac-v0.1.6/Ncurator-mac-arm64.dmg')
+      artifactKey({ platform: 'macos-arm64', tag: 'mac-v0.1.6' }, 'zhangqiling-mac-arm64.dmg')
+    ).toBe('artifacts/macos/mac-v0.1.6/zhangqiling-mac-arm64.dmg')
     expect(fragmentKey('windows-v0.2.0', 'windows-x64')).toBe(
       'artifacts/windows/windows-v0.2.0/fragment.json'
     )

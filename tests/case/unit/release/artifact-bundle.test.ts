@@ -53,14 +53,14 @@ const createFixture = async (distribution = 'international') => {
     files: [
       {
         name: installerName,
-        storageName: 'Ncurator-windows-x64.exe',
+        storageName: 'zhangqiling-windows-x64.exe',
         role: 'installer',
         size: 9,
         sha512: ''
       },
       {
         name: installerName + '.blockmap',
-        storageName: 'Ncurator-windows-x64.exe.blockmap',
+        storageName: 'zhangqiling-windows-x64.exe.blockmap',
         role: 'update',
         size: 8,
         sha512: ''

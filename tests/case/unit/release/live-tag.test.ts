@@ -48,7 +48,7 @@ describe('release live tag detection', () => {
       const update =
         family === 'windows'
           ? installer
-          : { role: 'update', name: 'Ncurator-mac-arm64.zip', size: 456, sha512: 'zip-hash' }
+          : { role: 'update', name: 'zhangqiling-mac-arm64.zip', size: 456, sha512: 'zip-hash' }
       const fragment = {
         tag,
         platform: family === 'windows' ? 'windows-x64' : 'macos-arm64',

@@ -98,7 +98,7 @@ describe('release fragment', () => {
       expect.arrayContaining([
         expect.objectContaining({
           name: '张起灵-0.1.3-Windows-x64.exe',
-          storageName: 'Ncurator-windows-x64.exe',
+          storageName: 'zhangqiling-windows-x64.exe',
           role: 'installer',
           size: installer.length,
           sha512: createHash('sha512').update(installer).digest('base64')
@@ -134,14 +134,14 @@ describe('release fragment', () => {
       files: [
         {
           name: '张起灵-0.1.3-Windows-x64.exe',
-          storageName: 'Ncurator-windows-x64.exe',
+          storageName: 'zhangqiling-windows-x64.exe',
           role: 'installer',
           size: 100,
           sha512: createHash('sha512').update('installer').digest('base64')
         },
         {
           name: '张起灵-0.1.3-Windows-x64.exe.blockmap',
-          storageName: 'Ncurator-windows-x64.exe.blockmap',
+          storageName: 'zhangqiling-windows-x64.exe.blockmap',
           role: 'update',
           size: 50,
           sha512: createHash('sha512').update('blockmap').digest('base64')
@@ -233,34 +233,34 @@ describe('release fragment', () => {
       files: [
         {
           name: '张起灵-0.1.3-macos-arm64.dmg',
-          storageName: 'Ncurator-mac-arm64.dmg',
+          storageName: 'zhangqiling-mac-arm64.dmg',
           role: 'installer',
           size: 10,
           sha512
         },
         {
-          name: 'Ncurator-mac-arm64.dmg.blockmap',
-          storageName: 'Ncurator-mac-arm64.dmg.blockmap',
+          name: 'zhangqiling-mac-arm64.dmg.blockmap',
+          storageName: 'zhangqiling-mac-arm64.dmg.blockmap',
           role: 'update',
           size: 10,
           sha512
         },
         {
-          name: 'Ncurator-mac-arm64.zip',
-          storageName: 'Ncurator-mac-arm64.zip',
+          name: 'zhangqiling-mac-arm64.zip',
+          storageName: 'zhangqiling-mac-arm64.zip',
           role: 'update',
           size: 10,
           sha512
         },
         {
-          name: 'Ncurator-mac-arm64.zip.blockmap',
-          storageName: 'Ncurator-mac-arm64.zip.blockmap',
+          name: 'zhangqiling-mac-arm64.zip.blockmap',
+          storageName: 'zhangqiling-mac-arm64.zip.blockmap',
           role: 'update',
           size: 10,
           sha512
         }
       ],
-      metadata: 'version: 0.1.3\npath: Ncurator-mac-arm64.zip\n',
+      metadata: 'version: 0.1.3\npath: zhangqiling-mac-arm64.zip\n',
       signature: 'mac-update-signature',
       audit: {
         schemaVersion: 1,
