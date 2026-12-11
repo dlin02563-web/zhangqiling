@@ -24,9 +24,28 @@ const SCAN_PREFIXES = ['src/', 'scripts/', '.github/']
 const SCAN_FILES = ['package.json', 'doc/brand.md']
 const SELF = 'scripts/build/validate-brand.mjs'
 
-const tracked = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' })
-  .split('\n')
-  .filter(Boolean)
+function listFiles() {
+  try {
+    return execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+      .split('\n')
+      .filter(Boolean)
+  } catch {
+    // 云构建 prepare 在无 .git 的临时目录里跑，退回文件系统遍历
+    const out = []
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (entry.name === 'node_modules' || entry.name === '.git') continue
+        const full = path.join(dir, entry.name)
+        if (entry.isDirectory()) walk(full)
+        else out.push(path.relative(ROOT, full).split(path.sep).join('/'))
+      }
+    }
+    walk(ROOT)
+    return out
+  }
+}
+
+const tracked = listFiles()
   .filter(
     (file) =>
       file !== SELF &&
