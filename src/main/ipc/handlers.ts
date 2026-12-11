@@ -1972,6 +1972,42 @@ export function registerHandlers(services: {
     }
   })
 
+  ipcMain.handle('file-stat', async (_event, rawPath: string) => {
+    try {
+      const value = String(rawPath || '').trim()
+      if (!value) return { success: false, error: 'path is required' }
+      const stats = await fs.promises.stat(path.resolve(value))
+      return { success: true, size: stats.size, isFile: stats.isFile() }
+    } catch (error) {
+      return { success: false, error: getErrorMessage(error) }
+    }
+  })
+
+  ipcMain.handle('save-file-as', async (event, rawPath: string) => {
+    try {
+      const value = String(rawPath || '').trim()
+      if (!value) return { success: false, error: 'path is required' }
+      const source = path.resolve(value)
+      const stats = await fs.promises.stat(source)
+      if (!stats.isFile()) return { success: false, error: 'path is not a file' }
+      const ownerWindow = BrowserWindow.fromWebContents(event.sender)
+      const options = {
+        title: mainText('saveFileAs'),
+        defaultPath: path.basename(source)
+      }
+      const result = ownerWindow
+        ? await dialog.showSaveDialog(ownerWindow, options)
+        : await dialog.showSaveDialog(options)
+      if (result.canceled || !result.filePath) return { success: true, canceled: true }
+      if (path.resolve(result.filePath) !== source) {
+        await fs.promises.copyFile(source, result.filePath)
+      }
+      return { success: true, canceled: false, path: result.filePath }
+    } catch (error) {
+      return { success: false, error: getErrorMessage(error) }
+    }
+  })
+
   ipcMain.handle('pick-directory', async (event): Promise<PickDirectoryResponse> => {
     try {
       const e2eSelectedPath = takeE2ENativeDialogSelection(event.sender.id, 'directory')

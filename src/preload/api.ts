@@ -223,6 +223,12 @@ export type DesktopApi = {
   fileWatchStop: (payload: FileWatchMutationRequest) => Promise<FileWatchStopResponse>
   onFileWatchChange: (cb: (event: FileWatchChangeEvent) => void) => () => void
   revealPath: (filePath: string) => Promise<{ success: boolean; error?: string }>
+  fileStat: (
+    filePath: string
+  ) => Promise<{ success: boolean; size?: number; isFile?: boolean; error?: string }>
+  saveFileAs: (
+    filePath: string
+  ) => Promise<{ success: boolean; canceled?: boolean; path?: string; error?: string }>
   pickDirectory: () => Promise<PickDirectoryResponse>
   pickFile: (defaultPath?: string) => Promise<PickFileResponse>
   workspaceList: () => Promise<WorkspaceListResponse>

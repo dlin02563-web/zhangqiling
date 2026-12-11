@@ -56,6 +56,9 @@ import {
   shouldActivityHeaderShimmer
 } from '../../../../shared/assistantProcessLiveness'
 import ChangeCountBadges from './ChangeCountBadges'
+import DeliverableCards from './DeliverableCards'
+import { selectDeliverableFiles } from './deliverableFiles'
+import type { WorkbenchFileRef } from './types'
 import WorkspacePathLabel from './WorkspacePathLabel'
 import ReadImageThumbs from './ReadImageThumbs'
 import { readImagePathsFromInput } from '../../../../shared/workbench/readImageThumbUtils'
@@ -70,6 +73,7 @@ type AssistantTurnCardProps = {
   workspaces: WorkspaceSource[]
   onOpenReference: (reference: OpenableMarkdownReference) => void
   onPreviewImage?: (image: ImageLightboxImage) => void
+  onOpenDeliverable?: (file: WorkbenchFileRef) => void
 }
 
 const getProcessStatusClassName = (status: AssistantProcessGroup['status']): string => {
@@ -620,7 +624,8 @@ const AssistantTurnCard: React.FC<AssistantTurnCardProps> = ({
   isStreaming,
   isLatestMessage,
   onOpenReference,
-  onPreviewImage
+  onPreviewImage,
+  onOpenDeliverable
 }) => {
   const { message } = App.useApp()
   const [applyTargetsExpanded, setApplyTargetsExpanded] = useState(false)
@@ -675,6 +680,10 @@ const AssistantTurnCard: React.FC<AssistantTurnCardProps> = ({
     hasStreamingThought,
     lastEntry: lastEntry ? { kind: lastEntry.kind, selfAnimated: lastEntrySelfAnimated } : undefined
   })
+  const deliverableFiles = useMemo(
+    () => (turn?.runFinished ? selectDeliverableFiles(turn.artifacts || []) : []),
+    [turn?.artifacts, turn?.runFinished]
+  )
   const approvalReviews = turn?.approvalReviews || []
   const applyTargets = turn?.applyTargets || []
   const applyTargetsCollapsed =
@@ -825,6 +834,14 @@ const AssistantTurnCard: React.FC<AssistantTurnCardProps> = ({
                 onOpenImage={onPreviewImage}
               />
             </div>
+          ) : null}
+
+          {onOpenDeliverable && deliverableFiles.length > 0 ? (
+            <DeliverableCards
+              messageId={messageId}
+              files={deliverableFiles}
+              onPreview={onOpenDeliverable}
+            />
           ) : null}
 
           {turn.status === 'failed' && turn.error ? (

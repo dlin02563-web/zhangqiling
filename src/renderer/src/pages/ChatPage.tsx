@@ -5140,6 +5140,7 @@ const ChatPage: React.FC = () => {
           workspaces={workspaces}
           onOpenReference={handleOpenMarkdownReference}
           onPreviewImage={setPreviewImage}
+          onOpenDeliverable={(file) => void openFile(file)}
         />
       </div>
     )

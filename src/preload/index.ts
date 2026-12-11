@@ -191,6 +191,18 @@ const api: DesktopApi = {
     emitE2EIpcCall('revealPath', safePath)
     return ipcRenderer.invoke('reveal-path', filePath)
   },
+  fileStat: (
+    filePath: string
+  ): Promise<{ success: boolean; size?: number; isFile?: boolean; error?: string }> => {
+    emitE2EIpcCall('fileStat', String(filePath || '').trim())
+    return ipcRenderer.invoke('file-stat', filePath)
+  },
+  saveFileAs: (
+    filePath: string
+  ): Promise<{ success: boolean; canceled?: boolean; path?: string; error?: string }> => {
+    emitE2EIpcCall('saveFileAs', String(filePath || '').trim())
+    return ipcRenderer.invoke('save-file-as', filePath)
+  },
   pickDirectory: async () => {
     emitE2EIpcCall('pickDirectory')
     const response = await ipcRenderer.invoke('pick-directory')
