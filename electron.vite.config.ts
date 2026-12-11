@@ -52,7 +52,13 @@ export default defineConfig(async (): Promise<UserConfig> => {
     preload: {
       build: {
         minify: 'esbuild',
-        sourcemap: false
+        sourcemap: false,
+        rollupOptions: {
+          input: {
+            index: resolve('src/preload/index.ts'),
+            deskPet: resolve('src/preload/deskPet.ts')
+          }
+        }
       }
     },
     renderer: {
@@ -68,7 +74,13 @@ export default defineConfig(async (): Promise<UserConfig> => {
       plugins: [react(), tailwindcss()],
       build: {
         minify: 'esbuild',
-        sourcemap: false
+        sourcemap: false,
+        rollupOptions: {
+          input: {
+            index: resolve('src/renderer/index.html'),
+            'desk-pet': resolve('src/renderer/desk-pet.html')
+          }
+        }
       },
       css: {
         preprocessorOptions: {
