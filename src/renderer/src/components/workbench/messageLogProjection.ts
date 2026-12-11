@@ -6,7 +6,7 @@ import type {
   ChatMessageLogRecord,
   IpcJsonObject
 } from '../../../../shared/types'
-import { assistantProcessTextInLog } from '../../../../shared/thoughtText'
+import { assistantProcessTextInLog, assistantReasoningInLog } from '../../../../shared/thoughtText'
 import { isBrainThinkingOpenInLog } from '../../../../shared/assistantProcessLiveness'
 import {
   reduceAssistantProcessGroups,
@@ -26,7 +26,7 @@ export { projectApprovalReviews } from '../../../../shared/workbench/approvalRev
 
 export const projectProcessGroups = (input: {
   runId: string
-  records: readonly Pick<ChatMessageLogRecord, 'entry' | 'seq' | 'createdAt'>[]
+  records: readonly Pick<ChatMessageLogRecord, 'entry' | 'seq' | 'createdAt' | 'reasoning'>[]
   runFinished?: boolean
 }): {
   processGroups: AssistantProcessGroup[]
@@ -252,15 +252,29 @@ export const projectProcessGroups = (input: {
     }
   }
 
-  const processThoughts = Array.from(
-    assistantProcessTextInLog(input.records),
-    ({ record, text }): AssistantProcessThought => ({
-      id: `${input.runId}:thought:seq:${record.seq}`,
-      text,
-      createdAt: resolveCreatedAt(record),
-      sourceEventType: 'assistant_process_thought'
-    })
-  ).sort((left, right) => left.createdAt - right.createdAt)
+  // Persisted reasoning renders through the same thought view as live
+  // reasoning. It comes first on equal timestamps (same record): live, the
+  // reasoning streamed before the narration that closed the round.
+  const processThoughts = [
+    ...Array.from(
+      assistantReasoningInLog(input.records),
+      ({ record, text }): AssistantProcessThought => ({
+        id: `${input.runId}:thought:seq:${record.seq}:reasoning`,
+        text,
+        createdAt: resolveCreatedAt(record),
+        sourceEventType: 'assistant_process_thought'
+      })
+    ),
+    ...Array.from(
+      assistantProcessTextInLog(input.records),
+      ({ record, text }): AssistantProcessThought => ({
+        id: `${input.runId}:thought:seq:${record.seq}`,
+        text,
+        createdAt: resolveCreatedAt(record),
+        sourceEventType: 'assistant_process_thought'
+      })
+    )
+  ].sort((left, right) => left.createdAt - right.createdAt)
   const projectedGroups = orderedGroupIds
     .map((id) => groupById.get(id))
     .filter((group): group is AssistantProcessGroup => Boolean(group))

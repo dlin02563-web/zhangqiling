@@ -2380,6 +2380,11 @@ export type ChatMessageLogEntry =
       kind: 'assistant'
       content: string
       toolCalls: ChatMessageLogToolCall[]
+      /**
+       * 本轮模型推理原文。只做落盘与回看展示：写 log 时存入 reasoning_text 列、
+       * 不进 entry_json；投影给模型时忽略，永不进入 brain 上下文。
+       */
+      reasoning?: string
       /** Delivery-only sidecar; process assistants omit this. */
       linkAccess?: MarkdownLinkAccessEntry[]
     }
@@ -2403,6 +2408,11 @@ export type ChatMessageLogRecord = {
   seq: number
   entry: ChatMessageLogEntry
   createdAt: number
+  /**
+   * 助手消息的模型推理原文。列表查询默认不取，只在按轮次加载快照时
+   * 从 reasoning_text 列懒加载；缺失表示该消息没有推理内容。
+   */
+  reasoning?: string
 }
 
 import type { RuntimeToolsetId as RegisteredRuntimeToolsetId } from './runtimeCapabilities'

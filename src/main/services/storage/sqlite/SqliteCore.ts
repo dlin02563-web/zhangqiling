@@ -25,6 +25,7 @@ import { appLanguageAndServiceRouteMigration } from './migrations/018_app_langua
 import { officeDiffPreferenceMigration } from './migrations/024_office_diff_preference'
 import { partnerMemoryMigration } from './migrations/025_partner_memory'
 import { chatBackgroundMigration } from './migrations/026_chat_background'
+import { messageReasoningMigration } from './migrations/027_message_reasoning'
 import { appThemeMigration } from './migrations/023_app_theme'
 
 import { userSkillsMigration } from './migrations/019_user_skills'
@@ -61,10 +62,11 @@ const MIGRATIONS: readonly Migration[] = [
   appThemeMigration,
   officeDiffPreferenceMigration,
   partnerMemoryMigration,
-  chatBackgroundMigration
+  chatBackgroundMigration,
+  messageReasoningMigration
 ]
 
-export const CURRENT_SCHEMA_VERSION = 26
+export const CURRENT_SCHEMA_VERSION = 27
 
 const MIGRATION_NAME_ALIASES = new Map<number, ReadonlySet<string>>([
   [2, new Set(['workspace_change_sets'])]

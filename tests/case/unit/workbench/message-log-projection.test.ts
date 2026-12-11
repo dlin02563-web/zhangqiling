@@ -217,4 +217,93 @@ describe('message log question projection', () => {
       { questionId: 'style', selectedOptionIds: [], userText: '深绿色和白色' }
     ])
   })
+
+  it('projects persisted reasoning as a thought before the narration thought', () => {
+    const runId = 'run-reasoning-projection'
+    const records: ChatMessageLogRecord[] = [
+      {
+        id: 'thinking-started',
+        partnerId: 'partner',
+        runId,
+        seq: 0,
+        createdAt: 0,
+        entry: { kind: 'annotation', eventType: 'thinking_started', payload: {} }
+      },
+      {
+        id: 'assistant-1',
+        partnerId: 'partner',
+        runId,
+        seq: 1,
+        createdAt: 1,
+        entry: { kind: 'assistant', content: '先检索资料', toolCalls: [] },
+        reasoning: '用户要先看资料，我先检索再回答。'
+      },
+      {
+        id: 'thinking-completed',
+        partnerId: 'partner',
+        runId,
+        seq: 2,
+        createdAt: 2,
+        entry: { kind: 'annotation', eventType: 'thinking_completed', payload: {} }
+      }
+    ]
+
+    const projection = projectProcessGroups({ runId, records, runFinished: true })
+
+    expect(projection.processThoughts).toEqual([
+      {
+        id: `${runId}:thought:seq:1:reasoning`,
+        text: '用户要先看资料，我先检索再回答。',
+        createdAt: 1,
+        sourceEventType: 'assistant_process_thought'
+      },
+      {
+        id: `${runId}:thought:seq:1`,
+        text: '先检索资料',
+        createdAt: 1,
+        sourceEventType: 'assistant_process_thought'
+      }
+    ])
+  })
+
+  it('renders old records without reasoning exactly as before', () => {
+    const runId = 'run-reasoning-legacy'
+    const records: ChatMessageLogRecord[] = [
+      {
+        id: 'thinking-started',
+        partnerId: 'partner',
+        runId,
+        seq: 0,
+        createdAt: 0,
+        entry: { kind: 'annotation', eventType: 'thinking_started', payload: {} }
+      },
+      {
+        id: 'assistant-1',
+        partnerId: 'partner',
+        runId,
+        seq: 1,
+        createdAt: 1,
+        entry: { kind: 'assistant', content: '先检索资料', toolCalls: [] }
+      },
+      {
+        id: 'thinking-completed',
+        partnerId: 'partner',
+        runId,
+        seq: 2,
+        createdAt: 2,
+        entry: { kind: 'annotation', eventType: 'thinking_completed', payload: {} }
+      }
+    ]
+
+    const projection = projectProcessGroups({ runId, records, runFinished: true })
+
+    expect(projection.processThoughts).toEqual([
+      {
+        id: `${runId}:thought:seq:1`,
+        text: '先检索资料',
+        createdAt: 1,
+        sourceEventType: 'assistant_process_thought'
+      }
+    ])
+  })
 })

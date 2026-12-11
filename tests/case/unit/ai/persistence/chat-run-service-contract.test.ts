@@ -1443,6 +1443,46 @@ describe('unit ai persistence backend', () => {
     })
   })
 
+  it('completed-run-restores-persisted-reasoning-through-run-summaries', async () => {
+    const setup = await createTestService()
+    const run = await submitAiRun(setup)
+    const service = setup.service as ChatRunServicePrivate
+    await setup.storage.chatMessageLog.appendBatch({
+      partnerId: 'partner-1',
+      runId: run.id,
+      entries: [
+        { kind: 'annotation', eventType: 'thinking_started', payload: {} },
+        {
+          kind: 'assistant',
+          content: '先检索资料',
+          toolCalls: [],
+          reasoning: '用户要先看资料，我先检索再回答。'
+        },
+        { kind: 'annotation', eventType: 'thinking_completed', payload: {} },
+        { kind: 'assistant', content: '已完成', toolCalls: [] }
+      ]
+    })
+
+    await service.queueRunEvent(run.id, {
+      type: 'answer_completed',
+      runId: run.id,
+      text: 'final'
+    })
+    await service.queueRunEvent(run.id, { type: 'run_completed', runId: run.id })
+
+    const summaries = await setup.service.getPartnerRunSummaries('partner-1')
+
+    expect(summaries.runs).toHaveLength(1)
+    const records = summaries.runs[0].messageLogRecords
+    expect(records).toHaveLength(5)
+    expect(records?.[2].reasoning).toBe('用户要先看资料，我先检索再回答。')
+    // 没有推理内容的旧消息不带 reasoning 字段。
+    expect(records?.[4].reasoning).toBeUndefined()
+    // 推理原文不进 entry_json：回看的条目本身不受影响。
+    expect(records?.[2].entry).toMatchObject({ kind: 'assistant', content: '先检索资料' })
+    expect('reasoning' in (records?.[2].entry ?? {})).toBe(false)
+  })
+
   it('startup-recovery-marks-interrupted-runs-failed', async () => {
     const setup = await createTestService()
     await seedPartner(setup.storage)

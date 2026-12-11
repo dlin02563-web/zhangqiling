@@ -418,7 +418,8 @@ describe('sqlite storage core and stores', () => {
       { version: 23, name: 'app_theme' },
       { version: 24, name: 'office_diff_preference' },
       { version: 25, name: 'partner_memory' },
-      { version: 26, name: 'chat_background' }
+      { version: 26, name: 'chat_background' },
+      { version: 27, name: 'message_reasoning' }
     ])
 
     const legacyTables = sqlite

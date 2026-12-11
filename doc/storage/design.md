@@ -207,7 +207,7 @@ Office 历史审核只依赖本条记录的产物；文本审核左侧依赖保�
 
 ### 消息与子会话
 
-`ai_subagent` 保存子会话身份，主子完整日志共用 `chat_session_message_log`，由可空 `subagent_id` 隔离。主会话和各子会话分别分配 seq 与唯一索引，主查询排除子完整日志。
+`ai_subagent` 保存子会话身份，主子完整日志共用 `chat_session_message_log`，由可空 `subagent_id` 隔离。主会话和各子会话分别分配 seq 与唯一索引，主查询排除子完整日志。推理原文存独立列 `reasoning_text`，不在 `entry_json` 内；列表查询不取该列，只在加载轮次快照时按记录批量取回，避免长推理拖慢会话打开。
 
 完成交付时，父 annotation 与子会话删除同事务提交；失败保留子上下文。启动标记中断，不自动恢复执行。消息投影和压缩规则见 [Human Harness](../ai-harness/human-harness.md)。
 
