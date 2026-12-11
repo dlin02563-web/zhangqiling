@@ -249,7 +249,11 @@ export class DeskPetService {
     window.on('closed', () => {
       if (this.window === window) this.window = null
     })
-    window.on('moved', () => {
+    // 'moved' fires on macOS/Windows when a drag ends; on Linux a
+    // window-manager drag only emits 'move' (verified with Electron 39
+    // under Openbox: 'move' fires per step, 'moved' never fires), so
+    // listen to both — the 300ms debounce coalesces the stream either way.
+    const handleMove = (): void => {
       if (window.isDestroyed()) return
       if (this.moveSaveTimer) clearTimeout(this.moveSaveTimer)
       this.moveSaveTimer = setTimeout(() => {
@@ -259,7 +263,9 @@ export class DeskPetService {
         const clamped = this.clampPosition(bounds.x, bounds.y)
         this.savePosition(clamped.x, clamped.y)
       }, MOVE_SAVE_DEBOUNCE_MS)
-    })
+    }
+    window.on('move', handleMove)
+    window.on('moved', handleMove)
     this.loadPage(window)
     window.once('ready-to-show', () => {
       // Never steal focus, including on autostart.
