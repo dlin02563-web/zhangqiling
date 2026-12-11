@@ -105,6 +105,7 @@ export const zh = {
     invalidServiceRoute: '官方服务线路选项无效',
     invalidIndexSpeed: '索引速度选项无效',
     invalidNotifications: '通知设置无效',
+    invalidDeskPet: '桌宠设置无效',
     selectionEdit: '编辑所选内容：',
     questionsRemaining_one: '还有 {{count}} 个问题未回答',
     questionsRemaining_other: '还有 {{count}} 个问题未回答',

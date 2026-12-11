@@ -66,5 +66,7 @@ export const appSettingsErrorText = (code: AppSettingsErrorCode): string => {
       return t(($) => $.preferences.invalidChatBackground)
     case 'invalid_notification_setting':
       return t(($) => $.preferences.invalidNotifications)
+    case 'invalid_desk_pet_setting':
+      return t(($) => $.preferences.invalidDeskPet)
   }
 }

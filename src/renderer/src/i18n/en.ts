@@ -115,6 +115,7 @@ export const en = {
     invalidServiceRoute: 'Invalid official service region',
     invalidIndexSpeed: 'Invalid indexing speed',
     invalidNotifications: 'Invalid notification setting',
+    invalidDeskPet: 'Invalid desktop pet setting',
     selectionEdit: 'Edit selected content: ',
     questionsRemaining_one: '{{count}} question still needs an answer',
     questionsRemaining_other: '{{count}} questions still need an answer',
