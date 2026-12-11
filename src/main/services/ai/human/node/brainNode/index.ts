@@ -42,6 +42,12 @@ import { LlmOutputTruncatedError } from '../../../errors'
 const getErrorMessage = (error: unknown): string =>
   error instanceof Error ? error.message : String(error)
 
+/** 本轮累计的推理原文：有内容才落盘，空白不占位。 */
+const toPersistedReasoning = (streamedReasoning: string): string | undefined => {
+  const reasoning = streamedReasoning.trim()
+  return reasoning ? reasoning : undefined
+}
+
 export const createBrainNode = (input: {
   ctx: AiRunContext
   cache: HumanRuntimeCache
@@ -266,8 +272,14 @@ export const createBrainNode = (input: {
         throw error
       }
       if (result.finishReason === 'length') {
+        const reasoning = toPersistedReasoning(streamedReasoning)
         await input.ctx.appendMessageLog([
-          { kind: 'assistant', content: assembledText, toolCalls: [] }
+          {
+            kind: 'assistant',
+            content: assembledText,
+            toolCalls: [],
+            ...(reasoning ? { reasoning } : {})
+          }
         ])
         input.ctx.sendEvent({
           type: 'assistant_brain_stream_completed',
@@ -409,10 +421,12 @@ export const createBrainNode = (input: {
 
       // 过程决策（含无效 tool_calls）才写 log/cache assistant；正常交付仅由 finalizeDelivery 写。
       if (hasAnyToolCall) {
+        const reasoning = toPersistedReasoning(streamedReasoning)
         const assistantEntry = {
           kind: 'assistant' as const,
           content: assembledText,
-          toolCalls: logToolCalls
+          toolCalls: logToolCalls,
+          ...(reasoning ? { reasoning } : {})
         }
         appendLogEntriesToCache(input.cache, [assistantEntry])
         await input.ctx.appendMessageLog([assistantEntry])
@@ -489,6 +503,7 @@ export const createBrainNode = (input: {
           cache: input.cache,
           state,
           deliveryMarkdown,
+          reasoning: toPersistedReasoning(streamedReasoning),
           emitAnswerEvents: input.emitAnswerEvents
         })
         const budget = state.execution.contextBudget

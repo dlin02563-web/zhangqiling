@@ -96,6 +96,8 @@ export const finalizeDelivery = async (input: {
   cache: HumanRuntimeCache
   state: HumanState
   deliveryMarkdown: string
+  /** 本轮模型推理原文：有内容才随交付条目落盘。 */
+  reasoning?: string
   emitAnswerEvents: boolean
 }): Promise<HumanState> => {
   const readyState = await applyDeliverySideEffects({
@@ -109,6 +111,7 @@ export const finalizeDelivery = async (input: {
       kind: 'assistant',
       content: input.deliveryMarkdown,
       toolCalls: [],
+      ...(input.reasoning ? { reasoning: input.reasoning } : {}),
       linkAccess
     }
   ])
