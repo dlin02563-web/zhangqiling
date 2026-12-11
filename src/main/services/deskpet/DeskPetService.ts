@@ -132,9 +132,13 @@ export class DeskPetService {
   }
 
   private readImages(): Record<DeskPetState, string> {
+    // Resolve relative to the built main bundle (out/main), not
+    // app.getAppPath(): when the built output is launched directly
+    // (`electron out/main/index.js`) the app path is out/main and the
+    // resources dir would be missed. Packaged builds use resourcesPath.
     const dir = app.isPackaged
       ? join(process.resourcesPath, 'desk-pet')
-      : join(app.getAppPath(), 'resources', 'desk-pet')
+      : join(__dirname, '..', '..', 'resources', 'desk-pet')
     const loaded = new Map<DeskPetState, string>()
     for (const state of DESK_PET_STATES) {
       const file = join(dir, IMAGE_FILE_NAMES[state])
